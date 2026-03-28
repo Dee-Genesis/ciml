@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FAQ – Chartered Institute of Management & Leadership</title>
+  <link rel="icon" href="assets/logos/logo.png" type="image/png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy:   #0b1e3d;
+      --gold:   #c9972e;
+      --gold-lt:#f0c86a;
+      --white:  #ffffff;
+      --off:    #f5f5f0;
+      --text:   #2d2d2d;
+      --muted:  #6b7280;
+      --border: #e0ddd6;
+      --radius: 6px;
+      --transition: 0.3s ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===== TOP BAR ===== */
+    .topbar { background: var(--navy); color: rgba(255,255,255,0.75); font-size: 0.78rem; padding: 6px 0; }
+    .topbar .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .topbar a { color: rgba(255,255,255,0.75); transition: color var(--transition); }
+    .topbar a:hover { color: var(--gold-lt); }
+    .topbar .left { display: flex; gap: 20px; align-items: center; }
+    .topbar .right { display: flex; gap: 16px; align-items: center; }
+    .topbar .social-icons { display: flex; gap: 10px; }
+    .topbar .social-icons a { color: rgba(255,255,255,0.7); display: flex; align-items: center; transition: color var(--transition); }
+    .topbar .social-icons a:hover { color: var(--gold-lt); }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===== HEADER ===== */
+    header { background: var(--white); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; max-width: 1200px; margin: 0 auto; }
+    .nav-brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .nav-brand img { height: 58px; width: auto; object-fit: contain; }
+    .nav-brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .nav-brand-text .acronym { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 700; color: var(--navy); letter-spacing: 0.04em; line-height: 1; }
+    .nav-brand-text .fullname { font-family: 'Cormorant Garamond', serif; font-size: 0.82rem; font-weight: 600; color: var(--navy); text-transform: uppercase; letter-spacing: 0.12em; line-height: 1.3; }
+    .nav-menu { display: flex; align-items: center; gap: 4px; }
+    .nav-menu > li { position: relative; }
+    .nav-menu > li > a { display: block; padding: 10px 14px; font-size: 0.88rem; font-weight: 500; color: var(--navy); border-radius: var(--radius); transition: all var(--transition); white-space: nowrap; }
+    .nav-menu > li > a:hover, .nav-menu > li.active > a { color: var(--gold); }
+    .dropdown { position: absolute; top: 100%; left: 0; background: var(--white); min-width: 220px; border-top: 3px solid var(--gold); box-shadow: 0 8px 28px rgba(0,0,0,0.12); border-radius: 0 0 var(--radius) var(--radius); opacity: 0; visibility: hidden; transform: translateY(8px); transition: all 0.25s ease; z-index: 999; }
+    .nav-menu > li:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+    .dropdown li a { display: block; padding: 10px 18px; font-size: 0.84rem; color: var(--text); border-bottom: 1px solid var(--border); transition: all var(--transition); }
+    .dropdown li:last-child a { border-bottom: none; }
+    .dropdown li a:hover { background: var(--off); color: var(--gold); padding-left: 24px; }
+    .btn-portal { background: var(--gold); color: var(--white) !important; padding: 10px 22px !important; border-radius: 30px; font-weight: 600; letter-spacing: 0.02em; transition: background var(--transition), transform var(--transition); }
+    .btn-portal:hover { background: var(--navy) !important; transform: translateY(-1px); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; border-radius: 6px; z-index: 1001; position: relative; }
+    .hamburger span { display: block; width: 24px; height: 2.5px; background: var(--navy); border-radius: 2px; transition: all 0.3s; }
+    .hamburger.active { background: rgba(11,30,61,0.08); border: 1.5px solid rgba(11,30,61,0.2); }
+    .hamburger.active span { background: var(--navy); }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ===== PAGE HERO ===== */
+    .page-hero {
+      background: linear-gradient(135deg, var(--navy) 60%, #1a3560);
+      padding: 72px 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px; border-radius: 50%;
+      border: 70px solid rgba(201,151,46,0.07);
+      top: -180px; right: -100px;
+    }
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px; border-radius: 50%;
+      border: 50px solid rgba(201,151,46,0.05);
+      bottom: -100px; left: -80px;
+    }
+    .page-hero .container { position: relative; }
+    .breadcrumb { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; font-size: 0.82rem; }
+    .breadcrumb a { color: rgba(255,255,255,0.6); transition: color var(--transition); }
+    .breadcrumb a:hover { color: var(--gold-lt); }
+    .breadcrumb span { color: rgba(255,255,255,0.35); }
+    .breadcrumb .current { color: var(--gold); }
+    .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); color: var(--white); margin-bottom: 14px; line-height: 1.2; }
+    .page-hero p { color: rgba(255,255,255,0.75); font-size: 1.05rem; max-width: 560px; line-height: 1.7; }
+
+    /* ===== SECTION COMMONS ===== */
+    .section-tag { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .section-tag::before { content: ''; display: block; width: 30px; height: 2px; background: var(--gold); }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 2.5vw, 2.1rem); color: var(--navy); line-height: 1.25; margin-bottom: 12px; }
+
+    /* ===== FAQ LAYOUT ===== */
+    .faq-section { padding: 80px 0; }
+    .faq-layout { display: grid; grid-template-columns: 260px 1fr; gap: 48px; align-items: start; }
+
+    /* ===== SIDEBAR ===== */
+    .faq-sidebar { position: sticky; top: 90px; }
+    .faq-sidebar-inner { background: var(--off); border-radius: 10px; padding: 28px 22px; border: 1px solid var(--border); }
+    .faq-sidebar h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 700; color: var(--navy); margin-bottom: 18px; padding-bottom: 12px; border-bottom: 2px solid var(--gold); }
+    .sidebar-nav { display: flex; flex-direction: column; gap: 4px; }
+    .sidebar-nav a { font-size: 0.84rem; color: var(--text); padding: 9px 14px; border-radius: var(--radius); display: flex; align-items: center; gap: 10px; transition: all var(--transition); font-weight: 500; }
+    .sidebar-nav a:hover, .sidebar-nav a.active { background: var(--navy); color: var(--white); }
+    .sidebar-nav a .cat-icon { font-size: 1rem; flex-shrink: 0; }
+    .sidebar-count { margin-left: auto; background: rgba(201,151,46,0.2); color: var(--gold); font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 20px; }
+    .sidebar-nav a:hover .sidebar-count, .sidebar-nav a.active .sidebar-count { background: rgba(255,255,255,0.2); color: var(--white); }
+
+    .sidebar-contact { margin-top: 24px; background: var(--navy); border-radius: 8px; padding: 22px 18px; text-align: center; }
+    .sidebar-contact p { font-size: 0.82rem; color: rgba(255,255,255,0.75); line-height: 1.6; margin-bottom: 14px; }
+    .sidebar-contact a.sc-btn { display: block; background: var(--gold); color: var(--white); padding: 11px 18px; border-radius: 30px; font-size: 0.84rem; font-weight: 600; transition: all var(--transition); }
+    .sidebar-contact a.sc-btn:hover { background: var(--white); color: var(--navy); }
+
+    /* ===== FAQ SEARCH ===== */
+    .faq-search-wrap { margin-bottom: 36px; }
+    .faq-search { display: flex; gap: 0; max-width: 560px; }
+    .faq-search input { flex: 1; padding: 14px 20px; border: 2px solid var(--border); border-right: none; border-radius: 6px 0 0 6px; font-size: 0.92rem; outline: none; font-family: 'DM Sans', sans-serif; color: var(--text); transition: border-color var(--transition); }
+    .faq-search input:focus { border-color: var(--gold); }
+    .faq-search input::placeholder { color: var(--muted); }
+    .faq-search button { background: var(--gold); color: var(--white); border: none; padding: 14px 24px; border-radius: 0 6px 6px 0; font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: background var(--transition); }
+    .faq-search button:hover { background: var(--navy); }
+    .search-hint { font-size: 0.8rem; color: var(--muted); margin-top: 8px; }
+
+    /* ===== FAQ CATEGORIES ===== */
+    .faq-category { margin-bottom: 52px; scroll-margin-top: 100px; }
+    .cat-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; padding-bottom: 14px; border-bottom: 2px solid var(--border); }
+    .cat-icon-wrap { width: 48px; height: 48px; background: rgba(201,151,46,0.12); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+    .cat-header h2 { font-family: 'Playfair Display', serif; font-size: 1.45rem; color: var(--navy); }
+    .cat-header .cat-pill { background: rgba(201,151,46,0.12); color: var(--gold); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; padding: 3px 10px; border-radius: 20px; }
+
+    /* ===== ACCORDION ===== */
+    .accordion { display: flex; flex-direction: column; gap: 10px; }
+    .acc-item { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; transition: box-shadow var(--transition); }
+    .acc-item:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
+    .acc-item.open { border-color: var(--gold); box-shadow: 0 4px 20px rgba(201,151,46,0.12); }
+    .acc-btn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; background: var(--white); cursor: pointer; border: none; text-align: left; font-family: 'DM Sans', sans-serif; }
+    .acc-item.open .acc-btn { background: #fdfaf4; }
+    .acc-question { font-size: 0.94rem; font-weight: 600; color: var(--navy); line-height: 1.45; flex: 1; }
+    .acc-item.open .acc-question { color: var(--gold); }
+    .acc-chevron { width: 28px; height: 28px; border-radius: 50%; background: var(--off); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all var(--transition); color: var(--navy); font-size: 0.9rem; }
+    .acc-item.open .acc-chevron { background: var(--gold); color: var(--white); transform: rotate(180deg); }
+    .acc-body { display: none; padding: 0 22px 20px; }
+    .acc-item.open .acc-body { display: block; }
+    .acc-body p { font-size: 0.9rem; color: var(--text); line-height: 1.8; margin-bottom: 10px; }
+    .acc-body p:last-child { margin-bottom: 0; }
+    .acc-body ul { margin: 10px 0 10px 0; display: flex; flex-direction: column; gap: 6px; }
+    .acc-body ul li { font-size: 0.88rem; color: var(--text); padding-left: 18px; position: relative; line-height: 1.6; }
+    .acc-body ul li::before { content: '›'; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+    .acc-body a { color: var(--gold); font-weight: 600; text-decoration: underline; transition: color var(--transition); }
+    .acc-body a:hover { color: var(--navy); }
+    .acc-body .info-box { background: rgba(201,151,46,0.08); border-left: 3px solid var(--gold); padding: 12px 16px; border-radius: 0 6px 6px 0; margin-top: 12px; font-size: 0.86rem; color: var(--text); line-height: 1.65; }
+    .acc-body .grade-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.84rem; }
+    .acc-body .grade-table th { background: var(--navy); color: var(--white); padding: 10px 14px; text-align: left; font-weight: 600; }
+    .acc-body .grade-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--text); }
+    .acc-body .grade-table tr:last-child td { border-bottom: none; }
+    .acc-body .grade-table tr:nth-child(even) td { background: var(--off); }
+    .acc-body .grade-pill { display: inline-block; background: var(--gold); color: var(--white); font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 20px; letter-spacing: 0.06em; }
+
+    /* ===== STILL HAVE QUESTIONS ===== */
+    .still-questions { background: var(--navy); border-radius: 12px; padding: 48px 40px; text-align: center; margin-top: 60px; position: relative; overflow: hidden; }
+    .still-questions::before { content: ''; position: absolute; width: 300px; height: 300px; border-radius: 50%; border: 50px solid rgba(201,151,46,0.08); top: -100px; right: -80px; }
+    .still-questions h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--white); margin-bottom: 12px; position: relative; }
+    .still-questions p { color: rgba(255,255,255,0.7); font-size: 0.95rem; max-width: 480px; margin: 0 auto 28px; line-height: 1.7; position: relative; }
+    .sq-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; }
+    .btn-primary { background: var(--gold); color: var(--white); padding: 14px 32px; border-radius: 30px; font-weight: 600; font-size: 0.92rem; transition: all var(--transition); }
+    .btn-primary:hover { background: var(--white); color: var(--navy); }
+    .btn-outline-white { border: 2px solid rgba(255,255,255,0.5); color: var(--white); padding: 12px 28px; border-radius: 30px; font-weight: 500; font-size: 0.92rem; transition: all var(--transition); }
+    .btn-outline-white:hover { background: var(--white); color: var(--navy); border-color: var(--white); }
+
+    /* ===== FOOTER ===== */
+    footer { background: #080f1e; color: rgba(255,255,255,0.75); }
+    .footer-top { padding: 64px 0 40px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr; gap: 40px; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; justify-content: center; background: var(--white); border-radius: 10px; padding: 10px 18px; margin-bottom: 18px; box-shadow: 0 4px 18px rgba(0,0,0,0.25); }
+    .footer-logo { height: 52px; width: auto; object-fit: contain; display: block; }
+    .footer-about p { font-size: 0.85rem; line-height: 1.75; color: rgba(255,255,255,0.6); max-width: 280px; }
+    .footer-social { display: flex; gap: 10px; margin-top: 20px; }
+    .fsocial-icon { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.07); display: flex; align-items: center; justify-content: center; transition: all var(--transition); color: rgba(255,255,255,0.7); }
+    .fsocial-icon:hover { background: var(--gold); color: var(--white); }
+    .footer-col h4 { font-size: 0.88rem; font-weight: 600; color: var(--white); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--gold); display: inline-block; }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a { font-size: 0.84rem; color: rgba(255,255,255,0.6); transition: all var(--transition); display: flex; align-items: center; gap: 8px; }
+    .footer-col ul li a:hover { color: var(--gold-lt); padding-left: 4px; }
+    .footer-col ul li a::before { content: '›'; color: var(--gold); font-size: 1rem; }
+    .footer-newsletter h4 { font-size: 0.88rem; font-weight: 600; color: var(--white); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--gold); display: inline-block; }
+    .footer-newsletter p { font-size: 0.83rem; color: rgba(255,255,255,0.55); margin-bottom: 16px; line-height: 1.65; }
+    .newsletter-form { display: flex; }
+    .newsletter-form input { flex: 1; padding: 12px 16px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: var(--white); font-size: 0.84rem; border-radius: 4px 0 0 4px; outline: none; }
+    .newsletter-form input::placeholder { color: rgba(255,255,255,0.3); }
+    .newsletter-form button { background: var(--gold); color: var(--white); border: none; padding: 12px 18px; cursor: pointer; font-weight: 600; font-size: 0.84rem; border-radius: 0 4px 4px 0; transition: background var(--transition); }
+    .newsletter-form button:hover { background: #a87b22; }
+    .footer-contact-info { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .fcontact { display: flex; gap: 10px; align-items: flex-start; font-size: 0.83rem; color: rgba(255,255,255,0.6); }
+    .fcontact-icon { color: var(--gold); font-size: 1rem; margin-top: 1px; flex-shrink: 0; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding: 20px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { font-size: 0.82rem; color: rgba(255,255,255,0.45); }
+    .footer-bottom-links { display: flex; gap: 20px; }
+    .footer-bottom-links a { font-size: 0.82rem; color: rgba(255,255,255,0.45); transition: color var(--transition); }
+    .footer-bottom-links a:hover { color: var(--gold-lt); }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* no-results */
+    .no-results { text-align: center; padding: 60px 20px; display: none; }
+    .no-results .icon { font-size: 3rem; margin-bottom: 16px; }
+    .no-results h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--navy); margin-bottom: 8px; }
+    .no-results p { color: var(--muted); font-size: 0.92rem; }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 1024px) {
+      .faq-layout { grid-template-columns: 1fr; }
+      .faq-sidebar { position: static; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-brand-text .acronym { font-size: 1.2rem; }
+      .nav-brand-text .fullname { font-size: 0.62rem; letter-spacing: 0.08em; }
+      .nav-menu { display: none; position: fixed; top: 86px; left: 0; right: 0; bottom: 0; background: var(--navy); flex-direction: column; align-items: flex-start; padding: 16px 28px 28px; overflow-y: auto; z-index: 1002; gap: 0; }
+      .nav-menu.open { display: flex; }
+      .nav-menu > li > a { color: var(--white); padding: 14px 0; font-size: 1rem; border-bottom: 1px solid rgba(255,255,255,0.07); width: 100%; }
+      .dropdown { position: static; border: none; box-shadow: none; opacity: 1; visibility: visible; transform: none; background: transparent; }
+      .dropdown li a { color: rgba(255,255,255,0.65); border-bottom: none; padding: 10px 0 10px 16px; font-size: 0.9rem; }
+      .dropdown li a:hover { background: transparent; color: var(--gold); padding-left: 22px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .still-questions { padding: 36px 22px; }
+      .acc-body .grade-table { font-size: 0.78rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container">
+    <div class="left">
+      <a href="tel:+18592033256">📞 +1 (859) 203-3256</a>
+      <a href="mailto:info@cimlglobal.us">✉ info@cimlglobal.us</a>
+    </div>
+    <div class="right">
+      <div class="social-icons">
+        <a href="https://www.facebook.com" target="_blank" rel="noopener" title="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="https://www.twitter.com" target="_blank" rel="noopener" title="Twitter/X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener" title="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener" title="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener" title="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg></a>
+      </div>
+      <a href="pp.html">Privacy Policy</a>
+      <a href="tu.html">Terms of Service</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <nav>
+    <a href="index.html" class="nav-brand">
+      <img src="assets/logos/logo.png" alt="CIML Logo"/>
+      <div class="nav-brand-text">
+        <span class="acronym">CIML</span>
+        <span class="fullname">Chartered Institute of Management &amp; Leadership</span>
+      </div>
+    </a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html">Home</a></li>
+      <li>
+        <a href="#">About Us ▾</a>
+        <ul class="dropdown">
+          <li><a href="io.html">Institute Overview</a></li>
+          <li><a href="vm.html">Vision &amp; Mission</a></li>
+          <li><a href="obj.html">Objectives</a></li>
+          <li><a href="cms.html">Council Members</a></li>
+          <li><a href="cds.html">Continent &amp; Country Directors</a></li>
+          <li><a href="accr.html">Accredited Representatives and Partners</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#">Membership ▾</a>
+        <ul class="dropdown">
+          <li><a href="wj.html">Why Join</a></li>
+          <li><a href="mg.html">Membership Grade</a></li>
+          <li><a href="mf.html">Membership Fee</a></li>
+          <li><a href="ans.html">Annual Subscription</a></li>
+          <li><a href="mu.html">Membership Upgrade</a></li>
+          <li><a href="coc.html">Code of Conduct</a></li>
+          <li><a href="cpd.html">Continuous Professional Development</a></li>
+        </ul>
+      </li>
+      <li><a href="qf.html">Qualification Frameworks</a></li>
+      <li>
+        <a href="#">Certifications ▾</a>
+        <ul class="dropdown">
+          <li><a href="pc.html">Professional Certification</a></li>
+          <li><a href="cvg.html">Certification Verification Guidelines</a></li>
+        </ul>
+      </li>
+      <li class="active"><a href="faq.html">FAQ</a></li>
+      <li><a href="https://cimlglobal.us/ciml/user/" class="btn-portal">Member Portal</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+</header>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <span class="current">Frequently Asked Questions</span>
+    </div>
+    <h1>Frequently Asked Questions</h1>
+    <p>Everything you need to know about CIML membership, certifications, qualifications, and more — answered clearly and thoroughly.</p>
+  </div>
+</div>
+
+<!-- FAQ SECTION -->
+<section class="faq-section">
+  <div class="container">
+
+    <!-- Search -->
+    <div class="faq-search-wrap reveal">
+      <div class="faq-search">
+        <input type="text" id="faqSearch" placeholder="Search questions… e.g. 'membership upgrade', 'certifications', 'CPD'" oninput="filterFAQ(this.value)"/>
+        <button onclick="filterFAQ(document.getElementById('faqSearch').value)">Search</button>
+      </div>
+      <p class="search-hint">Tip: Try searching keywords like <em>affiliate</em>, <em>FCIML</em>, <em>CPD</em>, or <em>certificate verification</em>.</p>
+    </div>
+
+    <div class="faq-layout">
+
+      <!-- Sidebar -->
+      <aside class="faq-sidebar reveal">
+        <div class="faq-sidebar-inner">
+          <h3>Categories</h3>
+          <nav class="sidebar-nav" id="sidebarNav">
+            <a href="#general" class="active" onclick="scrollTo('general')">
+              <span class="cat-icon">🏛️</span> General Information
+              <span class="sidebar-count">6</span>
+            </a>
+            <a href="#membership" onclick="scrollTo('membership')">
+              <span class="cat-icon">🎓</span> Membership
+              <span class="sidebar-count">9</span>
+            </a>
+            <a href="#certification" onclick="scrollTo('certification')">
+              <span class="cat-icon">📜</span> Certification
+              <span class="sidebar-count">7</span>
+            </a>
+            <a href="#qualification" onclick="scrollTo('qualification')">
+              <span class="cat-icon">📚</span> Qualification Frameworks
+              <span class="sidebar-count">5</span>
+            </a>
+            <a href="#cpd" onclick="scrollTo('cpd')">
+              <span class="cat-icon">📈</span> CPD
+              <span class="sidebar-count">5</span>
+            </a>
+            <a href="#fees" onclick="scrollTo('fees')">
+              <span class="cat-icon">💳</span> Fees &amp; Payments
+              <span class="sidebar-count">5</span>
+            </a>
+            <a href="#verification" onclick="scrollTo('verification')">
+              <span class="cat-icon">✅</span> Certificate Verification
+              <span class="sidebar-count">4</span>
+            </a>
+            <a href="#global" onclick="scrollTo('global')">
+              <span class="cat-icon">🌍</span> Global Reach
+              <span class="sidebar-count">4</span>
+            </a>
+          </nav>
+        </div>
+        <div class="sidebar-contact">
+          <p>Didn't find your answer? Our team is happy to help.</p>
+          <a href="c.html" class="sc-btn">Contact Us</a>
+        </div>
+      </aside>
+
+      <!-- FAQ Content -->
+      <div id="faqContent">
+
+        <!-- No results -->
+        <div class="no-results" id="noResults">
+          <div class="icon">🔍</div>
+          <h3>No results found</h3>
+          <p>Try a different keyword, or <a href="c.html">contact us</a> directly.</p>
+        </div>
+
+        <!-- ===== GENERAL ===== -->
+        <div class="faq-category reveal" id="general">
+          <div class="cat-header">
+            <div class="cat-icon-wrap">🏛️</div>
+            <h2>General Information</h2>
+            <span class="cat-pill">6 Questions</span>
+          </div>
+          <div class="accordion">
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">What is the Chartered Institute of Management and Leadership (CIML)?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>The Chartered Institute of Management and Leadership (CIML, USA) is a premier professional membership organisation dedicated to advancing excellence in management and leadership worldwide. It is legally registered and incorporated under the laws of the Commonwealth of Kentucky and the State of Oklahoma, USA.</p>
+                <p>CIML functions as a recognised Professional and Membership organisation, delivering professional certifications, structured membership programmes, and cultivating leadership and managerial expertise across diverse sectors and industries globally.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">Where is CIML headquartered and how can I contact them?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>CIML is headquartered in the United States. You can reach them through the following:</p>
+                <ul>
+                  <li><strong>Address:</strong> 212 N. 2nd St., STE 100, Richmond, KY 40475, USA</li>
+                  <li><strong>Phone:</strong> +1 (859) 203-3256</li>
+                  <li><strong>Email:</strong> info@cimlglobal.us</li>
+                  <li><strong>Membership enquiries:</strong> membership@cimlglobal.us</li>
+                  <li><strong>Website:</strong> www.cimlglobal.us</li>
+                </ul>
+                <div class="info-box">For membership grade changes or upgrades, email <strong>membership@cimlglobal.us</strong> directly.</div>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">Is CIML legally recognised and internationally accredited?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>Yes. CIML is legally registered and incorporated under the laws of the Commonwealth of Kentucky and the State of Oklahoma, USA. It is a recognised professional membership body with international standing.</p>
+                <p>CIML has established a strategic partnership with EMBAC (Europe) to advance professional management standards across continents. Its certification programmes are globally accepted and recognised, and its credentials are acknowledged by employers and institutions worldwide.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">What is the vision and mission of CIML?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>CIML's vision is to be the world's leading professional body for management and leadership, recognised for its commitment to excellence, integrity, and innovation in developing management professionals globally.</p>
+                <p>Its mission is to advance excellence in management and leadership by providing structured programmes, certifications, and membership pathways that equip professionals with the knowledge, skills, and competencies to lead effectively in any environment.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">What are the main programmes CIML offers?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>CIML offers three core programme areas:</p>
+                <ul>
+                  <li><strong>Membership Programme</strong> — A graded membership pathway from Affiliate to Distinguished Fellow, recognising professional standing and experience in management and leadership.</li>
+                  <li><strong>Professional Certification</strong> — Chartered designations for middle and top management across 20+ specialist sectors, including Finance, HR, IT, Marketing, and more.</li>
+                  <li><strong>Qualification Frameworks</strong> — A progressive academic pathway from Certificate through to Executive Diploma, equipping professionals at every stage of their career.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">Does CIML have a member portal and what can I access there?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>Yes. CIML operates an online Member Portal at <a href="https://cimlglobal.us/ciml/user/" target="_blank">cimlglobal.us/ciml/user/</a>. Through the portal, members can:</p>
+                <ul>
+                  <li>Access and manage their membership profile</li>
+                  <li>Download digital membership certificates</li>
+                  <li>Verify issued certificates</li>
+                  <li>Track CPD records and professional development</li>
+                  <li>Access resources, publications, and institute updates</li>
+                  <li>Submit applications and renewal requests</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ===== MEMBERSHIP ===== -->
+        <div class="faq-category reveal" id="membership">
+          <div class="cat-header">
+            <div class="cat-icon-wrap">🎓</div>
+            <h2>Membership</h2>
+            <span class="cat-pill">9 Questions</span>
+          </div>
+          <div class="accordion">
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">What are the different CIML membership grades?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>CIML offers a tiered membership structure that reflects increasing levels of professional experience and academic achievement:</p>
+                <table class="grade-table">
+                  <thead>
+                    <tr><th>Grade</th><th>Designatory Letters</th><th>Level</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Affiliate Member</td><td>—</td><td>Entry-level, no formal experience required</td></tr>
+                    <tr><td>Graduate Member</td><td>—</td><td>Based on academic qualification only</td></tr>
+                    <tr><td>Associate Member</td><td><span class="grade-pill">ACIML</span></td><td>Early career with growing experience</td></tr>
+                    <tr><td>Full Member</td><td><span class="grade-pill">MCIML</span></td><td>Experienced professional, Bachelor's level+</td></tr>
+                    <tr><td>Fellow</td><td><span class="grade-pill">FCIML</span></td><td>Senior professional, Master's level+ with 10–15 yrs</td></tr>
+                    <tr><td>Distinguished Fellow</td><td><span class="grade-pill">DFCIML</span></td><td>Highest honour, 5+ yrs as Fellow with outstanding contribution</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">Who is eligible for Affiliate Membership?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>Affiliate Membership is the entry-level grade, suitable for anyone who has an interest in management and leadership, regardless of formal qualifications or professional experience. It is ideal for:</p>
+                <ul>
+                  <li>Students and recent graduates exploring management careers</li>
+                  <li>Professionals transitioning into a leadership role</li>
+                  <li>Individuals seeking to build their credentials in management</li>
+                </ul>
+                <p>CIML welcomes anyone with an interest in Management and Leadership to apply for Affiliate Membership.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">What are the requirements for Associate Membership (ACIML)?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>Associate Membership allows individuals to participate in CIML activities while gaining the experience required for Full Membership. Requirements include:</p>
+                <ul>
+                  <li>An approved academic qualification relevant to management or leadership</li>
+                  <li>Some professional experience in a management or leadership context</li>
+                </ul>
+                <p>Associate Members are expected to progress to another grade within not more than five years. Members may use the letters <strong>ACIML</strong> after their name.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">What qualifications and experience are needed for Full Membership (MCIML)?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>For Full Membership, applicants must hold one of the following qualifications:</p>
+                <ul>
+                  <li>CIML Advanced Diploma in Business Management and Leadership</li>
+                  <li>A Bachelor's Degree in Management or a related field from an accredited institution</li>
+                  <li>Associate Membership of a Recognised Professional Body</li>
+                </ul>
+                <p>Applicants must also demonstrate relevant professional experience in management or leadership. Those who obtained their degree during a period of employment may also be eligible. Career breaks for health, family, or redundancy do not prevent progression to Full Membership. Members use the letters <strong>MCIML</strong> after their name.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">What are the requirements for Fellow Membership (FCIML)?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>Fellow is the senior grade of CIML membership, requiring senior professional standing based on demonstrable achievement in management and leadership. Applicants must hold:</p>
+                <ul>
+                  <li>A CIML Executive Diploma in Business Leadership, <strong>or</strong></li>
+                  <li>A Master's Degree in Management or a related discipline from an accredited institution, <strong>or</strong></li>
+                  <li>Fellow Membership of a Recognised Professional Body</li>
+                </ul>
+                <p>In addition, at least one of the following professional experience criteria must be met:</p>
+                <ul>
+                  <li>Completion of ten (10) years of research in Management and Leadership with a valuable contribution to the field</li>
+                  <li>Completion of fifteen (15) years of responsible work requiring knowledge and application of Management and Leadership</li>
+                  <li>Made outstanding contributions to the development of Management and Leadership</li>
+                </ul>
+                <p>Two referees are required. Initial applications should be accompanied by qualification transcripts. Members use the letters <strong>FCIML</strong> after their name.</p>
+                <div class="info-box">Applications will not be processed until the appropriate fees are received.</div>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">What is Distinguished Fellow (DFCIML) and how is it awarded?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>Distinguished Fellow is the highest honour within CIML membership, awarded by nomination rather than direct application. Requirements include:</p>
+                <ul>
+                  <li>Not less than five (5) total years of membership as a Fellow of CIML with significant service and considerable contributions in Management and Leadership</li>
+                  <li>Nomination must be initiated by your local District Branch</li>
+                  <li>A written endorsement from a current or former CIML Council Member, Regional Director, or any DFCIML Member in good standing</li>
+                </ul>
+                <p>The endorsement must attest to your accomplishments, commitment to management and leadership, and professionalism. Distinguished Fellows may use <strong>DFCIML</strong> after their name.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">How do I apply for CIML Membership?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>To apply for CIML Membership:</p>
+                <ul>
+                  <li>Contact an accredited CIML representative in your region (see the <a href="accr.html">Accredited Representatives page</a>)</li>
+                  <li>Supply all required information on the application form, including qualification transcripts where applicable</li>
+                  <li>Indicate your agreement to the declaration — this constitutes a contract to abide by the rules of the Institute</li>
+                  <li>Pay the appropriate application and membership fee</li>
+                </ul>
+                <p>CIML validates all applications to ensure entry requirements are met. Some applications may take longer to process where standard components do not apply.</p>
+                <div class="info-box">To apply, contact your nearest accredited representative or visit the <a href="app.html">application page</a>.</div>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">Can I upgrade my membership grade?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>Yes. CIML offers a clearly defined professional progression route. Members can upgrade their membership grade as they gain more experience, academic qualifications, and leadership contributions. For example, an Associate Member can progress to Full Member, and a Full Member to Fellow.</p>
+                <p>To change or upgrade your membership grade, email <a href="mailto:membership@cimlglobal.us">membership@cimlglobal.us</a> with your details. You must meet the entry requirements for the target grade.</p>
+                <div class="info-box">Associate Members are expected to apply for transfer to another grade within five years of joining at that level.</div>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">What benefits do CIML members receive?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>CIML membership provides a wide range of professional benefits, including:</p>
+                <ul>
+                  <li>Use of professional designatory letters (ACIML, MCIML, FCIML, or DFCIML) after your name</li>
+                  <li>Access to a global community of management and leadership professionals across 70+ countries</li>
+                  <li>Structured CPD programmes to support lifelong learning and career advancement</li>
+                  <li>Career support services including mentoring, job placement access, and networking</li>
+                  <li>Access to research publications, industry insights, and practical leadership tools</li>
+                  <li>Ability to publish in CIML journals and contribute to policy discussions</li>
+                  <li>Discounts on training, events, and workshops</li>
+                  <li>A pathway to Chartered Leadership Status and higher professional grades</li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ===== CERTIFICATION ===== -->
+        <div class="faq-category reveal" id="certification">
+          <div class="cat-header">
+            <div class="cat-icon-wrap">📜</div>
+            <h2>Professional Certification</h2>
+            <span class="cat-pill">7 Questions</span>
+          </div>
+          <div class="accordion">
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">What is the CIML Professional Certification Programme?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>The CIML Professional Certification Programme is designed to develop and validate high-performance management and leadership skills. It aims to create a global standard of managerial competence by equipping managers with the skills and strategies needed to succeed in the ever-challenging business environment.</p>
+                <p>Courses are seasoned with relevant and up-to-date information, integrating theory with real-world business challenges and fostering critical thinking. All CIML certification courses are globally accepted and recognised, and are available through accredited representatives/partners worldwide.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">What are the two categories of CIML Professional Certification?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>CIML Professional Certification is divided into two categories:</p>
+                <ul>
+                  <li><strong>Chartered Management Professionals (CMP)</strong> — Designed for Middle Management level professionals seeking specialist designation in their field.</li>
+                  <li><strong>Chartered Managers</strong> — Designed for Top Level Managers seeking the highest chartered designation in their specialist area.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">What specialist Chartered Manager designations are available?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>CIML offers Chartered Manager certification across more than 20 specialist disciplines, including:</p>
+                <ul>
+                  <li>Chartered Financial Manager (CFMgr)</li>
+                  <li>Chartered Operations Manager (COMgr)</li>
+                  <li>Chartered Human Resources Manager (CHRMgr)</li>
+                  <li>Chartered Marketing Manager (CMMgr)</li>
+                  <li>Chartered Project Manager (CPMgr)</li>
+                  <li>Chartered Information Technology Manager (CITMgr)</li>
+                  <li>Chartered Risk Manager (CRMgr)</li>
+                  <li>Chartered Sales Manager (CSMgr)</li>
+                  <li>Chartered Business Manager (CBMgr)</li>
+                  <li>Chartered Health Care Manager (CHCMgr)</li>
+                  <li>Chartered Engineering Manager (CEMgr)</li>
+                  <li>Chartered Security Manager (CSMgr)</li>
+                  <li>Chartered Education Manager (CEMgr)</li>
+                  <li>Chartered Logistics Manager (CLMgr)</li>
+                  <li>Chartered Transport Manager (CTMgr)</li>
+                  <li>Chartered Oil &amp; Gas Manager (COGMgr)</li>
+                  <li>Chartered Fraud Manager (CFMgr)</li>
+                  <li>Chartered Cost Manager (CCMgr)</li>
+                  <li>Chartered Certified Strategic Manager (CSMgr)</li>
+                  <li>Chartered Customer Service Manager (CCSMgr)</li>
+                  <li>Chartered Catering &amp; Hotel Manager (CCHMgr), and more</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">Who is eligible for Professional Certification?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>Professional Certification is designed for practising managers and professionals who wish to obtain a Chartered designation in their specialist area. Eligibility generally requires:</p>
+                <ul>
+                  <li>Relevant professional experience in a management or leadership capacity</li>
+                  <li>For Chartered Manager level: Senior or top-level management standing</li>
+                  <li>For Chartered Management Professionals: Middle management level experience</li>
+                </ul>
+                <p>Contact your nearest CIML accredited representative for specific eligibility requirements for the certification you are interested in.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">How are CIML certification courses delivered?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>CIML certification courses are available globally through accredited representatives and partners. Delivery modes include:</p>
+                <ul>
+                  <li>Distance/online learning, allowing busy professionals to learn at their own pace</li>
+                  <li>Practical, case study-based curriculum with real-world business simulations</li>
+                  <li>Physical learning at accredited partner centres where available</li>
+                </ul>
+                <p>Contact CIML or your nearest accredited representative to find the most suitable delivery option in your region.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">Are CIML certifications internationally recognised?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>Yes. CIML certifications are globally accepted and recognised. The institute has a presence in over 70 countries, and its credentials are acknowledged by employers and organisations worldwide. The strategic partnership with EMBAC (Europe) further strengthens the international standing of CIML credentials across continents.</p>
+                <p>CIML certification enhances a member's credentials in leadership, project management, organisational strategy, and governance, and employers internationally often prioritise CIML members for leadership and executive roles.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">How do I apply for a Professional Certification?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>To apply for a Professional Certification:</p>
+                <ul>
+                  <li>Visit the <a href="pc.html">Professional Certification page</a> to review available certifications</li>
+                  <li>Contact your nearest CIML accredited representative for guidance on eligibility and enrolment</li>
+                  <li>Complete the application form with all requested information</li>
+                  <li>Submit relevant documentation (e.g., professional experience records, qualifications)</li>
+                  <li>Pay the applicable certification fee</li>
+                </ul>
+                <div class="info-box">You can also apply directly via the <a href="app.html">Apply Now</a> page or the Member Portal.</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ===== QUALIFICATION ===== -->
+        <div class="faq-category reveal" id="qualification">
+          <div class="cat-header">
+            <div class="cat-icon-wrap">📚</div>
+            <h2>Qualification Frameworks</h2>
+            <span class="cat-pill">5 Questions</span>
+          </div>
+          <div class="accordion">
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">What is the CIML Qualification Framework?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>The CIML Qualification Framework is a progressive and structured academic pathway designed to equip professionals with the knowledge, skills, and competencies necessary to excel at every stage of their management journey. It provides an internationally recognised qualification enabling practising managers and professionals to meet the challenges of the future.</p>
+                <p>The framework is built on a practical curriculum delivered via online distance learning, incorporating business simulations, case studies, and projects to accelerate learning and prepare students for leadership positions in the modern business world.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">What qualifications does the CIML framework include?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>The CIML Qualification Framework comprises four progressive levels:</p>
+                <ul>
+                  <li><strong>Certificate in Business Management and Leadership</strong> — Foundation level qualification</li>
+                  <li><strong>Diploma in Business Management and Leadership</strong> — Intermediate qualification building on the Certificate</li>
+                  <li><strong>Advanced Diploma in Business Management and Leadership</strong> — Requires completion of the Diploma (or equivalent) plus 3 years of post-qualification management experience</li>
+                  <li><strong>Executive Diploma in Business Leadership</strong> — The highest qualification in the framework, required for Fellow membership eligibility</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">Who is the CIML Qualification Framework designed for?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>The qualification framework is designed for a wide range of learners, including:</p>
+                <ul>
+                  <li>Undergraduates and postgraduates seeking management credentials</li>
+                  <li>Experienced practitioners and professionals looking to formalise their knowledge</li>
+                  <li>Working professionals who require the flexibility of distance learning</li>
+                  <li>Individuals with career and research ambitions in management and leadership</li>
+                </ul>
+                <p>The programmes are accessible globally through an online distance learning platform, allowing professionals to study on their own terms and timeline.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">What are the entry requirements for the Advanced Diploma?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>To enrol for the Advanced Diploma in Business Management and Leadership, applicants must have:</p>
+                <ul>
+                  <li>Successful completion of a CIML Diploma in Business Management and Leadership, <strong>or</strong></li>
+                  <li>Any recognised Diploma in a relevant discipline plus 3 years of post-qualification experience in a management or leadership field</li>
+                </ul>
+                <p>Upon successful completion of the Advanced Diploma, graduates may be eligible for Full Membership (MCIML) of CIML.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">How does the Qualification Framework relate to CIML Membership?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>The CIML Qualification Framework is directly linked to membership progression:</p>
+                <ul>
+                  <li>The <strong>Diploma</strong> supports Graduate Membership eligibility</li>
+                  <li>The <strong>Advanced Diploma</strong> (plus experience) supports Full Membership (MCIML)</li>
+                  <li>The <strong>Executive Diploma</strong> is one of the qualifying credentials for Fellow Membership (FCIML)</li>
+                </ul>
+                <p>Completing qualifications within the framework therefore creates a clear, integrated pathway from academic study to professional membership grades.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ===== CPD ===== -->
+        <div class="faq-category reveal" id="cpd">
+          <div class="cat-header">
+            <div class="cat-icon-wrap">📈</div>
+            <h2>Continuous Professional Development (CPD)</h2>
+            <span class="cat-pill">5 Questions</span>
+          </div>
+          <div class="accordion">
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">What is CPD and why is it important for CIML members?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>Continuous Professional Development (CPD) is the ongoing process of learning and skills enhancement that professionals undertake throughout their career. CIML emphasises lifelong learning through structured CPD programmes to ensure members remain up-to-date with the latest trends, regulations, and best practices in management and leadership.</p>
+                <p>CPD is essential because it keeps members competitive, informed, and current with global management practices. It also qualifies members for higher professional grades and chartered status.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">How does CPD help me progress to higher CIML membership grades?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>CIML members can accumulate CPD credits that qualify them for higher professional grades and chartered status. CPD activities demonstrate a commitment to ongoing learning and professional excellence — key criteria for membership progression.</p>
+                <p>By consistently engaging with CPD, members can build the evidence required to apply for higher membership grades, from Associate to Full Member, and from Full Member to Fellow, alongside meeting the required academic and experience criteria.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">What types of activities count as CPD?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>CPD activities may include:</p>
+                <ul>
+                  <li><strong>Formal learning:</strong> Attending CIML or partner workshops, seminars, training programmes, and conferences</li>
+                  <li><strong>Self-directed learning:</strong> Reading management publications, research papers, and industry insights</li>
+                  <li><strong>Practice-based learning:</strong> On-the-job training, project work, or taking on new management responsibilities</li>
+                  <li><strong>Professional activity:</strong> Publishing in CIML journals, contributing to policy discussions, mentoring, and speaking at events</li>
+                  <li><strong>Networking:</strong> Participation in professional networks and knowledge-sharing communities</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">Does CIML offer CPD resources and events?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>Yes. CIML provides access to a wide range of CPD resources for members, including:</p>
+                <ul>
+                  <li>Research publications and industry insight reports</li>
+                  <li>Workshops, webinars, and training events</li>
+                  <li>CIML's annual conference and regional events</li>
+                  <li>Practical leadership and management tools available through the Member Portal</li>
+                  <li>Access to CIML journals for publishing thought leadership</li>
+                </ul>
+                <div class="info-box">Visit the <a href="cpd.html">CPD page</a> for the latest available resources and events.</div>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">What is Chartered Leadership Status and how do I achieve it?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>Chartered Leadership Status is the highest mark of professional achievement within CIML, demonstrating mastery in leadership practice and a commitment to ethical and innovative management.</p>
+                <p>Achieving it requires demonstrating consistent, sustained excellence across academic qualifications, professional experience, CPD engagement, and contribution to the field of management and leadership. It is most commonly associated with the Fellow (FCIML) and Distinguished Fellow (DFCIML) grades.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ===== FEES ===== -->
+        <div class="faq-category reveal" id="fees">
+          <div class="cat-header">
+            <div class="cat-icon-wrap">💳</div>
+            <h2>Fees &amp; Payments</h2>
+            <span class="cat-pill">5 Questions</span>
+          </div>
+          <div class="accordion">
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">What fees are associated with CIML membership?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>CIML membership involves two main types of fees:</p>
+                <ul>
+                  <li><strong>Application/Registration Fee:</strong> A one-time fee paid upon submitting your membership application. Applications will not be processed until this fee is received.</li>
+                  <li><strong>Annual Subscription Fee:</strong> A yearly fee paid by members to maintain their active status with CIML.</li>
+                </ul>
+                <p>Fee amounts vary by membership grade. For the latest fee schedule, visit the <a href="mf.html">Membership Fee page</a> or contact your accredited representative.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">What is the Annual Subscription and what does it cover?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>The Annual Subscription is the yearly fee paid by CIML members to maintain their active status with the institute. It covers continued access to all membership benefits, including:</p>
+                <ul>
+                  <li>Right to use your CIML designatory letters (ACIML, MCIML, FCIML, etc.)</li>
+                  <li>Access to the Member Portal, resources, and publications</li>
+                  <li>Participation in CIML events, workshops, and CPD activities</li>
+                  <li>Continued standing within the global CIML community</li>
+                  <li>Eligibility to appear in the CIML membership directory</li>
+                </ul>
+                <div class="info-box">For details on Annual Subscription amounts, visit the <a href="ans.html">Annual Subscription page</a>.</div>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">What happens if I do not pay my annual subscription?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>Failure to pay the annual subscription will result in your membership becoming inactive. An inactive membership means:</p>
+                <ul>
+                  <li>You may no longer use CIML designatory letters after your name</li>
+                  <li>Access to member benefits, the portal, and resources may be suspended</li>
+                  <li>Your membership standing and CPD records may be affected</li>
+                </ul>
+                <p>Members who lapse may be able to reinstate their membership by paying outstanding subscriptions. Contact <a href="mailto:membership@cimlglobal.us">membership@cimlglobal.us</a> for reinstatement guidance.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">Are there separate fees for Certification and Qualification programmes?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>Yes. Professional Certification and Qualification programmes have their own fees separate from membership fees. These cover enrolment, learning materials, assessment, and certification issuance.</p>
+                <p>Specific fee amounts for each certification or qualification vary by programme and are available through your nearest accredited CIML representative or via the Member Portal. Contact <a href="mailto:info@cimlglobal.us">info@cimlglobal.us</a> for programme-specific pricing.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">How can I make payments to CIML?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>Payment methods are handled through your accredited CIML representative or directly via the CIML Member Portal. Payments may be accepted via:</p>
+                <ul>
+                  <li>Bank transfer or wire transfer</li>
+                  <li>Online payment through the Member Portal</li>
+                  <li>Direct payment through your accredited regional representative</li>
+                </ul>
+                <p>For payment details and instructions, contact <a href="mailto:info@cimlglobal.us">info@cimlglobal.us</a> or your nearest accredited representative. Always ensure you receive a receipt or confirmation of payment.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ===== VERIFICATION ===== -->
+        <div class="faq-category reveal" id="verification">
+          <div class="cat-header">
+            <div class="cat-icon-wrap">✅</div>
+            <h2>Certificate Verification</h2>
+            <span class="cat-pill">4 Questions</span>
+          </div>
+          <div class="accordion">
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">How can employers or third parties verify a CIML certificate?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>CIML provides an online Certificate Verification Portal that allows employers, institutions, and third parties to authenticate the validity of any certificate or credential issued by the institute.</p>
+                <p>To verify a certificate:</p>
+                <ul>
+                  <li>Visit the CIML Certificate Verification Portal at <a href="https://cimlglobal.us/ciml/user/" target="_blank">cimlglobal.us/ciml/user/</a></li>
+                  <li>Enter the certificate number or relevant member details as prompted</li>
+                  <li>The system will confirm the authenticity and details of the certificate</li>
+                </ul>
+                <div class="info-box">Verification confirms that the certificate was legitimately issued by CIML and has not been falsified.</div>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">How do I download my CIML membership certificate?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>Digital membership certificates are available through the CIML Member Portal. Log in to your account at <a href="https://cimlglobal.us/ciml/user/" target="_blank">cimlglobal.us/ciml/user/</a> and navigate to the certificates section of your profile. From there you can view and download your current membership certificate.</p>
+                <p>If you are experiencing issues accessing your certificate, contact <a href="mailto:membership@cimlglobal.us">membership@cimlglobal.us</a> for assistance.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">What should I do if I suspect a fraudulent CIML certificate?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>If you encounter a CIML certificate you believe may be fraudulent or suspect that someone is falsely claiming CIML membership, please:</p>
+                <ul>
+                  <li>Use the <a href="https://cimlglobal.us/ciml/user/" target="_blank">Certificate Verification Portal</a> to check its authenticity</li>
+                  <li>Report your concern immediately to CIML at <a href="mailto:info@cimlglobal.us">info@cimlglobal.us</a></li>
+                  <li>Provide as much detail as possible, including the certificate number and the individual's details</li>
+                </ul>
+                <p>CIML takes integrity and accountability very seriously and will investigate all reports of fraudulent use of its credentials.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">What are the CIML Certification Verification Guidelines?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>CIML has established formal Certification Verification Guidelines to ensure that all issued credentials can be reliably authenticated. These guidelines cover:</p>
+                <ul>
+                  <li>How certificates are issued and tracked within CIML's secure database</li>
+                  <li>The process for third-party employers and institutions to request verification</li>
+                  <li>The standards CIML upholds to protect the integrity of its credentials globally</li>
+                </ul>
+                <p>Full details are available on the <a href="cvg.html">Certification Verification Guidelines page</a>.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ===== GLOBAL ===== -->
+        <div class="faq-category reveal" id="global">
+          <div class="cat-header">
+            <div class="cat-icon-wrap">🌍</div>
+            <h2>Global Reach &amp; Partnerships</h2>
+            <span class="cat-pill">4 Questions</span>
+          </div>
+          <div class="accordion">
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">In how many countries is CIML represented?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>CIML currently has representation and membership across more than 70 countries worldwide. Countries with active CIML presence include Nigeria, Ghana, Sierra Leone, Benin Republic, Gambia, the United Kingdom, the United States, and many more across Africa, Europe, and beyond.</p>
+                <p>CIML operates through a network of Continent Directors, Country Directors, and Accredited Representatives to ensure accessible, localised support for members globally.</p>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">Who are CIML's key international partners?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>CIML has established strategic partnerships and accreditations with reputable bodies to enhance the value of its credentials globally. Key partners and recognised bodies include:</p>
+                <ul>
+                  <li><strong>EMBAC (Europe)</strong> — Strategic partner announced in February 2026 to advance professional management standards across continents</li>
+                  <li><strong>ICMD Global</strong> — Partner body supporting management development internationally</li>
+                  <li><strong>Kentucky State Registry</strong> and <strong>Oklahoma Registry</strong> — Legal registration authorities in the USA</li>
+                  <li><strong>Leadership Alliance</strong> and other accredited professional organisations</li>
+                  <li>120+ partner institutions globally</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">How do I find an accredited CIML representative in my country?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>CIML has a network of accredited representatives and partners in many countries who can assist with membership applications, certification enrolment, and local support.</p>
+                <p>To find your nearest accredited representative:</p>
+                <ul>
+                  <li>Visit the <a href="accr.html">Accredited Representatives and Partners page</a> on the CIML website</li>
+                  <li>Browse by region or country to find the relevant contact</li>
+                  <li>Alternatively, contact CIML directly at <a href="mailto:info@cimlglobal.us">info@cimlglobal.us</a> or call +1 (859) 203-3256 for a referral</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-btn" onclick="toggle(this)">
+                <span class="acc-question">Can I apply for CIML membership or certification from outside the USA?</span>
+                <span class="acc-chevron">▾</span>
+              </button>
+              <div class="acc-body">
+                <p>Absolutely. CIML is a global organisation and welcomes members from all countries. You do not need to be based in the United States to join. Applications can be made through:</p>
+                <ul>
+                  <li>Your nearest CIML accredited representative in your country or region</li>
+                  <li>The online CIML Member Portal at <a href="https://cimlglobal.us/ciml/user/" target="_blank">cimlglobal.us/ciml/user/</a></li>
+                  <li>Direct application by contacting CIML headquarters</li>
+                </ul>
+                <p>CIML's qualification and certification programmes are fully accessible online, making them convenient for international professionals to complete regardless of location.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Still have questions -->
+        <div class="still-questions reveal">
+          <h3>Still Have Questions?</h3>
+          <p>Our team is ready to assist you with any enquiry about CIML membership, certifications, qualifications, or anything else.</p>
+          <div class="sq-btns">
+            <a href="c.html" class="btn-primary">Contact Us</a>
+            <a href="https://cimlglobal.us/ciml/user/" class="btn-outline-white" target="_blank">Member Portal</a>
+          </div>
+        </div>
+
+      </div><!-- /faqContent -->
+    </div><!-- /faq-layout -->
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-logo-wrap">
+            <img src="assets/logos/logo.png" alt="CIML Logo" class="footer-logo"/>
+          </div>
+          <p>The Chartered Institute of Management and Leadership (CIML, USA) is a premier professional membership organisation dedicated to advancing excellence in management and leadership worldwide.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com" target="_blank" rel="noopener" class="fsocial-icon" title="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="https://www.twitter.com" target="_blank" rel="noopener" class="fsocial-icon" title="Twitter/X"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="fsocial-icon" title="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="https://www.instagram.com" target="_blank" rel="noopener" class="fsocial-icon" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://www.youtube.com" target="_blank" rel="noopener" class="fsocial-icon" title="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="io.html">About CIML</a></li>
+            <li><a href="mg.html">Membership Grade</a></li>
+            <li><a href="mu.html">Membership Upgrade</a></li>
+            <li><a href="cms.html">Council Members</a></li>
+            <li><a href="https://cimlglobal.us/ciml/user/">Certificate Verification</a></li>
+            <li><a href="c.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Our Programmes</h4>
+          <ul>
+            <li><a href="pc.html">Professional Certification</a></li>
+            <li><a href="qf.html">Qualification Frameworks</a></li>
+            <li><a href="cpd.html">CPD Programmes</a></li>
+            <li><a href="wj.html">Why Join Us</a></li>
+            <li><a href="ans.html">Annual Subscription</a></li>
+            <li><a href="coc.html">Code of Conduct</a></li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h4>Newsletter</h4>
+          <p>Enter your email and we'll send you news and updates from CIML.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Your email address"/>
+            <button>Subscribe</button>
+          </div>
+          <div class="footer-contact-info">
+            <div class="fcontact"><span class="fcontact-icon">📍</span><span>212 N. 2nd St., STE 100 Richmond, KY 40475, USA</span></div>
+            <div class="fcontact"><span class="fcontact-icon">📞</span><span>+1 (859) 203-3256</span></div>
+            <div class="fcontact"><span class="fcontact-icon">✉</span><span>info@cimlglobal.us</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 Chartered Institute of Management and Leadership (CIML). All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="pp.html">Privacy Policy</a>
+      <a href="tu.html">Terms of Service</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---- HAMBURGER ----
+  function toggleMenu() {
+    const menu = document.getElementById('navMenu');
+    const ham = document.getElementById('hamburger');
+    menu.classList.toggle('open');
+    ham.classList.toggle('active');
+    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+  }
+  document.addEventListener('click', function(e) {
+    const menu = document.getElementById('navMenu');
+    const ham = document.getElementById('hamburger');
+    if (menu.classList.contains('open') && !menu.contains(e.target) && !ham.contains(e.target)) {
+      menu.classList.remove('open');
+      ham.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  });
+
+  // ---- ACCORDION ----
+  function toggle(btn) {
+    const item = btn.closest('.acc-item');
+    const isOpen = item.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.acc-item.open').forEach(i => i.classList.remove('open'));
+    // Open clicked if it was closed
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // ---- SCROLL REVEAL ----
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ---- SIDEBAR ACTIVE STATE ON SCROLL ----
+  const categories = document.querySelectorAll('.faq-category');
+  const sidebarLinks = document.querySelectorAll('.sidebar-nav a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    categories.forEach(cat => {
+      if (window.scrollY >= cat.offsetTop - 140) current = cat.id;
+    });
+    sidebarLinks.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+    });
+  });
+
+  // ---- SMOOTH SCROLL ----
+  function scrollTo(id) {
+    const el = document.getElementById(id);
+    if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  }
+
+  // ---- SEARCH / FILTER ----
+  function filterFAQ(query) {
+    const q = query.trim().toLowerCase();
+    const noResults = document.getElementById('noResults');
+    let anyVisible = false;
+
+    document.querySelectorAll('.acc-item').forEach(item => {
+      const text = item.innerText.toLowerCase();
+      const match = !q || text.includes(q);
+      item.style.display = match ? '' : 'none';
+      if (match) anyVisible = true;
+    });
+
+    // Show/hide categories based on whether they have visible items
+    document.querySelectorAll('.faq-category').forEach(cat => {
+      const visibleItems = cat.querySelectorAll('.acc-item:not([style*="display: none"])');
+      cat.style.display = visibleItems.length > 0 ? '' : 'none';
+    });
+
+    noResults.style.display = anyVisible ? 'none' : 'block';
+
+    // If there's a matching item, open it
+    if (q) {
+      document.querySelectorAll('.acc-item').forEach(item => {
+        if (item.style.display !== 'none') {
+          const text = item.querySelector('.acc-question').innerText.toLowerCase();
+          if (text.includes(q)) item.classList.add('open');
+        }
+      });
+    } else {
+      document.querySelectorAll('.acc-item.open').forEach(i => i.classList.remove('open'));
+    }
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Code of Conduct – CIML | Chartered Institute of Management & Leadership</title>
+  <link rel="icon" href="assets/logos/logo.png" type="image/png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy:   #0b1e3d;
+      --gold:   #c9972e;
+      --gold-lt:#f0c86a;
+      --white:  #ffffff;
+      --off:    #f5f5f0;
+      --text:   #2d2d2d;
+      --muted:  #6b7280;
+      --border: #e0ddd6;
+      --radius: 6px;
+      --transition: 0.3s ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===== TOP BAR ===== */
+    .topbar { background: var(--navy); color: rgba(255,255,255,0.75); font-size: 0.78rem; padding: 6px 0; }
+    .topbar .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .topbar a { color: rgba(255,255,255,0.75); transition: color var(--transition); }
+    .topbar a:hover { color: var(--gold-lt); }
+    .topbar .left { display: flex; gap: 20px; align-items: center; }
+    .topbar .right { display: flex; gap: 16px; align-items: center; }
+    .topbar .social-icons { display: flex; gap: 10px; }
+    .topbar .social-icons a { color: rgba(255,255,255,0.7); display: flex; align-items: center; transition: color var(--transition); }
+    .topbar .social-icons a:hover { color: var(--gold-lt); }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===== HEADER ===== */
+    header { background: var(--white); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; max-width: 1200px; margin: 0 auto; }
+    .nav-brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .nav-brand img { height: 58px; width: auto; object-fit: contain; }
+    .nav-brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .nav-brand-text .acronym { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 700; color: var(--navy); letter-spacing: 0.04em; line-height: 1; }
+    .nav-brand-text .fullname { font-family: 'Cormorant Garamond', serif; font-size: 0.82rem; font-weight: 600; color: var(--navy); text-transform: uppercase; letter-spacing: 0.12em; line-height: 1.3; }
+    .nav-menu { display: flex; align-items: center; gap: 4px; }
+    .nav-menu > li { position: relative; }
+    .nav-menu > li > a { display: block; padding: 10px 14px; font-size: 0.88rem; font-weight: 500; color: var(--navy); border-radius: var(--radius); transition: all var(--transition); white-space: nowrap; }
+    .nav-menu > li > a:hover, .nav-menu > li.active > a { color: var(--gold); }
+    .dropdown { position: absolute; top: 100%; left: 0; background: var(--white); min-width: 220px; border-top: 3px solid var(--gold); box-shadow: 0 8px 28px rgba(0,0,0,0.12); border-radius: 0 0 var(--radius) var(--radius); opacity: 0; visibility: hidden; transform: translateY(8px); transition: all 0.25s ease; z-index: 999; }
+    .nav-menu > li:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+    .dropdown li a { display: block; padding: 10px 18px; font-size: 0.84rem; color: var(--text); border-bottom: 1px solid var(--border); transition: all var(--transition); }
+    .dropdown li:last-child a { border-bottom: none; }
+    .dropdown li a:hover { background: var(--off); color: var(--gold); padding-left: 24px; }
+    .btn-portal { background: var(--gold); color: var(--white) !important; padding: 10px 22px !important; border-radius: 30px; font-weight: 600; letter-spacing: 0.02em; transition: background var(--transition), transform var(--transition); }
+    .btn-portal:hover { background: var(--navy) !important; transform: translateY(-1px); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; border-radius: 6px; z-index: 1001; position: relative; }
+    .hamburger span { display: block; width: 24px; height: 2.5px; background: var(--navy); border-radius: 2px; transition: all 0.3s; }
+    .hamburger.active { background: rgba(11,30,61,0.08); border: 1.5px solid rgba(11,30,61,0.2); }
+    .hamburger.active span { background: var(--navy); }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ===== PAGE HERO ===== */
+    .page-hero { background: linear-gradient(135deg, var(--navy) 60%, #173060); padding: 72px 0 60px; position: relative; overflow: hidden; }
+    .page-hero::before { content: ''; position: absolute; width: 500px; height: 500px; border-radius: 50%; border: 70px solid rgba(201,151,46,0.07); top: -160px; right: -100px; }
+    .page-hero::after { content: ''; position: absolute; width: 300px; height: 300px; border-radius: 50%; border: 50px solid rgba(201,151,46,0.05); bottom: -100px; left: 60px; }
+    .page-hero .container { position: relative; z-index: 1; }
+    .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: rgba(255,255,255,0.55); margin-bottom: 18px; flex-wrap: wrap; }
+    .breadcrumb a { color: rgba(255,255,255,0.55); transition: color var(--transition); }
+    .breadcrumb a:hover { color: var(--gold-lt); }
+    .breadcrumb span { color: var(--gold-lt); }
+    .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); color: var(--white); line-height: 1.2; margin-bottom: 14px; }
+    .page-hero p { color: rgba(255,255,255,0.72); font-size: 1rem; max-width: 600px; line-height: 1.7; }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===== SECTION COMMONS ===== */
+    section { padding: 80px 0; }
+    .section-tag { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .section-tag::before { content: ''; display: block; width: 30px; height: 2px; background: var(--gold); }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--navy); line-height: 1.25; margin-bottom: 14px; }
+    .section-lead { color: var(--muted); font-size: 0.98rem; line-height: 1.75; }
+
+    /* ===== INTRO STRIP ===== */
+    .intro-strip { background: var(--off); padding: 48px 0; border-bottom: 1px solid var(--border); }
+    .intro-strip .inner { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .intro-card { display: flex; gap: 16px; align-items: flex-start; }
+    .intro-icon { width: 48px; height: 48px; border-radius: 50%; background: rgba(201,151,46,0.12); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+    .intro-card h4 { font-size: 0.9rem; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+    .intro-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+    /* ===== APPLICABILITY ===== */
+    .applicability { background: var(--white); }
+    .app-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+    .grade-pills { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+    .grade-pill { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border: 1.5px solid var(--border); border-radius: 8px; transition: all var(--transition); }
+    .grade-pill:hover { border-color: var(--gold); background: rgba(201,151,46,0.04); transform: translateX(4px); }
+    .grade-pill .pill-badge { min-width: 80px; text-align: center; background: var(--navy); color: var(--white); font-family: 'Cormorant Garamond', serif; font-size: 0.82rem; font-weight: 700; padding: 5px 12px; border-radius: 20px; letter-spacing: 0.04em; }
+    .grade-pill .pill-name { font-size: 0.88rem; font-weight: 500; color: var(--navy); }
+    .app-intro { font-size: 0.95rem; color: var(--muted); line-height: 1.8; margin-bottom: 12px; }
+
+    /* ===== COMMITMENT BOX ===== */
+    .commitment-box { background: linear-gradient(135deg, var(--navy), #173060); border-radius: 10px; padding: 36px 40px; color: var(--white); position: relative; overflow: hidden; }
+    .commitment-box::before { content: '"'; position: absolute; top: -10px; left: 20px; font-family: 'Playfair Display', serif; font-size: 10rem; color: rgba(201,151,46,0.12); line-height: 1; }
+    .commitment-box p { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-style: italic; line-height: 1.8; color: rgba(255,255,255,0.9); position: relative; z-index: 1; }
+    .commitment-box .commitment-footer { margin-top: 20px; font-size: 0.8rem; color: rgba(255,255,255,0.5); font-style: normal; position: relative; z-index: 1; text-transform: uppercase; letter-spacing: 0.1em; }
+
+    /* ===== CORE PRINCIPLES ===== */
+    .core-principles { background: var(--off); }
+    .principles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px; }
+    .principle-card { background: var(--white); border-radius: 8px; padding: 28px; border-top: 3px solid var(--gold); box-shadow: 0 2px 10px rgba(0,0,0,0.05); transition: all var(--transition); }
+    .principle-card:hover { box-shadow: 0 12px 30px rgba(0,0,0,0.1); transform: translateY(-4px); }
+    .principle-icon { width: 52px; height: 52px; border-radius: 50%; background: rgba(201,151,46,0.1); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 16px; }
+    .principle-num { font-family: 'Playfair Display', serif; font-size: 0.75rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 6px; }
+    .principle-card h4 { font-size: 0.96rem; font-weight: 600; color: var(--navy); margin-bottom: 10px; }
+    .principle-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+    .principle-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .principle-list li { font-size: 0.8rem; color: var(--muted); line-height: 1.55; padding-left: 14px; position: relative; }
+    .principle-list li::before { content: '›'; position: absolute; left: 0; color: var(--gold); font-size: 1rem; top: -1px; }
+
+    /* ===== SPECIFIC STANDARDS ===== */
+    .standards { background: var(--white); }
+    .standards-accordion { display: flex; flex-direction: column; gap: 12px; margin-top: 40px; }
+    .accordion-item { border: 1.5px solid var(--border); border-radius: 8px; overflow: hidden; transition: border-color var(--transition); }
+    .accordion-item.open { border-color: var(--gold); }
+    .accordion-header { display: flex; align-items: center; gap: 16px; padding: 20px 24px; cursor: pointer; user-select: none; transition: background var(--transition); }
+    .accordion-header:hover { background: var(--off); }
+    .accordion-item.open .accordion-header { background: var(--navy); }
+    .accordion-icon { width: 42px; height: 42px; border-radius: 50%; background: rgba(201,151,46,0.1); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; transition: background var(--transition); }
+    .accordion-item.open .accordion-icon { background: rgba(201,151,46,0.2); }
+    .accordion-header h4 { font-size: 0.94rem; font-weight: 600; color: var(--navy); flex: 1; transition: color var(--transition); }
+    .accordion-item.open .accordion-header h4 { color: var(--white); }
+    .accordion-arrow { font-size: 0.9rem; color: var(--gold); transition: transform var(--transition); }
+    .accordion-item.open .accordion-arrow { transform: rotate(180deg); }
+    .accordion-body { display: none; padding: 0 24px 24px; }
+    .accordion-item.open .accordion-body { display: block; }
+    .accordion-body ul { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .accordion-body ul li { font-size: 0.84rem; color: var(--muted); line-height: 1.65; padding-left: 18px; position: relative; }
+    .accordion-body ul li::before { content: '✓'; position: absolute; left: 0; color: var(--gold); font-size: 0.78rem; top: 1px; font-weight: 700; }
+
+    /* ===== GRADE RESPONSIBILITIES ===== */
+    .grade-responsibilities { background: var(--off); }
+    .grade-table { width: 100%; border-collapse: collapse; margin-top: 36px; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.07); }
+    .grade-table thead tr { background: var(--navy); }
+    .grade-table thead th { padding: 16px 20px; text-align: left; font-size: 0.8rem; font-weight: 600; color: rgba(255,255,255,0.85); text-transform: uppercase; letter-spacing: 0.08em; }
+    .grade-table tbody tr { border-bottom: 1px solid var(--border); transition: background var(--transition); }
+    .grade-table tbody tr:last-child { border-bottom: none; }
+    .grade-table tbody tr:hover { background: var(--white); }
+    .grade-table tbody td { padding: 18px 20px; font-size: 0.84rem; color: var(--text); vertical-align: top; line-height: 1.65; }
+    .grade-badge { display: inline-block; background: var(--navy); color: var(--white); font-family: 'Cormorant Garamond', serif; font-size: 0.82rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; letter-spacing: 0.04em; white-space: nowrap; }
+    .grade-name { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 5px; font-weight: 400; }
+
+    /* ===== ENFORCEMENT ===== */
+    .enforcement { background: var(--navy); }
+    .enforcement .section-title { color: var(--white); }
+    .enforcement .section-lead { color: rgba(255,255,255,0.65); }
+    .enforcement-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 44px; }
+    .enforcement-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 24px 20px; text-align: center; transition: all var(--transition); }
+    .enforcement-card:hover { background: rgba(201,151,46,0.12); border-color: var(--gold); transform: translateY(-4px); }
+    .enforcement-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: rgba(201,151,46,0.3); line-height: 1; margin-bottom: 12px; }
+    .enforcement-card h4 { font-size: 0.9rem; font-weight: 600; color: var(--white); margin-bottom: 10px; }
+    .enforcement-card p { font-size: 0.8rem; color: rgba(255,255,255,0.6); line-height: 1.65; }
+
+    /* ===== SANCTIONS ===== */
+    .sanctions { background: var(--white); }
+    .sanctions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+    .sanction-card { display: flex; gap: 16px; align-items: flex-start; padding: 22px; border: 1px solid var(--border); border-radius: 8px; transition: all var(--transition); }
+    .sanction-card:hover { border-color: var(--gold); box-shadow: 0 8px 24px rgba(201,151,46,0.1); }
+    .sanction-icon { width: 40px; height: 40px; border-radius: 50%; background: rgba(201,151,46,0.1); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .sanction-card h4 { font-size: 0.9rem; font-weight: 600; color: var(--navy); margin-bottom: 5px; }
+    .sanction-card p { font-size: 0.81rem; color: var(--muted); line-height: 1.6; }
+
+    /* ===== INTEGRITY SECTION ===== */
+    .integrity { background: var(--off); }
+    .integrity-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+    .integrity-card { background: var(--white); border-radius: 8px; padding: 24px; border-left: 4px solid var(--gold); box-shadow: 0 2px 8px rgba(0,0,0,0.04); transition: all var(--transition); }
+    .integrity-card:hover { box-shadow: 0 10px 28px rgba(0,0,0,0.09); transform: translateY(-3px); }
+    .integrity-card h4 { font-size: 0.92rem; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+    .integrity-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+
+    /* ===== COMMITMENT PLEDGE ===== */
+    .pledge-section { background: var(--white); padding: 64px 0; }
+    .pledge-box { background: var(--off); border: 2px solid var(--border); border-radius: 10px; padding: 44px; max-width: 780px; margin: 0 auto; text-align: center; position: relative; }
+    .pledge-box::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 60px; height: 4px; background: var(--gold); border-radius: 0 0 4px 4px; }
+    .pledge-box .pledge-icon { font-size: 2.4rem; margin-bottom: 18px; }
+    .pledge-box h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--navy); margin-bottom: 16px; }
+    .pledge-box blockquote { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-style: italic; color: var(--text); line-height: 1.85; background: var(--white); border-left: 4px solid var(--gold); padding: 20px 24px; border-radius: 0 6px 6px 0; text-align: left; margin: 20px 0; }
+    .pledge-box .pledge-note { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+    .pledge-when { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin: 20px 0; }
+    .pledge-when-item { background: rgba(201,151,46,0.1); color: var(--gold); font-size: 0.78rem; font-weight: 600; padding: 6px 16px; border-radius: 20px; }
+
+    /* ===== CTA BANNER ===== */
+    .cta-banner { background: linear-gradient(135deg, var(--navy) 60%, #173060); position: relative; overflow: hidden; padding: 80px 0; }
+    .cta-banner::before { content: ''; position: absolute; width: 600px; height: 600px; border-radius: 50%; border: 80px solid rgba(201,151,46,0.07); top: -200px; right: -150px; }
+    .cta-banner .inner { display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; position: relative; }
+    .cta-banner h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 2.5vw, 2.2rem); color: var(--white); max-width: 480px; line-height: 1.3; }
+    .cta-banner p { color: rgba(255,255,255,0.75); margin-top: 10px; font-size: 0.96rem; }
+    .btn-primary { background: var(--gold); color: var(--white); padding: 14px 32px; border-radius: 30px; font-weight: 600; font-size: 0.92rem; transition: all var(--transition); letter-spacing: 0.02em; display: inline-block; }
+    .btn-primary:hover { background: var(--white); color: var(--navy); }
+
+    /* ===== FOOTER ===== */
+    footer { background: #080f1e; color: rgba(255,255,255,0.75); }
+    .footer-top { padding: 64px 0 40px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr; gap: 40px; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; justify-content: center; background: var(--white); border-radius: 10px; padding: 10px 18px; margin-bottom: 18px; box-shadow: 0 4px 18px rgba(0,0,0,0.25); }
+    .footer-logo { height: 52px; width: auto; object-fit: contain; display: block; }
+    .footer-about p { font-size: 0.85rem; line-height: 1.75; color: rgba(255,255,255,0.6); max-width: 280px; }
+    .footer-social { display: flex; gap: 10px; margin-top: 20px; }
+    .fsocial-icon { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.07); display: flex; align-items: center; justify-content: center; transition: all var(--transition); color: rgba(255,255,255,0.7); }
+    .fsocial-icon:hover { background: var(--gold); color: var(--white); }
+    .footer-col h4 { font-size: 0.88rem; font-weight: 600; color: var(--white); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--gold); display: inline-block; }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a { font-size: 0.84rem; color: rgba(255,255,255,0.6); transition: all var(--transition); display: flex; align-items: center; gap: 8px; }
+    .footer-col ul li a:hover { color: var(--gold-lt); padding-left: 4px; }
+    .footer-col ul li a::before { content: '›'; color: var(--gold); font-size: 1rem; }
+    .footer-newsletter h4 { font-size: 0.88rem; font-weight: 600; color: var(--white); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--gold); display: inline-block; }
+    .footer-newsletter p { font-size: 0.83rem; color: rgba(255,255,255,0.55); margin-bottom: 16px; line-height: 1.65; }
+    .newsletter-form { display: flex; }
+    .newsletter-form input { flex: 1; padding: 12px 16px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: var(--white); font-size: 0.84rem; border-radius: 4px 0 0 4px; outline: none; }
+    .newsletter-form input::placeholder { color: rgba(255,255,255,0.3); }
+    .newsletter-form button { background: var(--gold); color: var(--white); border: none; padding: 12px 18px; cursor: pointer; font-weight: 600; font-size: 0.84rem; border-radius: 0 4px 4px 0; transition: background var(--transition); }
+    .newsletter-form button:hover { background: #a87b22; }
+    .footer-contact-info { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .fcontact { display: flex; gap: 10px; align-items: flex-start; font-size: 0.83rem; color: rgba(255,255,255,0.6); }
+    .fcontact-icon { color: var(--gold); font-size: 1rem; margin-top: 1px; flex-shrink: 0; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding: 20px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { font-size: 0.82rem; color: rgba(255,255,255,0.45); }
+    .footer-bottom-links { display: flex; gap: 20px; }
+    .footer-bottom-links a { font-size: 0.82rem; color: rgba(255,255,255,0.45); transition: color var(--transition); }
+    .footer-bottom-links a:hover { color: var(--gold-lt); }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 1024px) {
+      .principles-grid { grid-template-columns: repeat(2, 1fr); }
+      .enforcement-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .app-grid { grid-template-columns: 1fr; }
+      .integrity-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-brand-text .acronym { font-size: 1.2rem; }
+      .nav-brand-text .fullname { font-size: 0.62rem; letter-spacing: 0.08em; }
+      .nav-menu { display: none; position: fixed; top: 86px; left: 0; right: 0; bottom: 0; background: var(--navy); flex-direction: column; align-items: flex-start; padding: 16px 28px 28px; overflow-y: auto; z-index: 1002; gap: 0; }
+      .nav-menu.open { display: flex; }
+      .nav-menu > li > a { color: var(--white); padding: 14px 0; font-size: 1rem; border-bottom: 1px solid rgba(255,255,255,0.07); width: 100%; }
+      .dropdown { position: static; border: none; box-shadow: none; opacity: 1; visibility: visible; transform: none; background: transparent; }
+      .dropdown li a { color: rgba(255,255,255,0.65); border-bottom: none; padding: 10px 0 10px 16px; font-size: 0.9rem; }
+      .dropdown li a:hover { background: transparent; color: var(--gold); padding-left: 22px; }
+      .intro-strip .inner { grid-template-columns: 1fr; }
+      .principles-grid { grid-template-columns: 1fr; }
+      .enforcement-grid { grid-template-columns: 1fr; }
+      .sanctions-grid { grid-template-columns: 1fr; }
+      .integrity-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      section { padding: 56px 0; }
+      nav { padding: 14px 20px; }
+      .commitment-box { padding: 28px 24px; }
+      .pledge-box { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<div class="topbar">
+  <div class="container">
+    <div class="left">
+      <a href="tel:+18592033256">📞 +1 (859) 203-3256</a>
+      <a href="mailto:info@cimlglobal.us">✉ info@cimlglobal.us</a>
+    </div>
+    <div class="right">
+      <div class="social-icons">
+        <a href="https://www.facebook.com" target="_blank" rel="noopener" title="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="https://www.twitter.com" target="_blank" rel="noopener" title="Twitter/X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener" title="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener" title="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener" title="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg></a>
+      </div>
+      <a href="pp.html">Privacy Policy</a>
+      <a href="tu.html">Terms of Service</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <nav>
+    <a href="index.html" class="nav-brand">
+      <img src="assets/logos/logo.png" alt="CIML Logo"/>
+      <div class="nav-brand-text">
+        <span class="acronym">CIML</span>
+        <span class="fullname">Chartered Institute of Management &amp; Leadership</span>
+      </div>
+    </a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html">Home</a></li>
+      <li>
+        <a href="#">About Us ▾</a>
+        <ul class="dropdown">
+          <li><a href="io.html">Institute Overview</a></li>
+          <li><a href="vm.html">Vision &amp; Mission</a></li>
+          <li><a href="obj.html">Objectives</a></li>
+          <li><a href="cms.html">Council Members</a></li>
+          <li><a href="cds.html">Continent &amp; Country Directors</a></li>
+          <li><a href="accr.html">Accredited Representatives</a></li>
+          <li><a href="p.html">Partners</a></li>
+        </ul>
+      </li>
+      <li class="active">
+        <a href="#">Membership ▾</a>
+        <ul class="dropdown">
+          <li><a href="wj.html">Why Join</a></li>
+          <li><a href="mg.html">Membership Grade</a></li>
+          <li><a href="mf.html">Membership Fee</a></li>
+          <li><a href="ans.html">Annual Subscription</a></li>
+          <li><a href="mu.html">Membership Upgrade</a></li>
+          <li><a href="coc.html">Code of Conduct</a></li>
+          <li><a href="cpd.html">Continuous Professional Development</a></li>
+        </ul>
+      </li>
+      <li><a href="qf.html">Qualification Frameworks</a></li>
+      <li>
+        <a href="#">Certifications ▾</a>
+        <ul class="dropdown">
+          <li><a href="pc.html">Professional Certification</a></li>
+          <li><a href="cvg.html">Certification Verification Guidelines</a></li>
+        </ul>
+      </li>
+      <li><a href="https://cimlglobal.us/ciml/user/" class="btn-portal">Member Portal</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+</header>
+
+<!-- ===== PAGE HERO ===== -->
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> ›
+      <a href="#">Membership</a> ›
+      <span>Code of Conduct</span>
+    </div>
+    <h1>Code of Conduct</h1>
+    <p>A foundational framework defining the professional and ethical standards expected of all CIML members — promoting integrity, accountability, and excellence in management and leadership.</p>
+  </div>
+</div>
+
+<!-- ===== INTRO STRIP ===== -->
+<div class="intro-strip">
+  <div class="container">
+    <div class="inner">
+      <div class="intro-card reveal">
+        <div class="intro-icon">⚖️</div>
+        <div>
+          <h4>Ethical Foundation</h4>
+          <p>The Code serves as a guide for ethical decision-making, responsible behaviour, and continuous professional development across all membership grades.</p>
+        </div>
+      </div>
+      <div class="intro-card reveal">
+        <div class="intro-icon">🌍</div>
+        <div>
+          <h4>Universal Applicability</h4>
+          <p>This Code applies to all CIML members worldwide — from Affiliate to Distinguished Fellow — without exception or exemption.</p>
+        </div>
+      </div>
+      <div class="intro-card reveal">
+        <div class="intro-icon">🏆</div>
+        <div>
+          <h4>Professional Reputation</h4>
+          <p>Adherence upholds CIML's reputation, maintains public trust, and positions members as role models in their organisations and communities.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== APPLICABILITY ===== -->
+<section class="applicability">
+  <div class="container">
+    <div class="app-grid">
+      <div class="reveal">
+        <p class="section-tag">Applicability</p>
+        <h2 class="section-title">Who This Code Applies To</h2>
+        <p class="app-intro">The CIML Code of Conduct is binding on all members, regardless of grade, region, or area of professional practice. By becoming a member of CIML, each individual formally commits to upholding every principle contained within this Code.</p>
+        <p class="app-intro">It reflects CIML's commitment to promoting integrity, accountability, and excellence in management and leadership across all sectors and geographies.</p>
+        <div class="grade-pills">
+          <div class="grade-pill">
+            <span class="pill-badge">ACIML</span>
+            <span class="pill-name">Affiliate Member</span>
+          </div>
+          <div class="grade-pill">
+            <span class="pill-badge">ACIML</span>
+            <span class="pill-name">Associate Member</span>
+          </div>
+          <div class="grade-pill">
+            <span class="pill-badge">MCIML</span>
+            <span class="pill-name">Full Member</span>
+          </div>
+          <div class="grade-pill">
+            <span class="pill-badge">FCIML</span>
+            <span class="pill-name">Fellow</span>
+          </div>
+          <div class="grade-pill">
+            <span class="pill-badge">DFCIML</span>
+            <span class="pill-name">Distinguished Fellow</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="commitment-box">
+          <p>By committing to the CIML Code of Conduct, members not only reinforce their personal credibility but also contribute to the broader advancement of the management and leadership profession.</p>
+          <div class="commitment-footer">— CIML Professional Standards</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CORE PRINCIPLES ===== -->
+<section class="core-principles">
+  <div class="container">
+    <div class="reveal" style="text-align:center; max-width:600px; margin:0 auto;">
+      <p class="section-tag" style="justify-content:center;">Core Principles</p>
+      <h2 class="section-title">The Seven Pillars of Professional Conduct</h2>
+      <p class="section-lead">All CIML members are required to uphold these seven core principles in every aspect of their professional life.</p>
+    </div>
+    <div class="principles-grid">
+      <div class="principle-card reveal">
+        <div class="principle-icon">🤝</div>
+        <div class="principle-num">Principle 01</div>
+        <h4>Integrity</h4>
+        <ul class="principle-list">
+          <li>Act honestly, fairly, and transparently in all professional dealings.</li>
+          <li>Avoid conflicts of interest and disclose any potential conflicts promptly.</li>
+        </ul>
+      </div>
+      <div class="principle-card reveal">
+        <div class="principle-icon">📚</div>
+        <div class="principle-num">Principle 02</div>
+        <h4>Professional Competence</h4>
+        <ul class="principle-list">
+          <li>Maintain and enhance knowledge, skills, and professional capabilities continuously.</li>
+          <li>Engage in Continuous Professional Development (CPD) appropriate to your grade.</li>
+        </ul>
+      </div>
+      <div class="principle-card reveal">
+        <div class="principle-icon">🧭</div>
+        <div class="principle-num">Principle 03</div>
+        <h4>Ethical Leadership</h4>
+        <ul class="principle-list">
+          <li>Make decisions that are ethical, responsible, and in the public interest.</li>
+          <li>Demonstrate accountability, fairness, and respect in all leadership roles.</li>
+        </ul>
+      </div>
+      <div class="principle-card reveal">
+        <div class="principle-icon">🔐</div>
+        <div class="principle-num">Principle 04</div>
+        <h4>Confidentiality &amp; Data Protection</h4>
+        <ul class="principle-list">
+          <li>Respect confidentiality of organisational, client, and personal information.</li>
+          <li>Comply with all legal and regulatory requirements on data protection.</li>
+        </ul>
+      </div>
+      <div class="principle-card reveal">
+        <div class="principle-icon">🌐</div>
+        <div class="principle-num">Principle 05</div>
+        <h4>Respect &amp; Fair Treatment</h4>
+        <ul class="principle-list">
+          <li>Treat colleagues, clients, and stakeholders with respect, dignity, and fairness.</li>
+          <li>Promote diversity, equity, and inclusion in all professional activities.</li>
+        </ul>
+      </div>
+      <div class="principle-card reveal">
+        <div class="principle-icon">🎯</div>
+        <div class="principle-num">Principle 06</div>
+        <h4>Professional Responsibility</h4>
+        <ul class="principle-list">
+          <li>Uphold the reputation of CIML and the management and leadership profession.</li>
+          <li>Ensure decisions, actions, and communications reflect professional standards.</li>
+        </ul>
+      </div>
+      <div class="principle-card reveal" style="grid-column: 1 / -1; max-width: 380px; margin: 0 auto;">
+        <div class="principle-icon">🌱</div>
+        <div class="principle-num">Principle 07</div>
+        <h4>Sustainability &amp; Social Responsibility</h4>
+        <ul class="principle-list">
+          <li>Consider environmental, social, and governance (ESG) implications in all decisions.</li>
+          <li>Contribute to sustainable and socially responsible practices in leadership.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SPECIFIC STANDARDS ===== -->
+<section class="standards">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-tag">Specific Standards</p>
+      <h2 class="section-title">Standards of Professional Conduct</h2>
+      <p class="section-lead">These specific standards translate the core principles into practical expectations across every dimension of professional practice.</p>
+    </div>
+    <div class="standards-accordion reveal">
+
+      <div class="accordion-item open">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <div class="accordion-icon">⚖️</div>
+          <h4>3.1 &nbsp; Ethical Decision-Making</h4>
+          <span class="accordion-arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          <ul>
+            <li>Make professional judgments based on ethical principles, integrity, and organisational values.</li>
+            <li>Avoid compromising professional standards for personal gain or organisational pressure.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <div class="accordion-icon">🤝</div>
+          <h4>3.2 &nbsp; Professional Relationships</h4>
+          <span class="accordion-arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          <ul>
+            <li>Build trust through honesty, transparency, and respect in all interactions with colleagues, clients, and stakeholders.</li>
+            <li>Avoid harassment, discrimination, or exploitation in any professional setting whatsoever.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <div class="accordion-icon">🏛️</div>
+          <h4>3.3 &nbsp; Governance and Compliance</h4>
+          <span class="accordion-arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          <ul>
+            <li>Ensure compliance with laws, regulations, and organisational policies at all times.</li>
+            <li>Uphold standards of corporate governance, risk management, and fiduciary responsibility.</li>
+            <li>Report unethical, illegal, or unsafe practices through proper and legitimate channels.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <div class="accordion-icon">📈</div>
+          <h4>3.4 &nbsp; Competence &amp; Continuous Learning</h4>
+          <span class="accordion-arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          <ul>
+            <li>Maintain relevant knowledge and skills to perform professional duties effectively and competently.</li>
+            <li>Actively participate in CPD programmes appropriate for your membership grade.</li>
+            <li>Seek professional advice when required to maintain and enhance competence.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <div class="accordion-icon">🔒</div>
+          <h4>3.5 &nbsp; Confidentiality &amp; Data Integrity</h4>
+          <span class="accordion-arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          <ul>
+            <li>Protect confidential information of organisations, clients, and individuals at all times.</li>
+            <li>Ensure accuracy and integrity of information used in reports, analyses, and decision-making.</li>
+            <li>Use data analytics, business intelligence, or forensic management tools responsibly and ethically.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <div class="accordion-icon">💬</div>
+          <h4>3.6 &nbsp; Professional Communication</h4>
+          <span class="accordion-arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          <ul>
+            <li>Communicate in a clear, accurate, and professional manner in all written, verbal, or digital forms.</li>
+            <li>Avoid misleading, false, or deceptive statements in any professional context.</li>
+            <li>Ensure reporting, documentation, and analysis are objective, evidence-based, and unbiased.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header" onclick="toggleAccordion(this)">
+          <div class="accordion-icon">🌟</div>
+          <h4>3.7 &nbsp; Mentorship &amp; Knowledge Sharing</h4>
+          <span class="accordion-arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          <ul>
+            <li>Share knowledge and expertise responsibly to develop future leaders and professionals.</li>
+            <li>Respect mentees' confidentiality and intellectual property at all times.</li>
+            <li>Support the ethical and professional growth of colleagues and the wider professional community.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== GRADE RESPONSIBILITIES ===== -->
+<section class="grade-responsibilities">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-tag">By Membership Grade</p>
+      <h2 class="section-title">Responsibilities Under the Code</h2>
+      <p class="section-lead">Each membership grade carries specific responsibilities under the Code of Conduct, reflecting the level of professional recognition held.</p>
+    </div>
+    <table class="grade-table reveal">
+      <thead>
+        <tr>
+          <th>Grade</th>
+          <th>Responsibilities Under Code of Conduct</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <span class="grade-badge">ACIML</span>
+            <span class="grade-name">Affiliate</span>
+          </td>
+          <td>Follow ethical guidance, complete foundational CPD, respect colleagues, and adhere to organisational policies.</td>
+        </tr>
+        <tr>
+          <td>
+            <span class="grade-badge">ACIML</span>
+            <span class="grade-name">Associate</span>
+          </td>
+          <td>Apply professional standards, enhance applied competencies, maintain CPD, and mentor peers as appropriate.</td>
+        </tr>
+        <tr>
+          <td>
+            <span class="grade-badge">MCIML</span>
+            <span class="grade-name">Full Member</span>
+          </td>
+          <td>Lead ethically, apply strategic and operational competence, maintain CPD, and model integrity in all decision-making.</td>
+        </tr>
+        <tr>
+          <td>
+            <span class="grade-badge">FCIML</span>
+            <span class="grade-name">Fellow</span>
+          </td>
+          <td>Demonstrate advanced ethical leadership, mentor members, contribute to professional standards, and influence governance and organisational policy.</td>
+        </tr>
+        <tr>
+          <td>
+            <span class="grade-badge">DFCIML</span>
+            <span class="grade-name">Distinguished Fellow</span>
+          </td>
+          <td>Serve as ambassador of CIML, provide strategic guidance, mentor senior members, and exemplify the highest ethical and professional standards.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== ENFORCEMENT ===== -->
+<section class="enforcement">
+  <div class="container">
+    <div style="text-align:center; max-width:600px; margin:0 auto;" class="reveal">
+      <p class="section-tag" style="justify-content:center;">Enforcement</p>
+      <h2 class="section-title">Compliance &amp; Enforcement Process</h2>
+      <p class="section-lead">CIML maintains a formal and impartial process for addressing breaches of this Code, ensuring fairness and accountability at every stage.</p>
+    </div>
+    <div class="enforcement-grid">
+      <div class="enforcement-card reveal">
+        <div class="enforcement-num">01</div>
+        <h4>Reporting Misconduct</h4>
+        <p>Members are encouraged to report violations through CIML's formal reporting channels. Reports can be anonymous but must include factual details.</p>
+      </div>
+      <div class="enforcement-card reveal">
+        <div class="enforcement-num">02</div>
+        <h4>Investigation</h4>
+        <p>The CIML Ethics Committee investigates alleged breaches impartially and confidentially. Members may be required to provide documentation or evidence.</p>
+      </div>
+      <div class="enforcement-card reveal">
+        <div class="enforcement-num">03</div>
+        <h4>Consequences of Breach</h4>
+        <p>Sanctions range from written warnings and suspension of rights to revocation of membership designation or referral to legal authorities.</p>
+      </div>
+      <div class="enforcement-card reveal">
+        <div class="enforcement-num">04</div>
+        <h4>Appeals</h4>
+        <p>Members may appeal decisions of the Ethics Committee through a formal appeal process defined by CIML governance documentation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SANCTIONS ===== -->
+<section class="sanctions">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-tag">Sanctions</p>
+      <h2 class="section-title">Consequences of Breach</h2>
+      <p class="section-lead">CIML takes breaches of the Code of Conduct seriously. The following sanctions may be applied depending on the nature and severity of the violation.</p>
+    </div>
+    <div class="sanctions-grid">
+      <div class="sanction-card reveal">
+        <div class="sanction-icon">📝</div>
+        <div>
+          <h4>Written Warning or Formal Reprimand</h4>
+          <p>A formal record of the breach is issued to the member, requiring acknowledgement and a commitment to corrective action.</p>
+        </div>
+      </div>
+      <div class="sanction-card reveal">
+        <div class="sanction-icon">⏸️</div>
+        <div>
+          <h4>Suspension of Membership Rights</h4>
+          <p>Temporary suspension of the member's rights, designations, CPD access, and participation in CIML events and programmes.</p>
+        </div>
+      </div>
+      <div class="sanction-card reveal">
+        <div class="sanction-icon">🚫</div>
+        <div>
+          <h4>Revocation of Membership Designation</h4>
+          <p>Permanent removal of the member's designation and erasure from the CIML Membership Registry for serious or repeated breaches.</p>
+        </div>
+      </div>
+      <div class="sanction-card reveal">
+        <div class="sanction-icon">⚖️</div>
+        <div>
+          <h4>Referral to Legal or Regulatory Authorities</h4>
+          <p>Where a breach constitutes a criminal offence or regulatory violation, CIML reserves the right to refer the matter to relevant authorities.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROFESSIONAL INTEGRITY ===== -->
+<section class="integrity">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-tag">Professional Integrity in Practice</p>
+      <h2 class="section-title">Integrity Across Every Dimension</h2>
+      <p class="section-lead">Members must demonstrate professional integrity in all the following areas of practice — not selectively, but consistently.</p>
+    </div>
+    <div class="integrity-grid">
+      <div class="integrity-card reveal">
+        <h4>Decision-Making</h4>
+        <p>Prioritise organisational, stakeholder, and societal benefit over personal interest in every professional decision.</p>
+      </div>
+      <div class="integrity-card reveal">
+        <h4>Leadership</h4>
+        <p>Lead by example — demonstrating fairness, transparency, and accountability in every leadership role and engagement.</p>
+      </div>
+      <div class="integrity-card reveal">
+        <h4>Research &amp; Analysis</h4>
+        <p>Ensure all research, forensic analysis, and business intelligence work is accurate, reliable, and ethically conducted.</p>
+      </div>
+      <div class="integrity-card reveal">
+        <h4>Mentorship &amp; Knowledge Transfer</h4>
+        <p>Guide emerging professionals with ethical consideration, transparency, and full respect for intellectual property.</p>
+      </div>
+      <div class="integrity-card reveal">
+        <h4>Global Professional Engagement</h4>
+        <p>Represent CIML positively and professionally in international forums, conferences, and collaborative initiatives.</p>
+      </div>
+      <div class="integrity-card reveal" style="border-left-color: var(--navy);">
+        <h4>Reporting &amp; Whistleblowing</h4>
+        <p>Report unethical or illegal practices through proper channels — CIML protects members who raise genuine concerns in good faith.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMMITMENT PLEDGE ===== -->
+<section class="pledge-section">
+  <div class="container">
+    <div class="pledge-box reveal">
+      <div class="pledge-icon">🤲</div>
+      <h3>Member Commitment Statement</h3>
+      <blockquote>
+        "I acknowledge the CIML Code of Conduct and commit to uphold the highest standards of professionalism, integrity, ethics, and continuous learning in my professional, academic, and organisational activities."
+      </blockquote>
+      <p class="pledge-note">All CIML members are required to formally acknowledge and commit to this Code of Conduct:</p>
+      <div class="pledge-when">
+        <span class="pledge-when-item">📌 Upon joining CIML</span>
+        <span class="pledge-when-item">🔄 Upon annual membership renewal</span>
+        <span class="pledge-when-item">⬆️ Upon membership grade upgrade</span>
+      </div>
+      <p class="pledge-note">Failure to uphold this commitment may result in review by the CIML Ethics Committee and the application of appropriate sanctions as outlined in Section 5 of this Code.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA BANNER ===== -->
+<div class="cta-banner">
+  <div class="container inner">
+    <div>
+      <h2>Join a Community That Leads with Integrity</h2>
+      <p>Become a CIML member and commit to the highest standards of professional conduct.</p>
+    </div>
+    <a href="app.html" class="btn-primary" style="white-space:nowrap; flex-shrink:0;">Apply Now</a>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-logo-wrap">
+            <img src="assets/logos/logo.png" alt="CIML Logo" class="footer-logo"/>
+          </div>
+          <p>The Chartered Institute of Management and Leadership (CIML, USA) is a premier professional membership organisation dedicated to advancing excellence in management and leadership worldwide.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com" target="_blank" rel="noopener" class="fsocial-icon" title="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="https://www.twitter.com" target="_blank" rel="noopener" class="fsocial-icon" title="Twitter/X"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="fsocial-icon" title="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="https://www.instagram.com" target="_blank" rel="noopener" class="fsocial-icon" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://www.youtube.com" target="_blank" rel="noopener" class="fsocial-icon" title="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="io.html">About CIML</a></li>
+            <li><a href="mg.html">Membership Grade</a></li>
+            <li><a href="mu.html">Membership Upgrade</a></li>
+            <li><a href="cms.html">Council Members</a></li>
+            <li><a href="https://cimlglobal.us/ciml/user/">Certificate Verification</a></li>
+            <li><a href="c.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Our Programmes</h4>
+          <ul>
+            <li><a href="pc.html">Professional Certification</a></li>
+            <li><a href="qf.html">Qualification Frameworks</a></li>
+            <li><a href="cpd.html">CPD Programmes</a></li>
+            <li><a href="wj.html">Why Join Us</a></li>
+            <li><a href="ans.html">Annual Subscription</a></li>
+            <li><a href="coc.html">Code of Conduct</a></li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h4>Newsletter</h4>
+          <p>Enter your email and we'll send you news and updates from CIML.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Your email address"/>
+            <button>Subscribe</button>
+          </div>
+          <div class="footer-contact-info">
+            <div class="fcontact"><span class="fcontact-icon">📍</span><span>212 N. 2nd St., STE 100 Richmond, KY 40475, USA</span></div>
+            <div class="fcontact"><span class="fcontact-icon">📞</span><span>+1 (859) 203-3256</span></div>
+            <div class="fcontact"><span class="fcontact-icon">✉</span><span>info@cimlglobal.us</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 Chartered Institute of Management and Leadership (CIML). All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="pp.html">Privacy Policy</a>
+      <a href="tu.html">Terms of Service</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== JS ===== -->
+<script>
+  function toggleMenu() {
+    const menu = document.getElementById('navMenu');
+    const ham = document.getElementById('hamburger');
+    menu.classList.toggle('open');
+    ham.classList.toggle('active');
+    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+  }
+  document.addEventListener('click', function(e) {
+    const menu = document.getElementById('navMenu');
+    const ham = document.getElementById('hamburger');
+    if (menu.classList.contains('open') && !menu.contains(e.target) && !ham.contains(e.target)) {
+      menu.classList.remove('open');
+      ham.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  });
+
+  function toggleAccordion(header) {
+    const item = header.parentElement;
+    const isOpen = item.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+    // Open clicked if it was closed
+    if (!isOpen) item.classList.add('open');
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

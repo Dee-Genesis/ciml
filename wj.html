@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Why Join – CIML | Chartered Institute of Management & Leadership</title>
+  <link rel="icon" href="assets/logos/logo.png" type="image/png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy:   #0b1e3d;
+      --gold:   #c9972e;
+      --gold-lt:#f0c86a;
+      --white:  #ffffff;
+      --off:    #f5f5f0;
+      --text:   #2d2d2d;
+      --muted:  #6b7280;
+      --border: #e0ddd6;
+      --radius: 6px;
+      --transition: 0.3s ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* TOP BAR */
+    .topbar { background: var(--navy); color: rgba(255,255,255,0.75); font-size: 0.78rem; padding: 6px 0; }
+    .topbar .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .topbar a { color: rgba(255,255,255,0.75); transition: color var(--transition); }
+    .topbar a:hover { color: var(--gold-lt); }
+    .topbar .left { display: flex; gap: 20px; align-items: center; }
+    .topbar .right { display: flex; gap: 16px; align-items: center; }
+    .topbar .social-icons { display: flex; gap: 10px; }
+    .topbar .social-icons a { color: rgba(255,255,255,0.7); display: flex; align-items: center; transition: color var(--transition); }
+    .topbar .social-icons a:hover { color: var(--gold-lt); }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* HEADER */
+    header { background: var(--white); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; max-width: 1200px; margin: 0 auto; }
+    .nav-brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .nav-brand img { height: 58px; width: auto; object-fit: contain; }
+    .nav-brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .nav-brand-text .acronym { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 700; color: var(--navy); letter-spacing: 0.04em; line-height: 1; }
+    .nav-brand-text .fullname { font-family: 'Cormorant Garamond', serif; font-size: 0.82rem; font-weight: 600; color: var(--navy); text-transform: uppercase; letter-spacing: 0.12em; line-height: 1.3; }
+    .nav-menu { display: flex; align-items: center; gap: 4px; }
+    .nav-menu > li { position: relative; }
+    .nav-menu > li > a { display: block; padding: 10px 14px; font-size: 0.88rem; font-weight: 500; color: var(--navy); border-radius: var(--radius); transition: all var(--transition); white-space: nowrap; }
+    .nav-menu > li > a:hover, .nav-menu > li.active > a { color: var(--gold); }
+    .dropdown { position: absolute; top: 100%; left: 0; background: var(--white); min-width: 220px; border-top: 3px solid var(--gold); box-shadow: 0 8px 28px rgba(0,0,0,0.12); border-radius: 0 0 var(--radius) var(--radius); opacity: 0; visibility: hidden; transform: translateY(8px); transition: all 0.25s ease; z-index: 999; }
+    .nav-menu > li:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+    .dropdown li a { display: block; padding: 10px 18px; font-size: 0.84rem; color: var(--text); border-bottom: 1px solid var(--border); transition: all var(--transition); }
+    .dropdown li:last-child a { border-bottom: none; }
+    .dropdown li a:hover { background: var(--off); color: var(--gold); padding-left: 24px; }
+    .btn-portal { background: var(--gold); color: var(--white) !important; padding: 10px 22px !important; border-radius: 30px; font-weight: 600; letter-spacing: 0.02em; transition: background var(--transition), transform var(--transition); }
+    .btn-portal:hover { background: var(--navy) !important; transform: translateY(-1px); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; border-radius: 6px; z-index: 1001; position: relative; }
+    .hamburger span { display: block; width: 24px; height: 2.5px; background: var(--navy); border-radius: 2px; transition: all 0.3s; }
+    .hamburger.active { background: rgba(11,30,61,0.08); border: 1.5px solid rgba(11,30,61,0.2); }
+    .hamburger.active span { background: var(--navy); }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* PAGE HERO */
+    .page-hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #173060 60%, #0e2a55 100%);
+      padding: 80px 0 70px;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      border: 70px solid rgba(201,151,46,0.08);
+      top: -160px; right: -100px;
+    }
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      border: 50px solid rgba(201,151,46,0.05);
+      bottom: -100px; left: 10%;
+    }
+    .page-hero .container { position: relative; z-index: 1; }
+    .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: rgba(255,255,255,0.55); margin-bottom: 20px; }
+    .breadcrumb a { color: rgba(255,255,255,0.55); transition: color var(--transition); }
+    .breadcrumb a:hover { color: var(--gold-lt); }
+    .breadcrumb span { color: var(--gold); }
+    .page-hero-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); margin-bottom: 16px; }
+    .page-hero-tag::before { content: ''; display: block; width: 30px; height: 2px; background: var(--gold); }
+    .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); color: var(--white); line-height: 1.2; margin-bottom: 16px; }
+    .page-hero p { color: rgba(255,255,255,0.72); font-size: 1.02rem; line-height: 1.75; max-width: 660px; }
+
+    /* DESIGNATORY LETTERS STRIP */
+    .letters-strip {
+      background: var(--gold);
+      padding: 0;
+    }
+    .letters-inner {
+      display: flex;
+      align-items: stretch;
+      flex-wrap: wrap;
+    }
+    .letter-badge {
+      flex: 1;
+      min-width: 200px;
+      padding: 28px 24px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.25);
+      transition: background var(--transition);
+    }
+    .letter-badge:last-child { border-right: none; }
+    .letter-badge:hover { background: rgba(0,0,0,0.08); }
+    .letter-badge .letters {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--white);
+      display: block;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .letter-badge .grade {
+      font-size: 0.76rem;
+      color: rgba(255,255,255,0.85);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* INTRO */
+    .intro-section { padding: 72px 0; }
+    .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .intro-text .section-tag { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .intro-text .section-tag::before { content: ''; display: block; width: 30px; height: 2px; background: var(--gold); }
+    .intro-text .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--navy); line-height: 1.25; margin-bottom: 16px; }
+    .intro-text p { color: var(--muted); font-size: 0.97rem; line-height: 1.8; margin-bottom: 14px; }
+    .intro-text p:last-child { margin-bottom: 0; }
+    .intro-highlights { display: flex; flex-direction: column; gap: 16px; }
+    .highlight-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      background: var(--off);
+      border-radius: 8px;
+      padding: 18px 20px;
+      border-left: 3px solid var(--gold);
+      transition: all var(--transition);
+    }
+    .highlight-item:hover { background: var(--white); box-shadow: 0 6px 20px rgba(0,0,0,0.07); transform: translateX(4px); }
+    .hi-icon { width: 40px; height: 40px; background: rgba(201,151,46,0.12); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .hi-text h4 { font-size: 0.9rem; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
+    .hi-text p { font-size: 0.82rem; color: var(--muted); line-height: 1.55; }
+
+    /* MAIN BENEFITS */
+    .benefits-section { background: var(--off); padding: 80px 0; }
+    .benefits-head { text-align: center; max-width: 580px; margin: 0 auto 52px; }
+    .section-tag { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .section-tag::before { content: ''; display: block; width: 30px; height: 2px; background: var(--gold); }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--navy); line-height: 1.25; margin-bottom: 14px; }
+    .section-lead { color: var(--muted); font-size: 1rem; line-height: 1.75; }
+
+    /* Top 3 featured */
+    .benefits-top3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .ben-feat {
+      background: var(--navy);
+      border-radius: 10px;
+      padding: 34px 26px;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .ben-feat::before {
+      content: '';
+      position: absolute;
+      width: 130px; height: 130px;
+      border-radius: 50%;
+      border: 20px solid rgba(201,151,46,0.12);
+      top: -35px; right: -35px;
+    }
+    .ben-feat:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(11,30,61,0.28); }
+    .ben-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: rgba(201,151,46,0.18);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .ben-icon {
+      width: 50px; height: 50px;
+      background: rgba(201,151,46,0.14);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 14px;
+    }
+    .ben-feat h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--white);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .ben-gold-line { width: 32px; height: 2px; background: var(--gold); margin-bottom: 12px; }
+    .ben-feat p { font-size: 0.83rem; color: rgba(255,255,255,0.62); line-height: 1.72; }
+
+    /* Remaining grid */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .ben-card {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 26px 22px;
+      border-left: 4px solid var(--gold);
+      transition: all var(--transition);
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .ben-card:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.09); transform: translateX(4px); }
+    .ben-card-icon { width: 46px; height: 46px; background: rgba(201,151,46,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0; }
+    .ben-card-body { flex: 1; }
+    .ben-card-num { font-size: 0.72rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+    .ben-card h3 { font-size: 0.98rem; font-weight: 600; color: var(--navy); margin-bottom: 8px; line-height: 1.3; }
+    .ben-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.68; }
+
+    /* EXCLUSIVE PRIVILEGES */
+    .privileges-section { background: var(--navy); padding: 80px 0; }
+    .privileges-section .section-title { color: var(--white); }
+    .privileges-section .section-lead { color: rgba(255,255,255,0.65); }
+    .priv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 44px; }
+    .priv-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 28px 20px;
+      text-align: center;
+      transition: all var(--transition);
+    }
+    .priv-card:hover { background: rgba(201,151,46,0.14); border-color: var(--gold); transform: translateY(-4px); }
+    .priv-icon { width: 58px; height: 58px; background: rgba(201,151,46,0.14); border-radius: 50%; margin: 0 auto 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--gold); }
+    .priv-card h4 { font-size: 0.9rem; font-weight: 600; color: var(--white); margin-bottom: 8px; }
+    .priv-card p { font-size: 0.8rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+    /* PROGRESSION */
+    .progression-section { padding: 80px 0; }
+    .prog-steps { display: flex; align-items: flex-start; gap: 0; margin-top: 48px; position: relative; }
+    .prog-steps::before { content: ''; position: absolute; top: 28px; left: 56px; right: 56px; height: 2px; background: linear-gradient(to right, var(--gold), rgba(201,151,46,0.2)); z-index: 0; }
+    .prog-step { flex: 1; text-align: center; padding: 0 12px; position: relative; z-index: 1; }
+    .prog-dot {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 14px;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold);
+      transition: all var(--transition);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+    .prog-step:hover .prog-dot { background: var(--gold); color: var(--white); }
+    .prog-step h4 { font-size: 0.88rem; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+    .prog-step .abbr { font-size: 0.78rem; color: var(--gold); font-weight: 600; margin-bottom: 4px; display: block; }
+    .prog-step p { font-size: 0.76rem; color: var(--muted); line-height: 1.55; }
+
+    /* CTA BANNER */
+    .cta-banner { background: linear-gradient(135deg, var(--navy) 60%, #173060); position: relative; overflow: hidden; padding: 80px 0; }
+    .cta-banner::before { content: ''; position: absolute; width: 600px; height: 600px; border-radius: 50%; border: 80px solid rgba(201,151,46,0.07); top: -200px; right: -150px; }
+    .cta-banner .inner { display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; position: relative; }
+    .cta-banner h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 2.5vw, 2.2rem); color: var(--white); max-width: 480px; line-height: 1.3; }
+    .cta-banner p { color: rgba(255,255,255,0.75); margin-top: 10px; font-size: 0.96rem; }
+    .btn-primary { background: var(--gold); color: var(--white); padding: 14px 32px; border-radius: 30px; font-weight: 600; font-size: 0.92rem; transition: all var(--transition); letter-spacing: 0.02em; display: inline-block; }
+    .btn-primary:hover { background: var(--white); color: var(--navy); }
+
+    /* FOOTER */
+    footer { background: #080f1e; color: rgba(255,255,255,0.75); }
+    .footer-top { padding: 64px 0 40px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr; gap: 40px; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; justify-content: center; background: var(--white); border-radius: 10px; padding: 10px 18px; margin-bottom: 18px; box-shadow: 0 4px 18px rgba(0,0,0,0.25); }
+    .footer-logo { height: 52px; width: auto; object-fit: contain; display: block; }
+    .footer-about p { font-size: 0.85rem; line-height: 1.75; color: rgba(255,255,255,0.6); max-width: 280px; }
+    .footer-social { display: flex; gap: 10px; margin-top: 20px; }
+    .fsocial-icon { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.07); display: flex; align-items: center; justify-content: center; transition: all var(--transition); color: rgba(255,255,255,0.7); }
+    .fsocial-icon:hover { background: var(--gold); color: var(--white); }
+    .footer-col h4 { font-size: 0.88rem; font-weight: 600; color: var(--white); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--gold); display: inline-block; }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a { font-size: 0.84rem; color: rgba(255,255,255,0.6); transition: all var(--transition); display: flex; align-items: center; gap: 8px; }
+    .footer-col ul li a:hover { color: var(--gold-lt); padding-left: 4px; }
+    .footer-col ul li a::before { content: '›'; color: var(--gold); font-size: 1rem; }
+    .footer-newsletter h4 { font-size: 0.88rem; font-weight: 600; color: var(--white); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--gold); display: inline-block; }
+    .footer-newsletter p { font-size: 0.83rem; color: rgba(255,255,255,0.55); margin-bottom: 16px; line-height: 1.65; }
+    .newsletter-form { display: flex; }
+    .newsletter-form input { flex: 1; padding: 12px 16px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: var(--white); font-size: 0.84rem; border-radius: 4px 0 0 4px; outline: none; }
+    .newsletter-form input::placeholder { color: rgba(255,255,255,0.3); }
+    .newsletter-form button { background: var(--gold); color: var(--white); border: none; padding: 12px 18px; cursor: pointer; font-weight: 600; font-size: 0.84rem; border-radius: 0 4px 4px 0; transition: background var(--transition); }
+    .newsletter-form button:hover { background: #a87b22; }
+    .footer-contact-info { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .fcontact { display: flex; gap: 10px; align-items: flex-start; font-size: 0.83rem; color: rgba(255,255,255,0.6); }
+    .fcontact-icon { color: var(--gold); font-size: 1rem; margin-top: 1px; flex-shrink: 0; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding: 20px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { font-size: 0.82rem; color: rgba(255,255,255,0.45); }
+    .footer-bottom-links { display: flex; gap: 20px; }
+    .footer-bottom-links a { font-size: 0.82rem; color: rgba(255,255,255,0.45); transition: color var(--transition); }
+    .footer-bottom-links a:hover { color: var(--gold-lt); }
+
+    /* ANIMATIONS */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .benefits-top3 { grid-template-columns: 1fr 1fr; }
+      .priv-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-brand-text .acronym { font-size: 1.2rem; }
+      .nav-brand-text .fullname { font-size: 0.62rem; letter-spacing: 0.08em; }
+      .nav-menu { display: none; position: fixed; top: 86px; left: 0; right: 0; bottom: 0; background: var(--navy); flex-direction: column; align-items: flex-start; padding: 16px 28px 28px; overflow-y: auto; z-index: 1002; gap: 0; }
+      .nav-menu.open { display: flex; }
+      .nav-menu > li > a { color: var(--white); padding: 14px 0; font-size: 1rem; border-bottom: 1px solid rgba(255,255,255,0.07); width: 100%; }
+      .dropdown { position: static; border: none; box-shadow: none; opacity: 1; visibility: visible; transform: none; background: transparent; }
+      .dropdown li a { color: rgba(255,255,255,0.65); border-bottom: none; padding: 10px 0 10px 16px; font-size: 0.9rem; }
+      .dropdown li a:hover { background: transparent; color: var(--gold); padding-left: 22px; }
+      .intro-grid { grid-template-columns: 1fr; }
+      .benefits-top3 { grid-template-columns: 1fr; }
+      .benefits-grid { grid-template-columns: 1fr; }
+      .priv-grid { grid-template-columns: 1fr 1fr; }
+      .prog-steps { flex-direction: column; align-items: center; gap: 24px; }
+      .prog-steps::before { display: none; }
+      .prog-step { width: 100%; max-width: 280px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      nav { padding: 14px 20px; }
+    }
+    @media (max-width: 480px) {
+      .priv-grid { grid-template-columns: 1fr; }
+      .letters-inner { flex-direction: column; }
+      .letter-badge { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.2); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container">
+    <div class="left">
+      <a href="tel:+18592033256">📞 +1 (859) 203-3256</a>
+      <a href="mailto:info@cimlglobal.us">✉ info@cimlglobal.us</a>
+    </div>
+    <div class="right">
+      <div class="social-icons">
+        <a href="https://www.facebook.com" target="_blank" rel="noopener" title="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="https://www.twitter.com" target="_blank" rel="noopener" title="Twitter/X">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener" title="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener" title="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener" title="YouTube">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg>
+        </a>
+      </div>
+      <a href="pp.html">Privacy Policy</a>
+      <a href="tu.html">Terms of Service</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <nav>
+    <a href="index.html" class="nav-brand">
+      <img src="assets/logos/logo.png" alt="CIML Logo"/>
+      <div class="nav-brand-text">
+        <span class="acronym">CIML</span>
+        <span class="fullname">Chartered Institute of Management &amp; Leadership</span>
+      </div>
+    </a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html">Home</a></li>
+      <li>
+        <a href="#">About Us ▾</a>
+        <ul class="dropdown">
+          <li><a href="io.html">Institute Overview</a></li>
+          <li><a href="vm.html">Vision &amp; Mission</a></li>
+          <li><a href="obj.html">Objectives</a></li>
+          <li><a href="cms.html">Council Members</a></li>
+          <li><a href="cds.html">Continent &amp; Country Directors</a></li>
+          <li><a href="accr.html">Accredited Representatives</a></li>
+          <li><a href="p.html">Partners</a></li>
+        </ul>
+      </li>
+      <li class="active">
+        <a href="#">Membership ▾</a>
+        <ul class="dropdown">
+          <li><a href="wj.html">Why Join</a></li>
+          <li><a href="mg.html">Membership Grade</a></li>
+          <li><a href="mf.html">Membership Fee</a></li>
+          <li><a href="ans.html">Annual Subscription</a></li>
+          <li><a href="mu.html">Membership Upgrade</a></li>
+          <li><a href="coc.html">Code of Conduct</a></li>
+          <li><a href="cpd.html">Continuous Professional Development</a></li>
+        </ul>
+      </li>
+      <li><a href="qf.html">Qualification Frameworks</a></li>
+      <li>
+        <a href="#">Certifications ▾</a>
+        <ul class="dropdown">
+          <li><a href="pc.html">Professional Certification</a></li>
+          <li><a href="cvg.html">Certification Verification Guidelines</a></li>
+        </ul>
+      </li>
+      <li><a href="https://cimlglobal.us/ciml/user/" class="btn-portal">Member Portal</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+</header>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <a href="#">Membership</a>
+      <span>›</span>
+      <span style="color:var(--gold-lt);">Why Join</span>
+    </div>
+    <p class="page-hero-tag">Membership</p>
+    <h1>Why Join CIML?</h1>
+    <p>In today's fast-paced professional environment, success requires more than technical expertise — it demands continuous learning, credibility, ethical practice, and a strong professional network. CIML membership is a strategic step toward professional excellence, expanded influence, and lifelong growth in management and leadership.</p>
+  </div>
+</div>
+
+<!-- DESIGNATORY LETTERS STRIP -->
+<div class="letters-strip">
+  <div class="letters-inner">
+    <div class="letter-badge">
+      <span class="letters">ACIML</span>
+      <span class="grade">Associate Member</span>
+    </div>
+    <div class="letter-badge">
+      <span class="letters">MCIML</span>
+      <span class="grade">Full Member</span>
+    </div>
+    <div class="letter-badge">
+      <span class="letters">FCIML</span>
+      <span class="grade">Fellow</span>
+    </div>
+    <div class="letter-badge" style="background:rgba(0,0,0,0.12);">
+      <span class="letters" style="font-size:1.2rem; color:rgba(255,255,255,0.9);">Post-nominal letters recognised globally across industries</span>
+      <span class="grade">Use your designation with pride</span>
+    </div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="intro-section">
+  <div class="container">
+    <div class="intro-grid">
+      <div class="intro-text reveal">
+        <p class="section-tag">About Membership</p>
+        <h2 class="section-title">More Than a Credential — A Career Defining Decision</h2>
+        <p>CIML membership is not merely a professional credential — it is a mark of recognition that an individual adheres to the highest standards of competence, integrity, and leadership in management.</p>
+        <p>Members gain unparalleled access to a global community of professionals, a wealth of development resources, and the influence to shape industry standards and policy discussions. Beyond personal growth, CIML membership enables professionals to make a meaningful impact on their organisations and the broader professional landscape.</p>
+        <p>Exclusive benefits such as career support services, event access, and discounts on training further strengthen the value of membership at every grade.</p>
+      </div>
+      <div class="intro-highlights reveal">
+        <div class="highlight-item">
+          <div class="hi-icon">🌍</div>
+          <div class="hi-text">
+            <h4>Global Community Access</h4>
+            <p>Connect with 25,000+ professionals across 70+ countries for collaboration and knowledge exchange.</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="hi-icon">📜</div>
+          <div class="hi-text">
+            <h4>Designatory Letters</h4>
+            <p>Use recognised post-nominal letters — ACIML, MCIML, or FCIML — that distinguish your professional standing.</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="hi-icon">📈</div>
+          <div class="hi-text">
+            <h4>Structured Progression</h4>
+            <p>A clearly defined pathway from Associate to Chartered Fellow, aligned with your career achievements.</p>
+          </div>
+        </div>
+        <div class="highlight-item">
+          <div class="hi-icon">🎓</div>
+          <div class="hi-text">
+            <h4>Continuous Development</h4>
+            <p>CPD programmes, workshops, publications, and digital learning platforms to keep you at the forefront.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN BENEFITS -->
+<section class="benefits-section">
+  <div class="container">
+    <div class="benefits-head">
+      <p class="section-tag" style="justify-content:center;">10 Reasons to Join</p>
+      <h2 class="section-title">Membership Benefits</h2>
+      <p class="section-lead">Every benefit of CIML membership is designed to advance your career, expand your influence, and support your lifelong professional journey.</p>
+    </div>
+
+    <!-- Top 3 featured -->
+    <div class="benefits-top3">
+      <div class="ben-feat reveal">
+        <div class="ben-num">01</div>
+        <div class="ben-icon">🏅</div>
+        <div class="ben-gold-line"></div>
+        <h3>Professional Recognition and Credibility</h3>
+        <p>CIML membership signifies a globally acknowledged standard of professional competence and ethical leadership. Earn the right to use designatory letters that distinguish you as a qualified management and leadership professional — enhancing your credibility across industries and international borders.</p>
+      </div>
+      <div class="ben-feat reveal">
+        <div class="ben-num">02</div>
+        <div class="ben-icon">🚀</div>
+        <div class="ben-gold-line"></div>
+        <h3>Career Advancement Opportunities</h3>
+        <p>Benefit from continuous professional development programmes and access to a network of senior management professionals. Gain unique career opportunities, mentoring, and access to job placements in both private and public sectors. Employers prioritise CIML members for leadership and executive roles.</p>
+      </div>
+      <div class="ben-feat reveal">
+        <div class="ben-num">03</div>
+        <div class="ben-icon">📚</div>
+        <div class="ben-gold-line"></div>
+        <h3>Access to Professional Development Resources</h3>
+        <p>Access a vast range of development tools including Leadership and Management Training Modules, Online Courses, Webinars, Workshops, Research Publications, Case Studies, and Journals — keeping you competitive and informed on global management practices.</p>
+      </div>
+    </div>
+
+    <!-- Remaining 7 -->
+    <div class="benefits-grid">
+      <div class="ben-card reveal">
+        <div class="ben-card-icon">🤝</div>
+        <div class="ben-card-body">
+          <div class="ben-card-num">Benefit 04</div>
+          <h3>Global Networking and Collaboration</h3>
+          <p>Through international conferences, forums, and professional communities, connect with like-minded professionals and experts across different sectors and continents — fostering collaboration, idea exchange, and partnerships that support personal and institutional growth.</p>
+        </div>
+      </div>
+      <div class="ben-card reveal">
+        <div class="ben-card-icon">📋</div>
+        <div class="ben-card-body">
+          <div class="ben-card-num">Benefit 05</div>
+          <h3>Continuous Professional Development (CPD)</h3>
+          <p>Accumulate CPD credits that qualify you for higher professional grades and chartered status. CIML certification enhances credentials in leadership, project management, organisational strategy, and governance through structured lifelong learning.</p>
+        </div>
+      </div>
+      <div class="ben-card reveal">
+        <div class="ben-card-icon">⬆️</div>
+        <div class="ben-card-body">
+          <div class="ben-card-num">Benefit 06</div>
+          <h3>Leadership Recognition and Advancement Pathways</h3>
+          <p>A clearly defined professional progression route — from Associate to Fellow — allows members to advance based on experience, academic achievements, and leadership contributions. Achieve Chartered Leadership Status as a mark of mastery.</p>
+        </div>
+      </div>
+      <div class="ben-card reveal">
+        <div class="ben-card-icon">🔬</div>
+        <div class="ben-card-body">
+          <div class="ben-card-num">Benefit 07</div>
+          <h3>Research and Thought Leadership</h3>
+          <p>Engage in research, publish in CIML journals, contribute to policy discussions, and participate in global knowledge-sharing initiatives that influence organisational and governmental decision-making in management and leadership fields.</p>
+        </div>
+      </div>
+      <div class="ben-card reveal">
+        <div class="ben-card-icon">🏛️</div>
+        <div class="ben-card-body">
+          <div class="ben-card-num">Benefit 08</div>
+          <h3>Institutional Support and Consultancy Services</h3>
+          <p>CIML provides institutional members — organisations, universities, and government agencies — with strategic consultancy, leadership training, and accreditation programmes aligned with international management standards. Individual members also access mentorship from seasoned leaders.</p>
+        </div>
+      </div>
+      <div class="ben-card reveal">
+        <div class="ben-card-icon">🏆</div>
+        <div class="ben-card-body">
+          <div class="ben-card-num">Benefit 09</div>
+          <h3>Awards, Recognition, and Fellowship</h3>
+          <p>Outstanding members are recognised through awards and fellowships for leadership excellence, innovation, and contribution to professional development — raising professional standing and opening further opportunities for global recognition.</p>
+        </div>
+      </div>
+      <div class="ben-card reveal" style="grid-column: 1 / -1;">
+        <div class="ben-card-icon">⭐</div>
+        <div class="ben-card-body">
+          <div class="ben-card-num">Benefit 10</div>
+          <h3>Access to Exclusive Member Privileges</h3>
+          <p>Members enjoy exclusive access to professional networking platforms, discounts on CIML events and courses, invitations to international leadership summits, and collaborative research opportunities and project partnerships that are reserved for the CIML member community.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXCLUSIVE PRIVILEGES -->
+<section class="privileges-section">
+  <div class="container">
+    <div style="text-align:center; max-width:560px; margin:0 auto;">
+      <p class="section-tag" style="justify-content:center; color:var(--gold);">Exclusive Access</p>
+      <h2 class="section-title">Member Privileges at a Glance</h2>
+      <p class="section-lead" style="color:rgba(255,255,255,0.65); margin:0 auto;">Beyond the core benefits, CIML members enjoy a range of privileges that add ongoing value to their membership.</p>
+    </div>
+    <div class="priv-grid">
+      <div class="priv-card reveal">
+        <div class="priv-icon">🌐</div>
+        <h4>Networking Platforms</h4>
+        <p>Access exclusive professional networking spaces and member directories spanning 70+ countries.</p>
+      </div>
+      <div class="priv-card reveal">
+        <div class="priv-icon">🎟️</div>
+        <h4>Event Discounts</h4>
+        <p>Enjoy discounted rates on all CIML-organised events, training programmes, and certification courses.</p>
+      </div>
+      <div class="priv-card reveal">
+        <div class="priv-icon">🌍</div>
+        <h4>Leadership Summits</h4>
+        <p>Receive invitations to international leadership summits and high-level professional forums worldwide.</p>
+      </div>
+      <div class="priv-card reveal">
+        <div class="priv-icon">🤝</div>
+        <h4>Research Partnerships</h4>
+        <p>Collaborate on research projects and institutional partnerships that elevate your professional impact.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP PROGRESSION -->
+<section class="progression-section">
+  <div class="container">
+    <div style="text-align:center; max-width:560px; margin:0 auto;">
+      <p class="section-tag" style="justify-content:center;">Career Pathway</p>
+      <h2 class="section-title">Your Membership Progression Journey</h2>
+      <p style="color:var(--muted); font-size:0.97rem; line-height:1.75; margin:0 auto;">A structured pathway designed to recognise and reward your growing expertise and leadership contribution at every career stage.</p>
+    </div>
+    <div class="prog-steps">
+      <div class="prog-step reveal">
+        <div class="prog-dot">1</div>
+        <span class="abbr">ACIML</span>
+        <h4>Associate Member</h4>
+        <p>Entry-level membership for emerging professionals beginning their management journey.</p>
+      </div>
+      <div class="prog-step reveal">
+        <div class="prog-dot">2</div>
+        <span class="abbr">MCIML</span>
+        <h4>Full Member</h4>
+        <p>For practising professionals with demonstrated management and leadership competence.</p>
+      </div>
+      <div class="prog-step reveal">
+        <div class="prog-dot">3</div>
+        <span class="abbr">FCIML</span>
+        <h4>Fellow</h4>
+        <p>Senior professionals who have made significant contributions to management and leadership.</p>
+      </div>
+      <div class="prog-step reveal">
+        <div class="prog-dot">★</div>
+        <span class="abbr">Chartered</span>
+        <h4>Chartered Status</h4>
+        <p>The pinnacle of CIML recognition — mastery in ethical, innovative, and impactful leadership practice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="container inner">
+    <div>
+      <h2>Ready to Join the CIML Community?</h2>
+      <p>Take the strategic step toward professional excellence, expanded influence, and lifelong growth.</p>
+    </div>
+    <a href="app.html" class="btn-primary" style="white-space:nowrap; flex-shrink:0;">Apply for Membership</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-logo-wrap">
+            <img src="assets/logos/logo.png" alt="CIML Logo" class="footer-logo"/>
+          </div>
+          <p>The Chartered Institute of Management and Leadership (CIML, USA) is a premier professional membership organisation dedicated to advancing excellence in management and leadership worldwide.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com" target="_blank" rel="noopener" class="fsocial-icon" title="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="https://www.twitter.com" target="_blank" rel="noopener" class="fsocial-icon" title="Twitter/X">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="fsocial-icon" title="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="https://www.instagram.com" target="_blank" rel="noopener" class="fsocial-icon" title="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://www.youtube.com" target="_blank" rel="noopener" class="fsocial-icon" title="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="io.html">About CIML</a></li>
+            <li><a href="mg.html">Membership Grade</a></li>
+            <li><a href="mu.html">Membership Upgrade</a></li>
+            <li><a href="cms.html">Council Members</a></li>
+            <li><a href="https://cimlglobal.us/ciml/user/">Certificate Verification</a></li>
+            <li><a href="c.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Our Programmes</h4>
+          <ul>
+            <li><a href="pc.html">Professional Certification</a></li>
+            <li><a href="qf.html">Qualification Frameworks</a></li>
+            <li><a href="cpd.html">CPD Programmes</a></li>
+            <li><a href="wj.html">Why Join Us</a></li>
+            <li><a href="ans.html">Annual Subscription</a></li>
+            <li><a href="coc.html">Code of Conduct</a></li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h4>Newsletter</h4>
+          <p>Enter your email and we'll send you news and updates from CIML.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Your email address"/>
+            <button>Subscribe</button>
+          </div>
+          <div class="footer-contact-info">
+            <div class="fcontact"><span class="fcontact-icon">📍</span><span>212 N. 2nd St., STE 100 Richmond, KY 40475, USA</span></div>
+            <div class="fcontact"><span class="fcontact-icon">📞</span><span>+1 (859) 203-3256</span></div>
+            <div class="fcontact"><span class="fcontact-icon">✉</span><span>info@cimlglobal.us</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 Chartered Institute of Management and Leadership (CIML). All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="pp.html">Privacy Policy</a>
+      <a href="tu.html">Terms of Service</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    const menu = document.getElementById('navMenu');
+    const ham = document.getElementById('hamburger');
+    menu.classList.toggle('open');
+    ham.classList.toggle('active');
+    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+  }
+  document.addEventListener('click', function(e) {
+    const menu = document.getElementById('navMenu');
+    const ham = document.getElementById('hamburger');
+    if (menu.classList.contains('open') && !menu.contains(e.target) && !ham.contains(e.target)) {
+      menu.classList.remove('open');
+      ham.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  });
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Annual Subscription – CIML</title>
+  <link rel="icon" href="assets/logos/logo.png" type="image/png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --navy:   #0b1e3d;
+      --gold:   #c9972e;
+      --gold-lt:#f0c86a;
+      --white:  #ffffff;
+      --off:    #f5f5f0;
+      --text:   #2d2d2d;
+      --muted:  #6b7280;
+      --border: #e0ddd6;
+      --radius: 6px;
+      --transition: 0.3s ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===== TOP BAR ===== */
+    .topbar { background: var(--navy); color: rgba(255,255,255,0.75); font-size: 0.78rem; padding: 6px 0; }
+    .topbar .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .topbar a { color: rgba(255,255,255,0.75); transition: color var(--transition); }
+    .topbar a:hover { color: var(--gold-lt); }
+    .topbar .left { display: flex; gap: 20px; align-items: center; }
+    .topbar .right { display: flex; gap: 16px; align-items: center; }
+    .topbar .social-icons { display: flex; gap: 10px; }
+    .topbar .social-icons a { color: rgba(255,255,255,0.7); display: flex; align-items: center; transition: color var(--transition); }
+    .topbar .social-icons a:hover { color: var(--gold-lt); }
+
+    /* ===== CONTAINER ===== */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===== HEADER / NAV ===== */
+    header { background: var(--white); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; max-width: 1200px; margin: 0 auto; }
+    .nav-brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .nav-brand img { height: 58px; width: auto; object-fit: contain; }
+    .nav-brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .nav-brand-text .acronym { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 700; color: var(--navy); letter-spacing: 0.04em; line-height: 1; }
+    .nav-brand-text .fullname { font-family: 'Cormorant Garamond', serif; font-size: 0.82rem; font-weight: 600; color: var(--navy); text-transform: uppercase; letter-spacing: 0.12em; line-height: 1.3; }
+    .nav-menu { display: flex; align-items: center; gap: 4px; }
+    .nav-menu > li { position: relative; }
+    .nav-menu > li > a { display: block; padding: 10px 14px; font-size: 0.88rem; font-weight: 500; color: var(--navy); border-radius: var(--radius); transition: all var(--transition); white-space: nowrap; }
+    .nav-menu > li > a:hover, .nav-menu > li.active > a { color: var(--gold); }
+    .dropdown { position: absolute; top: 100%; left: 0; background: var(--white); min-width: 220px; border-top: 3px solid var(--gold); box-shadow: 0 8px 28px rgba(0,0,0,0.12); border-radius: 0 0 var(--radius) var(--radius); opacity: 0; visibility: hidden; transform: translateY(8px); transition: all 0.25s ease; z-index: 999; }
+    .nav-menu > li:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+    .dropdown li a { display: block; padding: 10px 18px; font-size: 0.84rem; color: var(--text); border-bottom: 1px solid var(--border); transition: all var(--transition); }
+    .dropdown li:last-child a { border-bottom: none; }
+    .dropdown li a:hover { background: var(--off); color: var(--gold); padding-left: 24px; }
+    .btn-portal { background: var(--gold); color: var(--white) !important; padding: 10px 22px !important; border-radius: 30px; font-weight: 600; letter-spacing: 0.02em; transition: background var(--transition), transform var(--transition); }
+    .btn-portal:hover { background: var(--navy) !important; transform: translateY(-1px); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; border-radius: 6px; z-index: 1001; position: relative; }
+    .hamburger span { display: block; width: 24px; height: 2.5px; background: var(--navy); border-radius: 2px; transition: all 0.3s; }
+    .hamburger.active { background: rgba(11,30,61,0.08); border: 1.5px solid rgba(11,30,61,0.2); }
+    .hamburger.active span { background: var(--navy); }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ===== PAGE HERO ===== */
+    .page-hero {
+      background: linear-gradient(135deg, var(--navy) 60%, #173060);
+      padding: 72px 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      border: 70px solid rgba(201,151,46,0.07);
+      top: -160px; right: -120px;
+    }
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      border: 40px solid rgba(201,151,46,0.05);
+      bottom: -100px; left: 60px;
+    }
+    .page-hero .container { position: relative; z-index: 1; }
+    .breadcrumb { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+    .breadcrumb a { font-size: 0.8rem; color: rgba(255,255,255,0.6); transition: color var(--transition); }
+    .breadcrumb a:hover { color: var(--gold-lt); }
+    .breadcrumb span { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+    .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 3rem); color: var(--white); line-height: 1.2; margin-bottom: 14px; }
+    .page-hero p { color: rgba(255,255,255,0.75); font-size: 1rem; max-width: 580px; line-height: 1.7; }
+    .hero-tag { display: inline-block; background: var(--gold); color: var(--white); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; padding: 5px 14px; border-radius: 30px; margin-bottom: 16px; }
+
+    /* ===== SECTION COMMONS ===== */
+    section { padding: 80px 0; }
+    .section-tag { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .section-tag::before { content: ''; display: block; width: 30px; height: 2px; background: var(--gold); }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 2.8vw, 2.2rem); color: var(--navy); line-height: 1.25; margin-bottom: 14px; }
+    .section-lead { color: var(--muted); font-size: 1rem; line-height: 1.75; max-width: 620px; }
+    .btn-primary { background: var(--gold); color: var(--white); padding: 14px 32px; border-radius: 30px; font-weight: 600; font-size: 0.92rem; transition: all var(--transition); letter-spacing: 0.02em; display: inline-block; }
+    .btn-primary:hover { background: var(--navy); color: var(--white); }
+    .btn-dark { background: var(--navy); color: var(--white); padding: 14px 32px; border-radius: 30px; font-weight: 600; font-size: 0.92rem; display: inline-block; transition: all var(--transition); }
+    .btn-dark:hover { background: var(--gold); }
+
+    /* ===== PRINCIPLES STRIP ===== */
+    .principles { background: var(--off); padding: 60px 0; }
+    .principles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+    .principle-card { background: var(--white); border-radius: 8px; padding: 28px 24px; border-left: 4px solid var(--gold); box-shadow: 0 2px 10px rgba(0,0,0,0.05); transition: all var(--transition); }
+    .principle-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.1); }
+    .principle-icon { font-size: 1.8rem; margin-bottom: 12px; }
+    .principle-card h4 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .principle-card p { font-size: 0.84rem; color: var(--muted); line-height: 1.65; }
+
+    /* ===== PRICING CARDS ===== */
+    .pricing-section { padding: 80px 0; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; margin-top: 48px; }
+    .price-card { border-radius: 10px; overflow: hidden; border: 2px solid var(--border); transition: all var(--transition); background: var(--white); position: relative; }
+    .price-card:hover { transform: translateY(-8px); box-shadow: 0 20px 48px rgba(0,0,0,0.12); border-color: var(--gold); }
+    .price-card.featured { border-color: var(--gold); box-shadow: 0 12px 40px rgba(201,151,46,0.2); transform: translateY(-8px); }
+    .price-card.featured:hover { transform: translateY(-14px); }
+    .price-card.waived { border-color: var(--navy); background: linear-gradient(135deg, var(--navy), #173060); }
+    .featured-badge { position: absolute; top: 0; left: 0; right: 0; background: var(--gold); color: var(--white); text-align: center; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; padding: 6px; }
+    .price-header { padding: 32px 22px 24px; text-align: center; border-bottom: 1px solid var(--border); }
+    .price-card.featured .price-header { padding-top: 44px; }
+    .price-card.waived .price-header { border-bottom-color: rgba(255,255,255,0.1); }
+    .grade-acronym { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; color: var(--gold); margin-bottom: 4px; }
+    .price-card.waived .grade-acronym { color: var(--gold-lt); }
+    .grade-name { font-size: 0.82rem; font-weight: 600; color: var(--navy); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 20px; }
+    .price-card.waived .grade-name { color: rgba(255,255,255,0.75); }
+    .price-amount { display: flex; align-items: flex-start; justify-content: center; gap: 2px; }
+    .price-currency { font-size: 1rem; font-weight: 600; color: var(--navy); margin-top: 8px; }
+    .price-value { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700; color: var(--navy); line-height: 1; }
+    .price-card.waived .price-currency, .price-card.waived .price-value { color: var(--white); }
+    .price-waived-text { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--white); line-height: 1.2; }
+    .price-period { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
+    .price-card.waived .price-period { color: rgba(255,255,255,0.55); }
+    .price-body { padding: 22px; }
+    .price-note { font-size: 0.83rem; color: var(--muted); line-height: 1.6; margin-bottom: 20px; text-align: center; }
+    .price-card.waived .price-note { color: rgba(255,255,255,0.6); }
+    .price-features { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+    .price-features li { font-size: 0.82rem; color: var(--text); display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
+    .price-features li::before { content: '✓'; color: var(--gold); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .price-card.waived .price-features li { color: rgba(255,255,255,0.75); }
+    .price-card.waived .price-features li::before { color: var(--gold-lt); }
+    .price-btn { display: block; text-align: center; padding: 12px 20px; border-radius: 30px; font-weight: 600; font-size: 0.84rem; transition: all var(--transition); }
+    .price-btn-gold { background: var(--gold); color: var(--white); }
+    .price-btn-gold:hover { background: var(--navy); color: var(--white); }
+    .price-btn-outline { border: 2px solid var(--navy); color: var(--navy); }
+    .price-btn-outline:hover { background: var(--navy); color: var(--white); }
+    .price-btn-white { border: 2px solid rgba(255,255,255,0.4); color: var(--white); }
+    .price-btn-white:hover { background: var(--white); color: var(--navy); }
+
+    /* ===== BENEFITS ===== */
+    .benefits-section { background: var(--off); padding: 80px 0; }
+    .benefits-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 44px; }
+    .benefit-block { background: var(--white); border-radius: 8px; padding: 32px 28px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); transition: all var(--transition); }
+    .benefit-block:hover { box-shadow: 0 12px 30px rgba(0,0,0,0.1); transform: translateY(-3px); }
+    .benefit-block-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .benefit-icon { width: 52px; height: 52px; border-radius: 12px; background: rgba(201,151,46,0.12); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+    .benefit-block h4 { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+    .benefit-list { display: flex; flex-direction: column; gap: 9px; }
+    .benefit-list li { font-size: 0.85rem; color: var(--muted); display: flex; align-items: flex-start; gap: 10px; line-height: 1.55; }
+    .benefit-list li::before { content: '›'; color: var(--gold); font-size: 1.1rem; font-weight: 700; flex-shrink: 0; margin-top: -1px; }
+
+    /* ===== PAYMENT SECTION ===== */
+    .payment-section { padding: 80px 0; }
+    .payment-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; margin-top: 44px; }
+    .payment-steps { display: flex; flex-direction: column; gap: 0; }
+    .payment-step { display: flex; gap: 20px; padding-bottom: 32px; position: relative; }
+    .payment-step:not(:last-child)::after { content: ''; position: absolute; left: 19px; top: 42px; bottom: 0; width: 2px; background: var(--border); }
+    .step-num { width: 40px; height: 40px; border-radius: 50%; background: var(--gold); color: var(--white); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; flex-shrink: 0; position: relative; z-index: 1; }
+    .step-body h5 { font-size: 0.95rem; font-weight: 600; color: var(--navy); margin-bottom: 5px; }
+    .step-body p { font-size: 0.84rem; color: var(--muted); line-height: 1.6; }
+    .payment-methods-box { background: var(--off); border-radius: 10px; padding: 32px; }
+    .payment-methods-box h4 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--navy); margin-bottom: 20px; }
+    .method-list { display: flex; flex-direction: column; gap: 14px; margin-bottom: 28px; }
+    .method-item { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--white); border-radius: 8px; border: 1px solid var(--border); }
+    .method-icon { font-size: 1.4rem; width: 36px; text-align: center; flex-shrink: 0; }
+    .method-item h6 { font-size: 0.87rem; font-weight: 600; color: var(--navy); margin-bottom: 2px; }
+    .method-item p { font-size: 0.78rem; color: var(--muted); }
+    .discount-note { background: rgba(201,151,46,0.1); border: 1px solid rgba(201,151,46,0.3); border-radius: 8px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; }
+    .discount-note span { font-size: 1.2rem; }
+    .discount-note p { font-size: 0.82rem; color: var(--navy); line-height: 1.6; }
+
+    /* ===== CONSEQUENCES TABLE ===== */
+    .consequences-section { background: var(--off); padding: 80px 0; }
+    .consequences-table-wrap { margin-top: 40px; background: var(--white); border-radius: 10px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+    table { width: 100%; border-collapse: collapse; }
+    thead th { background: var(--navy); color: var(--white); padding: 16px 24px; font-size: 0.83rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; text-align: left; }
+    tbody tr { border-bottom: 1px solid var(--border); transition: background var(--transition); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--off); }
+    tbody td { padding: 16px 24px; font-size: 0.87rem; color: var(--text); vertical-align: top; line-height: 1.6; }
+    tbody td:first-child { font-weight: 600; color: var(--navy); white-space: nowrap; }
+    .severity { display: inline-flex; align-items: center; gap: 6px; }
+    .dot-warn { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .dot-low { background: #22c55e; }
+    .dot-mid { background: #f59e0b; }
+    .dot-high { background: #ef4444; }
+    .dot-critical { background: #7f1d1d; }
+
+    /* ===== WAIVERS ===== */
+    .waivers-section { padding: 80px 0; }
+    .waivers-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 40px; }
+    .waiver-card { border-radius: 8px; padding: 28px 24px; display: flex; gap: 18px; align-items: flex-start; transition: all var(--transition); }
+    .waiver-card:nth-child(odd) { background: var(--off); border: 1px solid var(--border); }
+    .waiver-card:nth-child(even) { background: var(--white); border: 2px solid var(--border); }
+    .waiver-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,0.08); border-color: var(--gold); }
+    .waiver-icon { font-size: 2rem; flex-shrink: 0; }
+    .waiver-card h4 { font-size: 0.95rem; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+    .waiver-card p { font-size: 0.84rem; color: var(--muted); line-height: 1.65; }
+
+    /* ===== CTA BANNER ===== */
+    .cta-banner { background: linear-gradient(135deg, var(--navy) 60%, #173060); position: relative; overflow: hidden; padding: 80px 0; }
+    .cta-banner::before { content: ''; position: absolute; width: 600px; height: 600px; border-radius: 50%; border: 80px solid rgba(201,151,46,0.07); top: -200px; right: -150px; }
+    .cta-banner .inner { display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; position: relative; }
+    .cta-banner h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 2.5vw, 2.2rem); color: var(--white); max-width: 480px; line-height: 1.3; }
+    .cta-banner p { color: rgba(255,255,255,0.75); margin-top: 10px; font-size: 0.96rem; }
+
+    /* ===== FOOTER ===== */
+    footer { background: #080f1e; color: rgba(255,255,255,0.75); }
+    .footer-top { padding: 64px 0 40px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr; gap: 40px; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; justify-content: center; background: var(--white); border-radius: 10px; padding: 10px 18px; margin-bottom: 18px; box-shadow: 0 4px 18px rgba(0,0,0,0.25); }
+    .footer-logo { height: 52px; width: auto; object-fit: contain; display: block; }
+    .footer-about p { font-size: 0.85rem; line-height: 1.75; color: rgba(255,255,255,0.6); max-width: 280px; }
+    .footer-social { display: flex; gap: 10px; margin-top: 20px; }
+    .fsocial-icon { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.07); display: flex; align-items: center; justify-content: center; transition: all var(--transition); color: rgba(255,255,255,0.7); }
+    .fsocial-icon:hover { background: var(--gold); color: var(--white); }
+    .footer-col h4 { font-size: 0.88rem; font-weight: 600; color: var(--white); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--gold); display: inline-block; }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a { font-size: 0.84rem; color: rgba(255,255,255,0.6); transition: all var(--transition); display: flex; align-items: center; gap: 8px; }
+    .footer-col ul li a:hover { color: var(--gold-lt); padding-left: 4px; }
+    .footer-col ul li a::before { content: '›'; color: var(--gold); font-size: 1rem; }
+    .footer-newsletter h4 { font-size: 0.88rem; font-weight: 600; color: var(--white); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--gold); display: inline-block; }
+    .footer-newsletter p { font-size: 0.83rem; color: rgba(255,255,255,0.55); margin-bottom: 16px; line-height: 1.65; }
+    .newsletter-form { display: flex; gap: 0; }
+    .newsletter-form input { flex: 1; padding: 12px 16px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: var(--white); font-size: 0.84rem; border-radius: 4px 0 0 4px; outline: none; }
+    .newsletter-form input::placeholder { color: rgba(255,255,255,0.3); }
+    .newsletter-form button { background: var(--gold); color: var(--white); border: none; padding: 12px 18px; cursor: pointer; font-weight: 600; font-size: 0.84rem; border-radius: 0 4px 4px 0; transition: background var(--transition); }
+    .newsletter-form button:hover { background: #a87b22; }
+    .footer-contact-info { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .fcontact { display: flex; gap: 10px; align-items: flex-start; font-size: 0.83rem; color: rgba(255,255,255,0.6); }
+    .fcontact-icon { color: var(--gold); font-size: 1rem; margin-top: 1px; flex-shrink: 0; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding: 20px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { font-size: 0.82rem; color: rgba(255,255,255,0.45); }
+    .footer-bottom-links { display: flex; gap: 20px; }
+    .footer-bottom-links a { font-size: 0.82rem; color: rgba(255,255,255,0.45); transition: color var(--transition); }
+    .footer-bottom-links a:hover { color: var(--gold-lt); }
+
+    /* ===== ANIMATIONS ===== */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 1024px) {
+      .pricing-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .principles-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-brand-text .acronym { font-size: 1.2rem; }
+      .nav-brand-text .fullname { font-size: 0.62rem; letter-spacing: 0.08em; }
+      .nav-menu { display: none; position: fixed; top: 86px; left: 0; right: 0; bottom: 0; background: var(--navy); flex-direction: column; align-items: flex-start; padding: 16px 28px 28px; overflow-y: auto; z-index: 1002; gap: 0; }
+      .nav-menu.open { display: flex; }
+      .nav-menu > li > a { color: var(--white); padding: 14px 0; font-size: 1rem; border-bottom: 1px solid rgba(255,255,255,0.07); width: 100%; }
+      .dropdown { position: static; border: none; box-shadow: none; opacity: 1; visibility: visible; transform: none; background: transparent; }
+      .dropdown li a { color: rgba(255,255,255,0.65); border-bottom: none; padding: 10px 0 10px 16px; font-size: 0.9rem; }
+      .dropdown li a:hover { background: transparent; color: var(--gold); padding-left: 22px; }
+      .pricing-grid { grid-template-columns: 1fr 1fr; }
+      .benefits-grid { grid-template-columns: 1fr; }
+      .payment-grid { grid-template-columns: 1fr; }
+      .waivers-grid { grid-template-columns: 1fr; }
+      .principles-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      section { padding: 56px 0; }
+      nav { padding: 14px 20px; }
+    }
+    @media (max-width: 560px) {
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<div class="topbar">
+  <div class="container">
+    <div class="left">
+      <a href="tel:+18592033256">📞 +1 (859) 203-3256</a>
+      <a href="mailto:info@cimlglobal.us">✉ info@cimlglobal.us</a>
+    </div>
+    <div class="right">
+      <div class="social-icons">
+        <a href="https://www.facebook.com" target="_blank" rel="noopener" title="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="https://www.twitter.com" target="_blank" rel="noopener" title="Twitter/X">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener" title="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener" title="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener" title="YouTube">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg>
+        </a>
+      </div>
+      <a href="pp.html">Privacy Policy</a>
+      <a href="tu.html">Terms of Service</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <nav>
+    <a href="index.html" class="nav-brand">
+      <img src="assets/logos/logo.png" alt="CIML Logo"/>
+      <div class="nav-brand-text">
+        <span class="acronym">CIML</span>
+        <span class="fullname">Chartered Institute of Management &amp; Leadership</span>
+      </div>
+    </a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html">Home</a></li>
+      <li>
+        <a href="#">About Us ▾</a>
+        <ul class="dropdown">
+          <li><a href="io.html">Institute Overview</a></li>
+          <li><a href="vm.html">Vision &amp; Mission</a></li>
+          <li><a href="obj.html">Objectives</a></li>
+          <li><a href="cms.html">Council Members</a></li>
+          <li><a href="cds.html">Continent &amp; Country Directors</a></li>
+          <li><a href="accr.html">Accredited Representatives</a></li>
+          <li><a href="p.html">Partners</a></li>
+        </ul>
+      </li>
+      <li class="active">
+        <a href="#">Membership ▾</a>
+        <ul class="dropdown">
+          <li><a href="wj.html">Why Join</a></li>
+          <li><a href="mg.html">Membership Grade</a></li>
+          <li><a href="mf.html">Membership Fee</a></li>
+          <li><a href="ans.html">Annual Subscription</a></li>
+          <li><a href="mu.html">Membership Upgrade</a></li>
+          <li><a href="coc.html">Code of Conduct</a></li>
+          <li><a href="cpd.html">Continuous Professional Development</a></li>
+        </ul>
+      </li>
+      <li><a href="qf.html">Qualification Frameworks</a></li>
+      <li>
+        <a href="#">Certifications ▾</a>
+        <ul class="dropdown">
+          <li><a href="pc.html">Professional Certification</a></li>
+          <li><a href="cvg.html">Certification Verification Guidelines</a></li>
+        </ul>
+      </li>
+      <li><a href="https://cimlglobal.us/ciml/user/" class="btn-portal">Member Portal</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+</header>
+
+<!-- ===== PAGE HERO ===== -->
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <a href="#">Membership</a>
+      <span>›</span>
+      <span style="color:rgba(255,255,255,0.75);">Annual Subscription</span>
+    </div>
+    <span class="hero-tag">Membership</span>
+    <h1>Annual Subscription</h1>
+    <p>The mandatory annual contribution that sustains CIML's global mission — keeping your membership active, your credentials recognised, and your professional community thriving.</p>
+  </div>
+</div>
+
+<!-- ===== PRINCIPLES ===== -->
+<div class="principles">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-tag">Guiding Framework</p>
+      <h2 class="section-title">Subscription Principles</h2>
+      <p class="section-lead">CIML's Annual Subscription is governed by five core principles that ensure fairness, accountability and the continued growth of the institute.</p>
+    </div>
+    <div class="principles-grid">
+      <div class="principle-card reveal">
+        <div class="principle-icon">⚖️</div>
+        <h4>Equity</h4>
+        <p>Fees are structured according to membership grade, reflecting access to resources, recognition, and professional services available at each level.</p>
+      </div>
+      <div class="principle-card reveal">
+        <div class="principle-icon">🔍</div>
+        <h4>Transparency</h4>
+        <p>All subscription rates and payment procedures are clearly communicated to members without hidden charges or ambiguity.</p>
+      </div>
+      <div class="principle-card reveal">
+        <div class="principle-icon">🤝</div>
+        <h4>Professional Responsibility</h4>
+        <p>Members are expected to pay subscriptions in a timely manner to retain their rights, privileges, and good standing within CIML.</p>
+      </div>
+      <div class="principle-card reveal">
+        <div class="principle-icon">🌱</div>
+        <h4>Sustainability</h4>
+        <p>Subscriptions support CPD programmes, events, research, governance, and operational activities that keep CIML globally relevant.</p>
+      </div>
+      <div class="principle-card reveal">
+        <div class="principle-icon">✅</div>
+        <h4>Compliance</h4>
+        <p>Active subscription is mandatory for voting rights, membership upgrades, and full participation in CIML programmes and initiatives.</p>
+      </div>
+      <div class="principle-card reveal" style="background: var(--navy); border-left-color: var(--gold-lt);">
+        <div class="principle-icon">📅</div>
+        <h4 style="color: var(--white);">Annual Review</h4>
+        <p style="color: rgba(255,255,255,0.65);">CIML Council reviews subscription rates annually to ensure alignment with programme costs, global economic conditions, and sustainability goals.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PRICING ===== -->
+<section class="pricing-section">
+  <div class="container">
+    <div class="reveal" style="text-align:center; max-width: 620px; margin: 0 auto;">
+      <p class="section-tag" style="justify-content:center;">Subscription Rates</p>
+      <h2 class="section-title">Subscription Structure by Membership Grade</h2>
+      <p class="section-lead" style="margin: 0 auto;">Annual subscription rates are pegged to your membership grade and reviewed periodically by the CIML Council.</p>
+    </div>
+    <div class="pricing-grid">
+      <!-- Affiliate -->
+      <div class="price-card reveal">
+        <div class="price-header">
+          <div class="grade-acronym">ACIML</div>
+          <div class="grade-name">Affiliate</div>
+          <div class="price-amount">
+            <span class="price-currency">$</span>
+            <span class="price-value">20</span>
+          </div>
+          <div class="price-period">per year</div>
+        </div>
+        <div class="price-body">
+          <p class="price-note">Foundational membership for emerging professionals</p>
+          <ul class="price-features">
+            <li>Newsletters &amp; publications</li>
+            <li>Foundational resource access</li>
+            <li>Member webinars</li>
+          </ul>
+          <a href="app.html" class="price-btn price-btn-outline">Apply Now</a>
+        </div>
+      </div>
+      <!-- Associate -->
+      <div class="price-card reveal">
+        <div class="price-header">
+          <div class="grade-acronym">ACIML</div>
+          <div class="grade-name">Associate</div>
+          <div class="price-amount">
+            <span class="price-currency">$</span>
+            <span class="price-value">35</span>
+          </div>
+          <div class="price-period">per year</div>
+        </div>
+        <div class="price-body">
+          <p class="price-note">For professionals growing their management career</p>
+          <ul class="price-features">
+            <li>Professional forums access</li>
+            <li>CPD programmes</li>
+            <li>Networking events</li>
+          </ul>
+          <a href="app.html" class="price-btn price-btn-outline">Apply Now</a>
+        </div>
+      </div>
+      <!-- Full Member — Featured -->
+      <div class="price-card featured reveal">
+        <div class="featured-badge">Most Popular</div>
+        <div class="price-header">
+          <div class="grade-acronym">MCIML</div>
+          <div class="grade-name">Full Member</div>
+          <div class="price-amount">
+            <span class="price-currency">$</span>
+            <span class="price-value">50</span>
+          </div>
+          <div class="price-period">per year</div>
+        </div>
+        <div class="price-body">
+          <p class="price-note">Full professional recognition and leadership access</p>
+          <ul class="price-features">
+            <li>Advanced CPD programmes</li>
+            <li>Professional recognition</li>
+            <li>Leadership programmes</li>
+            <li>Voting rights</li>
+          </ul>
+          <a href="app.html" class="price-btn price-btn-gold">Apply Now</a>
+        </div>
+      </div>
+      <!-- Fellow -->
+      <div class="price-card reveal">
+        <div class="price-header">
+          <div class="grade-acronym">FCIML</div>
+          <div class="grade-name">Fellow</div>
+          <div class="price-amount">
+            <span class="price-currency">$</span>
+            <span class="price-value">65</span>
+          </div>
+          <div class="price-period">per year</div>
+        </div>
+        <div class="price-body">
+          <p class="price-note">Senior grade for established management leaders</p>
+          <ul class="price-features">
+            <li>Executive forums</li>
+            <li>Mentoring programmes</li>
+            <li>Strategic advisory roles</li>
+            <li>Voting &amp; governance rights</li>
+          </ul>
+          <a href="app.html" class="price-btn price-btn-outline">Apply Now</a>
+        </div>
+      </div>
+      <!-- Distinguished Fellow -->
+      <div class="price-card waived reveal">
+        <div class="price-header">
+          <div class="grade-acronym">HonCIML / DFCIML</div>
+          <div class="grade-name">Distinguished Fellow</div>
+          <div class="price-amount" style="justify-content:center;">
+            <span class="price-waived-text">Waived</span>
+          </div>
+          <div class="price-period">fully exempt</div>
+        </div>
+        <div class="price-body">
+          <p class="price-note">Honorary members are completely exempt from all subscription fees</p>
+          <ul class="price-features">
+            <li>All CIML privileges</li>
+            <li>Honorary recognition</li>
+            <li>Global representation</li>
+          </ul>
+          <a href="c.html" class="price-btn price-btn-white">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BENEFITS ===== -->
+<section class="benefits-section">
+  <div class="container">
+    <div class="reveal" style="text-align:center; max-width: 580px; margin: 0 auto;">
+      <p class="section-tag" style="justify-content:center;">Member Value</p>
+      <h2 class="section-title">Benefits of Active Subscription</h2>
+      <p class="section-lead" style="margin: 0 auto;">Members who maintain an active subscription enjoy comprehensive access to CIML's full suite of professional resources and privileges.</p>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-block reveal">
+        <div class="benefit-block-head">
+          <div class="benefit-icon">🏅</div>
+          <h4>Professional Recognition</h4>
+        </div>
+        <ul class="benefit-list">
+          <li>Retain official membership designation (ACIML, MCIML, FCIML) and post-nominal letters</li>
+          <li>Full eligibility for membership grade upgrade to higher levels</li>
+          <li>Eligibility for CIML awards, commendations, and Fellow nomination</li>
+        </ul>
+      </div>
+      <div class="benefit-block reveal">
+        <div class="benefit-block-head">
+          <div class="benefit-icon">📚</div>
+          <h4>Access to CIML Resources</h4>
+        </div>
+        <ul class="benefit-list">
+          <li>CPD programmes, workshops, webinars, and online learning resources</li>
+          <li>Research publications, professional toolkits, and management guidelines</li>
+          <li>Full digital membership portal access with personalised dashboard</li>
+        </ul>
+      </div>
+      <div class="benefit-block reveal">
+        <div class="benefit-block-head">
+          <div class="benefit-icon">🌐</div>
+          <h4>Networking &amp; Engagement</h4>
+        </div>
+        <ul class="benefit-list">
+          <li>Participation in professional forums and special interest groups worldwide</li>
+          <li>Access to global mentorship programmes and leadership initiatives</li>
+          <li>Opportunities for sectoral and international collaboration</li>
+        </ul>
+      </div>
+      <div class="benefit-block reveal">
+        <div class="benefit-block-head">
+          <div class="benefit-icon">🗳️</div>
+          <h4>Governance &amp; Career Advancement</h4>
+        </div>
+        <ul class="benefit-list">
+          <li>Voting rights in CIML elections, resolutions, and strategic decisions (Full Members &amp; Fellows)</li>
+          <li>Eligibility for honorary titles and international roles within CIML</li>
+          <li>Career recognition through globally verifiable credentials</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PAYMENT ===== -->
+<section class="payment-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-tag">How It Works</p>
+      <h2 class="section-title">Payment Procedures</h2>
+      <p class="section-lead">Renewing your subscription is simple. Follow the steps below to ensure your membership remains active and uninterrupted.</p>
+    </div>
+    <div class="payment-grid">
+      <div class="payment-steps reveal">
+        <div class="payment-step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h5>Subscription Cycle</h5>
+            <p>Annual subscription is due at the start of the membership year or calendar year. Members receive an automated reminder 1 month prior to renewal.</p>
+          </div>
+        </div>
+        <div class="payment-step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h5>Choose Payment Method</h5>
+            <p>Select your preferred payment option — bank transfer, credit/debit card, or the CIML online payment portal. All methods are secure and receipted.</p>
+          </div>
+        </div>
+        <div class="payment-step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h5>Receive Confirmation</h5>
+            <p>An electronic receipt and payment confirmation is issued immediately. Your membership status is then updated in the CIML Membership Registry.</p>
+          </div>
+        </div>
+        <div class="payment-step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h5>Compliance Verification</h5>
+            <p>The CIML Secretariat verifies payments annually. Active subscription unlocks all membership privileges, CPD access, and upgrade eligibility.</p>
+          </div>
+        </div>
+      </div>
+      <div class="payment-methods-box reveal">
+        <h4>Accepted Payment Methods</h4>
+        <div class="method-list">
+          <div class="method-item">
+            <div class="method-icon">🏦</div>
+            <div>
+              <h6>Bank Transfer</h6>
+              <p>Direct wire to CIML's designated account. Bank details provided on request.</p>
+            </div>
+          </div>
+          <div class="method-item">
+            <div class="method-icon">💳</div>
+            <div>
+              <h6>Credit / Debit Card</h6>
+              <p>Secure card payment via CIML's encrypted payment gateway.</p>
+            </div>
+          </div>
+          <div class="method-item">
+            <div class="method-icon">🌐</div>
+            <div>
+              <h6>Online Member Portal</h6>
+              <p>Pay directly via the CIML website member portal with instant confirmation.</p>
+            </div>
+          </div>
+        </div>
+        <div class="discount-note">
+          <span>💡</span>
+          <p><strong>Early Payment Incentive:</strong> Members who pay before the start of the membership year may qualify for a <strong>5–10% discount</strong> on their annual subscription. Contact the Secretariat for details.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONSEQUENCES ===== -->
+<section class="consequences-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-tag">Compliance Policy</p>
+      <h2 class="section-title">Consequences of Non-Payment</h2>
+      <p class="section-lead">CIML enforces a tiered compliance policy to ensure all members maintain their subscription obligations and uphold the integrity of membership designations.</p>
+    </div>
+    <div class="consequences-table-wrap reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>Stage</th>
+            <th>Status</th>
+            <th>Action Taken</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1 Month Overdue</td>
+            <td><span class="severity"><span class="dot-warn dot-low"></span> Notice</span></td>
+            <td>Reminder notice issued via email to the member's registered address</td>
+          </tr>
+          <tr>
+            <td>2 Months Overdue</td>
+            <td><span class="severity"><span class="dot-warn dot-mid"></span> Suspended Access</span></td>
+            <td>Temporary suspension of member portal access and member services</td>
+          </tr>
+          <tr>
+            <td>3 Months Overdue</td>
+            <td><span class="severity"><span class="dot-warn dot-high"></span> Rights Suspended</span></td>
+            <td>Suspension of membership rights, CPD access, and upgrade eligibility</td>
+          </tr>
+          <tr>
+            <td>6 Months Overdue</td>
+            <td><span class="severity"><span class="dot-warn dot-critical"></span> Revoked</span></td>
+            <td>Membership revoked. Reactivation requires full outstanding payment plus an administrative fee</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="reveal" style="margin-top: 20px; font-size: 0.84rem; color: var(--muted); font-style: italic;">CIML reserves the right to withhold certificates, membership designations, and participation in programmes until subscriptions are cleared. Members in financial hardship may apply for deferment — see waivers section below.</p>
+  </div>
+</section>
+
+<!-- ===== WAIVERS ===== -->
+<section class="waivers-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-tag">Discounts &amp; Relief</p>
+      <h2 class="section-title">Discounts, Waivers &amp; Special Provisions</h2>
+      <p class="section-lead">CIML recognises diverse member circumstances and has provisions to ensure the subscription framework remains inclusive and accessible.</p>
+    </div>
+    <div class="waivers-grid">
+      <div class="waiver-card reveal">
+        <div class="waiver-icon">🎯</div>
+        <div>
+          <h4>Early Payment Incentive</h4>
+          <p>Members who pay before the start of the membership year may receive a 5–10% discount on their annual subscription as a reward for proactive compliance.</p>
+        </div>
+      </div>
+      <div class="waiver-card reveal">
+        <div class="waiver-icon">🏢</div>
+        <div>
+          <h4>Group &amp; Corporate Membership</h4>
+          <p>Organisations enrolling multiple members may qualify for bulk subscription rates. Contact the CIML Secretariat to discuss corporate membership arrangements.</p>
+        </div>
+      </div>
+      <div class="waiver-card reveal">
+        <div class="waiver-icon">🎓</div>
+        <div>
+          <h4>Honorary Members — Full Waiver</h4>
+          <p>Distinguished Fellows (HonCIML / DFCIML) are fully and permanently exempt from all subscription fees, recognising their distinguished contribution to the management profession.</p>
+        </div>
+      </div>
+      <div class="waiver-card reveal">
+        <div class="waiver-icon">🤲</div>
+        <div>
+          <h4>Financial Hardship Provisions</h4>
+          <p>Members with verified financial challenges may apply for a temporary subscription deferment or waiver, subject to Council approval. Applications are treated with strict confidentiality.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA BANNER ===== -->
+<div class="cta-banner">
+  <div class="container inner">
+    <div>
+      <h2>Keep Your Membership Active &amp; Your Career Moving Forward</h2>
+      <p>Renew your subscription today and retain all the privileges of CIML membership.</p>
+    </div>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; flex-shrink:0;">
+      <a href="https://cimlglobal.us/ciml/user/" class="btn-primary" style="white-space:nowrap;">Pay via Member Portal</a>
+      <a href="c.html" class="btn-outline" style="white-space:nowrap; border: 2px solid rgba(255,255,255,0.6); color:var(--white); padding: 14px 28px; border-radius:30px; font-weight:600; font-size:0.92rem; transition: all var(--transition);">Contact Secretariat</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-logo-wrap">
+            <img src="assets/logos/logo.png" alt="CIML Logo" class="footer-logo"/>
+          </div>
+          <p>The Chartered Institute of Management and Leadership (CIML, USA) is a premier professional membership organisation dedicated to advancing excellence in management and leadership worldwide.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com" target="_blank" rel="noopener" class="fsocial-icon" title="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="https://www.twitter.com" target="_blank" rel="noopener" class="fsocial-icon" title="Twitter/X"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="fsocial-icon" title="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="https://www.instagram.com" target="_blank" rel="noopener" class="fsocial-icon" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://www.youtube.com" target="_blank" rel="noopener" class="fsocial-icon" title="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="io.html">About CIML</a></li>
+            <li><a href="mg.html">Membership Grade</a></li>
+            <li><a href="mu.html">Membership Upgrade</a></li>
+            <li><a href="cms.html">Council Members</a></li>
+            <li><a href="https://cimlglobal.us/ciml/user/">Certificate Verification</a></li>
+            <li><a href="c.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Our Programmes</h4>
+          <ul>
+            <li><a href="pc.html">Professional Certification</a></li>
+            <li><a href="qf.html">Qualification Frameworks</a></li>
+            <li><a href="cpd.html">CPD Programmes</a></li>
+            <li><a href="wj.html">Why Join Us</a></li>
+            <li><a href="ans.html">Annual Subscription</a></li>
+            <li><a href="coc.html">Code of Conduct</a></li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h4>Newsletter</h4>
+          <p>Enter your email and we'll send you news and updates from CIML.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Your email address"/>
+            <button>Subscribe</button>
+          </div>
+          <div class="footer-contact-info">
+            <div class="fcontact"><span class="fcontact-icon">📍</span><span>212 N. 2nd St., STE 100 Richmond, KY 40475, USA</span></div>
+            <div class="fcontact"><span class="fcontact-icon">📞</span><span>+1 (859) 203-3256</span></div>
+            <div class="fcontact"><span class="fcontact-icon">✉</span><span>info@cimlglobal.us</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 Chartered Institute of Management and Leadership (CIML). All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="pp.html">Privacy Policy</a>
+      <a href="tu.html">Terms of Service</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  // ---- HAMBURGER ----
+  function toggleMenu() {
+    const menu = document.getElementById('navMenu');
+    const ham = document.getElementById('hamburger');
+    menu.classList.toggle('open');
+    ham.classList.toggle('active');
+    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+  }
+  document.addEventListener('click', function(e) {
+    const menu = document.getElementById('navMenu');
+    const ham = document.getElementById('hamburger');
+    if (menu.classList.contains('open') && !menu.contains(e.target) && !ham.contains(e.target)) {
+      menu.classList.remove('open');
+      ham.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  });
+
+  // ---- SCROLL REVEAL ----
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

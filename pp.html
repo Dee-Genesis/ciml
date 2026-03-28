@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Privacy Policy – CIML</title>
+  <link rel="icon" href="assets/logos/logo.png" type="image/png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --navy:   #0b1e3d;
+      --gold:   #c9972e;
+      --gold-lt:#f0c86a;
+      --white:  #ffffff;
+      --off:    #f5f5f0;
+      --text:   #2d2d2d;
+      --muted:  #6b7280;
+      --border: #e0ddd6;
+      --radius: 6px;
+      --transition: 0.3s ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===== TOP BAR ===== */
+    .topbar { background: var(--navy); color: rgba(255,255,255,0.75); font-size: 0.78rem; padding: 6px 0; }
+    .topbar .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .topbar a { color: rgba(255,255,255,0.75); transition: color var(--transition); }
+    .topbar a:hover { color: var(--gold-lt); }
+    .topbar .left { display: flex; gap: 20px; align-items: center; }
+    .topbar .right { display: flex; gap: 16px; align-items: center; }
+    .topbar .social-icons { display: flex; gap: 10px; }
+    .topbar .social-icons a { color: rgba(255,255,255,0.7); display: flex; align-items: center; transition: color var(--transition); }
+    .topbar .social-icons a:hover { color: var(--gold-lt); }
+
+    /* ===== CONTAINER ===== */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===== HEADER / NAV ===== */
+    header { background: var(--white); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; max-width: 1200px; margin: 0 auto; }
+    .nav-brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .nav-brand img { height: 58px; width: auto; object-fit: contain; }
+    .nav-brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .nav-brand-text .acronym { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 700; color: var(--navy); letter-spacing: 0.04em; line-height: 1; }
+    .nav-brand-text .fullname { font-family: 'Cormorant Garamond', serif; font-size: 0.82rem; font-weight: 600; color: var(--navy); text-transform: uppercase; letter-spacing: 0.12em; line-height: 1.3; }
+    .nav-menu { display: flex; align-items: center; gap: 4px; }
+    .nav-menu > li { position: relative; }
+    .nav-menu > li > a { display: block; padding: 10px 14px; font-size: 0.88rem; font-weight: 500; color: var(--navy); border-radius: var(--radius); transition: all var(--transition); white-space: nowrap; }
+    .nav-menu > li > a:hover, .nav-menu > li.active > a { color: var(--gold); }
+    .dropdown { position: absolute; top: 100%; left: 0; background: var(--white); min-width: 220px; border-top: 3px solid var(--gold); box-shadow: 0 8px 28px rgba(0,0,0,0.12); border-radius: 0 0 var(--radius) var(--radius); opacity: 0; visibility: hidden; transform: translateY(8px); transition: all 0.25s ease; z-index: 999; }
+    .nav-menu > li:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+    .dropdown li a { display: block; padding: 10px 18px; font-size: 0.84rem; color: var(--text); border-bottom: 1px solid var(--border); transition: all var(--transition); }
+    .dropdown li:last-child a { border-bottom: none; }
+    .dropdown li a:hover { background: var(--off); color: var(--gold); padding-left: 24px; }
+    .btn-portal { background: var(--gold); color: var(--white) !important; padding: 10px 22px !important; border-radius: 30px; font-weight: 600; letter-spacing: 0.02em; transition: background var(--transition), transform var(--transition); }
+    .btn-portal:hover { background: var(--navy) !important; transform: translateY(-1px); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; border-radius: 6px; z-index: 1001; position: relative; }
+    .hamburger span { display: block; width: 24px; height: 2.5px; background: var(--navy); border-radius: 2px; transition: all 0.3s; }
+    .hamburger.active { background: rgba(11,30,61,0.08); border: 1.5px solid rgba(11,30,61,0.2); }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ===== PAGE HERO ===== */
+    .page-hero {
+      background: linear-gradient(135deg, var(--navy) 55%, #173060 100%);
+      position: relative; overflow: hidden; padding: 80px 0 72px;
+    }
+    .page-hero::before {
+      content: ''; position: absolute; width: 700px; height: 700px; border-radius: 50%;
+      border: 90px solid rgba(201,151,46,0.07); top: -260px; right: -180px; pointer-events: none;
+    }
+    .page-hero::after {
+      content: ''; position: absolute; width: 400px; height: 400px; border-radius: 50%;
+      border: 60px solid rgba(201,151,46,0.05); bottom: -160px; left: -100px; pointer-events: none;
+    }
+    .page-hero .container { position: relative; z-index: 1; }
+    .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-bottom: 18px; }
+    .breadcrumb a { color: rgba(255,255,255,0.6); transition: color var(--transition); }
+    .breadcrumb a:hover { color: var(--gold-lt); }
+    .breadcrumb span { color: var(--gold); }
+    .breadcrumb .sep { color: rgba(255,255,255,0.3); }
+    .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3.2rem); color: var(--white); line-height: 1.2; margin-bottom: 16px; }
+    .page-hero p { color: rgba(255,255,255,0.75); font-size: 1.05rem; line-height: 1.75; max-width: 600px; }
+    .page-hero-tag { display: inline-block; background: var(--gold); color: var(--white); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; padding: 5px 14px; border-radius: 30px; margin-bottom: 20px; }
+    .hero-meta { display: flex; gap: 28px; margin-top: 28px; flex-wrap: wrap; }
+    .hero-meta-item { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.65); font-size: 0.84rem; }
+    .hero-meta-item span { color: var(--gold-lt); font-weight: 500; }
+
+    /* ===== LAYOUT ===== */
+    .pp-layout { display: grid; grid-template-columns: 280px 1fr; gap: 48px; align-items: start; padding: 72px 0; }
+
+    /* ===== SIDEBAR TOC ===== */
+    .toc-sidebar { position: sticky; top: 100px; }
+    .toc-card { background: var(--off); border-radius: 8px; padding: 28px 24px; border-left: 3px solid var(--gold); }
+    .toc-card h3 { font-size: 0.82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--navy); margin-bottom: 18px; display: flex; align-items: center; gap: 8px; }
+    .toc-card h3::before { content: ''; display: inline-block; width: 20px; height: 2px; background: var(--gold); }
+    .toc-list { display: flex; flex-direction: column; gap: 2px; }
+    .toc-list a { font-size: 0.84rem; color: var(--muted); padding: 7px 10px; border-radius: 4px; transition: all var(--transition); display: flex; align-items: center; gap: 8px; line-height: 1.4; }
+    .toc-list a::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--border); flex-shrink: 0; transition: background var(--transition); }
+    .toc-list a:hover { color: var(--gold); background: rgba(201,151,46,0.06); }
+    .toc-list a:hover::before { background: var(--gold); }
+    .toc-list a.active { color: var(--navy); font-weight: 500; background: rgba(11,30,61,0.05); }
+    .toc-list a.active::before { background: var(--gold); }
+    .toc-contact { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .toc-contact p { font-size: 0.79rem; color: var(--muted); line-height: 1.6; }
+    .toc-contact a { color: var(--gold); font-weight: 500; }
+
+    /* ===== MAIN CONTENT ===== */
+    .pp-content { min-width: 0; }
+    .pp-intro { background: linear-gradient(135deg, rgba(11,30,61,0.04), rgba(201,151,46,0.06)); border-radius: 8px; padding: 32px 36px; margin-bottom: 48px; border-left: 4px solid var(--gold); }
+    .pp-intro p { color: var(--text); font-size: 0.96rem; line-height: 1.85; }
+    .pp-intro p + p { margin-top: 12px; }
+    .pp-intro strong { color: var(--navy); }
+
+    .pp-section { margin-bottom: 52px; scroll-margin-top: 110px; }
+    .pp-section-header { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 2px solid var(--border); }
+    .pp-num { width: 42px; height: 42px; border-radius: 50%; background: var(--navy); color: var(--white); font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .pp-section-header h2 { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--navy); line-height: 1.25; }
+    .pp-section p { color: var(--muted); font-size: 0.94rem; line-height: 1.85; margin-bottom: 14px; }
+    .pp-section p:last-child { margin-bottom: 0; }
+    .pp-section strong { color: var(--text); }
+
+    /* Sub-heading */
+    .pp-sub { font-size: 0.96rem; font-weight: 600; color: var(--navy); margin: 22px 0 10px; }
+
+    /* Bullet list */
+    .pp-list { margin: 12px 0 18px 0; display: flex; flex-direction: column; gap: 10px; }
+    .pp-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 0.94rem; color: var(--muted); line-height: 1.75; }
+    .pp-list li::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); flex-shrink: 0; margin-top: 8px; }
+    .pp-list li strong { color: var(--text); }
+
+    /* Table */
+    .pp-table-wrap { overflow-x: auto; margin: 20px 0; }
+    .pp-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .pp-table th { background: var(--navy); color: var(--white); padding: 13px 16px; text-align: left; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+    .pp-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); color: var(--muted); line-height: 1.6; vertical-align: top; }
+    .pp-table tr:nth-child(even) td { background: var(--off); }
+    .pp-table tr:last-child td { border-bottom: none; }
+    .pp-table td:first-child { color: var(--text); font-weight: 500; white-space: nowrap; }
+
+    /* Highlight box */
+    .pp-highlight { background: var(--off); border-radius: 8px; padding: 22px 24px; margin: 20px 0; border-left: 3px solid var(--gold); }
+    .pp-highlight p { font-size: 0.93rem; color: var(--text); line-height: 1.8; margin: 0; }
+    .pp-highlight strong { color: var(--navy); }
+
+    /* Notice box */
+    .pp-notice { background: rgba(201,151,46,0.07); border-radius: 8px; padding: 20px 24px; margin: 20px 0; border-left: 3px solid var(--gold); display: flex; gap: 14px; align-items: flex-start; }
+    .pp-notice-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+    .pp-notice p { font-size: 0.9rem; color: var(--text); line-height: 1.75; margin: 0; }
+
+    /* Rights grid */
+    .rights-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+    .right-card { background: var(--off); border-radius: 8px; padding: 20px 18px; border-top: 2px solid var(--gold); transition: all var(--transition); }
+    .right-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    .right-card h4 { font-size: 0.9rem; font-weight: 600; color: var(--navy); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .right-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.65; margin: 0; }
+
+    /* Divider */
+    .pp-divider { border: none; border-top: 1px solid var(--border); margin: 0 0 48px; }
+
+    /* ===== CONTACT CARD ===== */
+    .contact-card { background: linear-gradient(135deg, var(--navy) 60%, #173060); border-radius: 8px; padding: 36px; color: var(--white); margin-top: 52px; position: relative; overflow: hidden; }
+    .contact-card::before { content: ''; position: absolute; width: 300px; height: 300px; border-radius: 50%; border: 50px solid rgba(201,151,46,0.1); top: -100px; right: -80px; }
+    .contact-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 10px; position: relative; }
+    .contact-card p { color: rgba(255,255,255,0.72); font-size: 0.92rem; line-height: 1.75; max-width: 480px; position: relative; }
+    .contact-details { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 24px; position: relative; }
+    .contact-item { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; }
+    .contact-item-icon { color: var(--gold); }
+    .contact-item a { color: rgba(255,255,255,0.85); transition: color var(--transition); }
+    .contact-item a:hover { color: var(--gold-lt); }
+
+    /* ===== FOOTER ===== */
+    footer { background: #080f1e; color: rgba(255,255,255,0.75); }
+    .footer-top { padding: 64px 0 40px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr; gap: 40px; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; justify-content: center; background: var(--white); border-radius: 10px; padding: 10px 18px; margin-bottom: 18px; box-shadow: 0 4px 18px rgba(0,0,0,0.25); }
+    .footer-logo { height: 52px; width: auto; object-fit: contain; display: block; }
+    .footer-about p { font-size: 0.85rem; line-height: 1.75; color: rgba(255,255,255,0.6); max-width: 280px; }
+    .footer-social { display: flex; gap: 10px; margin-top: 20px; }
+    .fsocial-icon { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.07); display: flex; align-items: center; justify-content: center; transition: all var(--transition); color: rgba(255,255,255,0.7); }
+    .fsocial-icon:hover { background: var(--gold); color: var(--white); }
+    .footer-col h4 { font-size: 0.88rem; font-weight: 600; color: var(--white); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--gold); display: inline-block; }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a { font-size: 0.84rem; color: rgba(255,255,255,0.6); transition: all var(--transition); display: flex; align-items: center; gap: 8px; }
+    .footer-col ul li a:hover { color: var(--gold-lt); padding-left: 4px; }
+    .footer-col ul li a::before { content: '›'; color: var(--gold); font-size: 1rem; }
+    .footer-newsletter h4 { font-size: 0.88rem; font-weight: 600; color: var(--white); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--gold); display: inline-block; }
+    .footer-newsletter p { font-size: 0.83rem; color: rgba(255,255,255,0.55); margin-bottom: 16px; line-height: 1.65; }
+    .newsletter-form { display: flex; }
+    .newsletter-form input { flex: 1; padding: 12px 16px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: var(--white); font-size: 0.84rem; border-radius: 4px 0 0 4px; outline: none; }
+    .newsletter-form input::placeholder { color: rgba(255,255,255,0.3); }
+    .newsletter-form button { background: var(--gold); color: var(--white); border: none; padding: 12px 18px; cursor: pointer; font-weight: 600; font-size: 0.84rem; border-radius: 0 4px 4px 0; transition: background var(--transition); }
+    .newsletter-form button:hover { background: #a87b22; }
+    .footer-contact-info { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .fcontact { display: flex; gap: 10px; align-items: flex-start; font-size: 0.83rem; color: rgba(255,255,255,0.6); }
+    .fcontact-icon { color: var(--gold); font-size: 1rem; margin-top: 1px; flex-shrink: 0; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding: 20px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { font-size: 0.82rem; color: rgba(255,255,255,0.45); }
+    .footer-bottom-links { display: flex; gap: 20px; }
+    .footer-bottom-links a { font-size: 0.82rem; color: rgba(255,255,255,0.45); transition: color var(--transition); }
+    .footer-bottom-links a:hover { color: var(--gold-lt); }
+    .footer-bottom-links a.active-link { color: var(--gold); }
+
+    /* ===== ANIMATIONS ===== */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .pp-layout { grid-template-columns: 1fr; }
+      .toc-sidebar { position: static; }
+      .toc-card { display: none; }
+      .rights-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-brand-text .acronym { font-size: 1.2rem; }
+      .nav-brand-text .fullname { font-size: 0.62rem; letter-spacing: 0.08em; }
+      .nav-menu { display: none; position: fixed; top: 86px; left: 0; right: 0; bottom: 0; background: var(--navy); flex-direction: column; align-items: flex-start; padding: 16px 28px 28px; overflow-y: auto; z-index: 1002; gap: 0; }
+      .nav-menu.open { display: flex; }
+      .nav-menu > li > a { color: var(--white); padding: 14px 0; font-size: 1rem; border-bottom: 1px solid rgba(255,255,255,0.07); width: 100%; }
+      .dropdown { position: static; border: none; box-shadow: none; opacity: 1; visibility: visible; transform: none; background: transparent; }
+      .dropdown li a { color: rgba(255,255,255,0.65); border-bottom: none; padding: 10px 0 10px 16px; font-size: 0.9rem; }
+      .dropdown li a:hover { background: transparent; color: var(--gold); padding-left: 22px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      nav { padding: 14px 20px; }
+      .pp-layout { padding: 48px 0; }
+      .pp-intro { padding: 24px 20px; }
+      .contact-details { flex-direction: column; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<div class="topbar">
+  <div class="container">
+    <div class="left">
+      <a href="tel:+18592033256">📞 +1 (859) 203-3256</a>
+      <a href="mailto:info@cimlglobal.us">✉ info@cimlglobal.us</a>
+    </div>
+    <div class="right">
+      <div class="social-icons">
+        <a href="https://www.facebook.com" target="_blank" rel="noopener" title="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="https://www.twitter.com" target="_blank" rel="noopener" title="Twitter/X">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener" title="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener" title="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener" title="YouTube">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg>
+        </a>
+      </div>
+      <a href="pp.html" style="color: var(--gold-lt);">Privacy Policy</a>
+      <a href="tu.html">Terms of Service</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <nav>
+    <a href="index.html" class="nav-brand">
+      <img src="assets/logos/logo.png" alt="CIML Logo"/>
+      <div class="nav-brand-text">
+        <span class="acronym">CIML</span>
+        <span class="fullname">Chartered Institute of Management &amp; Leadership</span>
+      </div>
+    </a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html">Home</a></li>
+      <li>
+        <a href="#">About Us ▾</a>
+        <ul class="dropdown">
+          <li><a href="io.html">Institute Overview</a></li>
+          <li><a href="vm.html">Vision &amp; Mission</a></li>
+          <li><a href="obj.html">Objectives</a></li>
+          <li><a href="cms.html">Council Members</a></li>
+          <li><a href="cds.html">Continent &amp; Country Directors</a></li>
+          <li><a href="accr.html">Accredited Representatives</a></li>
+          <li><a href="p.html">Partners</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#">Membership ▾</a>
+        <ul class="dropdown">
+          <li><a href="wj.html">Why Join</a></li>
+          <li><a href="mg.html">Membership Grade</a></li>
+          <li><a href="mf.html">Membership Fee</a></li>
+          <li><a href="ans.html">Annual Subscription</a></li>
+          <li><a href="mu.html">Membership Upgrade</a></li>
+          <li><a href="coc.html">Code of Conduct</a></li>
+          <li><a href="cpd.html">Continuous Professional Development</a></li>
+        </ul>
+      </li>
+      <li><a href="qf.html">Qualification Frameworks</a></li>
+      <li>
+        <a href="#">Certifications ▾</a>
+        <ul class="dropdown">
+          <li><a href="pc.html">Professional Certification</a></li>
+          <li><a href="cvg.html">Certification Verification Guidelines</a></li>
+        </ul>
+      </li>
+      <li><a href="https://cimlglobal.us/ciml/user/" class="btn-portal">Member Portal</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+</header>
+
+<!-- ===== PAGE HERO ===== -->
+<div class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="sep">›</span>
+      <span>Privacy Policy</span>
+    </nav>
+    <span class="page-hero-tag">Legal</span>
+    <h1>Privacy Policy</h1>
+    <p>CIML is committed to protecting your personal data and respecting your privacy. This policy explains what information we collect, how we use it, and your rights.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">📅 <span>Effective Date:</span> January 1, 2026</div>
+      <div class="hero-meta-item">🔄 <span>Last Updated:</span> March 1, 2026</div>
+      <div class="hero-meta-item">📍 <span>Jurisdiction:</span> Kentucky &amp; Oklahoma, USA</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="container">
+  <div class="pp-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="toc-sidebar">
+      <div class="toc-card">
+        <h3>Contents</h3>
+        <nav class="toc-list" id="tocList">
+          <a href="#overview" class="active">1. Overview</a>
+          <a href="#controller">2. Data Controller</a>
+          <a href="#collect">3. Information We Collect</a>
+          <a href="#how-collect">4. How We Collect Data</a>
+          <a href="#use">5. How We Use Your Data</a>
+          <a href="#lawful">6. Lawful Basis for Processing</a>
+          <a href="#sharing">7. Sharing Your Data</a>
+          <a href="#retention">8. Data Retention</a>
+          <a href="#security">9. Data Security</a>
+          <a href="#cookies">10. Cookies &amp; Tracking</a>
+          <a href="#rights">11. Your Rights</a>
+          <a href="#international">12. International Transfers</a>
+          <a href="#children">13. Children's Privacy</a>
+          <a href="#thirdparty">14. Third-Party Links</a>
+          <a href="#changes">15. Changes to This Policy</a>
+          <a href="#contact">16. Contact &amp; Complaints</a>
+        </nav>
+        <div class="toc-contact">
+          <p>Privacy enquiries: <a href="mailto:info@cimlglobal.us">info@cimlglobal.us</a></p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="pp-content">
+
+      <!-- INTRO -->
+      <div class="pp-intro reveal">
+        <p>The <strong>Chartered Institute of Management and Leadership (CIML, USA)</strong> respects your privacy and is committed to protecting the personal data of our members, applicants, website visitors, and all individuals who interact with our services. This Privacy Policy explains in clear terms what personal data we collect, the purposes for which we process it, the legal bases that justify such processing, how long we retain it, and the rights you hold in relation to your data.</p>
+        <p>This policy applies to all personal data collected through our website (<strong>cimlglobal.us</strong>), Member Portal (<strong>cimlglobal.us/ciml/user/</strong>), membership applications, certification enrolments, events, communications, and any other interaction with CIML. Please read this policy carefully. By using our services or submitting personal data to CIML, you acknowledge this policy.</p>
+      </div>
+
+      <!-- 1. OVERVIEW -->
+      <div class="pp-section reveal" id="overview">
+        <div class="pp-section-header">
+          <div class="pp-num">1</div>
+          <h2>Overview</h2>
+        </div>
+        <p>CIML processes personal data responsibly and in accordance with applicable data protection laws, including those of the United States (specifically the Commonwealth of Kentucky and the State of Oklahoma), and where applicable, internationally recognised data protection principles.</p>
+        <p>We collect only the data we need, use it only for the purposes for which it was collected, protect it with appropriate security measures, and do not sell it to third parties. Our processing is guided by the following core principles:</p>
+        <ul class="pp-list">
+          <li><strong>Lawfulness, fairness, and transparency</strong> — we process data legally, fairly, and openly.</li>
+          <li><strong>Purpose limitation</strong> — data is collected for specified, explicit, and legitimate purposes.</li>
+          <li><strong>Data minimisation</strong> — we collect only what is necessary for the stated purposes.</li>
+          <li><strong>Accuracy</strong> — we take reasonable steps to ensure data is accurate and kept up to date.</li>
+          <li><strong>Storage limitation</strong> — data is retained only for as long as necessary.</li>
+          <li><strong>Integrity and confidentiality</strong> — data is processed with appropriate security safeguards.</li>
+        </ul>
+      </div>
+
+      <hr class="pp-divider"/>
+
+      <!-- 2. DATA CONTROLLER -->
+      <div class="pp-section reveal" id="controller">
+        <div class="pp-section-header">
+          <div class="pp-num">2</div>
+          <h2>Data Controller</h2>
+        </div>
+        <p>For the purposes of this Privacy Policy, the data controller responsible for your personal data is:</p>
+        <div class="pp-highlight">
+          <p>
+            <strong>Chartered Institute of Management and Leadership (CIML)</strong><br/>
+            212 N. 2nd St., STE 100, Richmond, KY 40475, United States of America<br/>
+            <strong>Email:</strong> info@cimlglobal.us<br/>
+            <strong>Telephone:</strong> +1 (859) 203-3256<br/>
+            <strong>Website:</strong> cimlglobal.us
+          </p>
+        </div>
+        <p>If you have any questions about how CIML handles your personal data, or wish to exercise any of your rights under this policy, please contact us using the details above or refer to Section 16 of this policy.</p>
+      </div>
+
+      <hr class="pp-divider"/>
+
+      <!-- 3. INFORMATION WE COLLECT -->
+      <div class="pp-section reveal" id="collect">
+        <div class="pp-section-header">
+          <div class="pp-num">3</div>
+          <h2>Information We Collect</h2>
+        </div>
+        <p>Depending on how you interact with CIML, we may collect and process the following categories of personal data:</p>
+
+        <p class="pp-sub">3.1 Identity &amp; Contact Information</p>
+        <ul class="pp-list">
+          <li>Full name, title, and date of birth;</li>
+          <li>Postal address, email address, and telephone number;</li>
+          <li>Nationality and country of residence;</li>
+          <li>Photograph (where submitted as part of a membership application or profile).</li>
+        </ul>
+
+        <p class="pp-sub">3.2 Professional &amp; Academic Information</p>
+        <ul class="pp-list">
+          <li>Employment history, current job title, and employer details;</li>
+          <li>Educational qualifications, academic transcripts, and certificates;</li>
+          <li>Professional memberships, licences, and credentials;</li>
+          <li>CV or résumé submitted as part of an application.</li>
+        </ul>
+
+        <p class="pp-sub">3.3 Membership &amp; Account Information</p>
+        <ul class="pp-list">
+          <li>Membership grade, application status, and membership number;</li>
+          <li>Member Portal login credentials (passwords are stored in encrypted form);</li>
+          <li>CPD records, certifications earned, and qualification history;</li>
+          <li>Subscription and renewal records.</li>
+        </ul>
+
+        <p class="pp-sub">3.4 Financial Information</p>
+        <ul class="pp-list">
+          <li>Payment transaction records (amount, date, reference);</li>
+          <li>Billing address and invoicing details. Note: CIML does not store full credit or debit card details — payment card data is processed directly by our secure third-party payment processors.</li>
+        </ul>
+
+        <p class="pp-sub">3.5 Communications Data</p>
+        <ul class="pp-list">
+          <li>Emails, enquiries, and other correspondence sent to CIML;</li>
+          <li>Responses to surveys, feedback forms, or event registration forms;</li>
+          <li>Records of complaints or disciplinary matters.</li>
+        </ul>
+
+        <p class="pp-sub">3.6 Technical &amp; Usage Data</p>
+        <ul class="pp-list">
+          <li>IP address, browser type and version, operating system;</li>
+          <li>Pages visited on cimlglobal.us, time and duration of visits, and referring URL;</li>
+          <li>Cookie identifiers and similar tracking technologies (see Section 10);</li>
+          <li>Device identifiers and session data on the Member Portal.</li>
+        </ul>
+      </div>
+
+      <hr class="pp-divider"/>
+
+      <!-- 4. HOW WE COLLECT -->
+      <div class="pp-section reveal" id="how-collect">
+        <div class="pp-section-header">
+          <div class="pp-num">4</div>
+          <h2>How We Collect Your Data</h2>
+        </div>
+        <p>CIML collects personal data through the following means:</p>
+        <ul class="pp-list">
+          <li><strong>Directly from you</strong> — when you complete a membership application, enrol in a programme, register for an event, subscribe to our newsletter, contact us by email or telephone, or use the Member Portal.</li>
+          <li><strong>Automatically</strong> — when you visit our website, through cookies and similar technologies that record technical and usage data (see Section 10).</li>
+          <li><strong>From third parties</strong> — in limited circumstances, from referees, academic institutions, or professional bodies providing verification of your qualifications or credentials as part of a membership or certification application.</li>
+          <li><strong>From publicly available sources</strong> — such as professional directories, LinkedIn profiles, or published academic records, where relevant to verifying professional standing.</li>
+        </ul>
+      </div>
+
+      <hr class="pp-divider"/>
+
+      <!-- 5. HOW WE USE YOUR DATA -->
+      <div class="pp-section reveal" id="use">
+        <div class="pp-section-header">
+          <div class="pp-num">5</div>
+          <h2>How We Use Your Data</h2>
+        </div>
+        <p>CIML processes your personal data for the following purposes:</p>
+        <div class="pp-table-wrap">
+          <table class="pp-table">
+            <thead>
+              <tr>
+                <th>Purpose</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Membership Administration</td>
+                <td>Processing applications, managing membership records, issuing membership certificates, processing upgrades, and maintaining your membership account.</td>
+              </tr>
+              <tr>
+                <td>Certifications &amp; Qualifications</td>
+                <td>Processing certification enrolments, conducting assessments, issuing credentials, and maintaining qualification records.</td>
+              </tr>
+              <tr>
+                <td>Fee &amp; Payment Processing</td>
+                <td>Processing membership fees, subscription renewals, certification fees, and issuing receipts and invoices.</td>
+              </tr>
+              <tr>
+                <td>Member Portal Access</td>
+                <td>Providing and managing access to the CIML Member Portal, including account authentication and security.</td>
+              </tr>
+              <tr>
+                <td>Communications</td>
+                <td>Sending membership-related correspondence, renewal reminders, CPD notifications, event invitations, and where you have opted in, the CIML newsletter and marketing updates.</td>
+              </tr>
+              <tr>
+                <td>CPD &amp; Events</td>
+                <td>Managing event registrations, tracking CPD activity, and delivering training and development programmes.</td>
+              </tr>
+              <tr>
+                <td>Certificate Verification</td>
+                <td>Enabling authorised third parties to verify the authenticity of CIML-issued certifications and credentials through the verification portal.</td>
+              </tr>
+              <tr>
+                <td>Legal &amp; Compliance</td>
+                <td>Complying with legal and regulatory obligations, responding to lawful requests from authorities, and enforcing CIML's Terms of Service and Code of Conduct.</td>
+              </tr>
+              <tr>
+                <td>Website Improvement</td>
+                <td>Analysing website usage to improve functionality, user experience, and content relevance.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pp-notice">
+          <div class="pp-notice-icon">ℹ️</div>
+          <p>CIML does <strong>not</strong> sell, rent, or trade your personal data to third parties for commercial purposes. We do not use your data for automated decision-making or profiling that produces legal or significant effects on you without appropriate safeguards.</p>
+        </div>
+      </div>
+
+      <hr class="pp-divider"/>
+
+      <!-- 6. LAWFUL BASIS -->
+      <div class="pp-section reveal" id="lawful">
+        <div class="pp-section-header">
+          <div class="pp-num">6</div>
+          <h2>Lawful Basis for Processing</h2>
+        </div>
+        <p>CIML processes your personal data on one or more of the following lawful grounds:</p>
+        <ul class="pp-list">
+          <li><strong>Performance of a contract</strong> — processing is necessary to fulfil the membership agreement, deliver certifications, process payments, or provide access to the Member Portal.</li>
+          <li><strong>Legitimate interests</strong> — processing is necessary for CIML's legitimate interests as a professional membership organisation, such as maintaining accurate membership records, improving services, and safeguarding the integrity of the Institute, provided these interests are not overridden by your rights.</li>
+          <li><strong>Legal obligation</strong> — processing is required to comply with applicable laws or regulations, or to respond to enforceable requests from competent authorities.</li>
+          <li><strong>Consent</strong> — where you have provided your explicit consent, such as subscribing to our newsletter or marketing communications. You may withdraw consent at any time without affecting the lawfulness of prior processing.</li>
+        </ul>
+      </div>
+
+      <hr class="pp-divider"/>
+
+      <!-- 7. SHARING DATA -->
+      <div class="pp-section reveal" id="sharing">
+        <div class="pp-section-header">
+          <div class="pp-num">7</div>
+          <h2>Sharing Your Personal Data</h2>
+        </div>
+        <p>CIML may share your personal data with the following categories of recipients, strictly on a need-to-know basis and only to the extent necessary for the stated purposes:</p>
+        <ul class="pp-list">
+          <li><strong>CIML Staff &amp; Officers</strong> — authorised CIML employees, council members, and officers who require access to process your membership, certification, or enquiry.</li>
+          <li><strong>Accredited Representatives &amp; Country Directors</strong> — CIML's regional representatives may access relevant member data in connection with locally coordinated membership services and events.</li>
+          <li><strong>Service Providers</strong> — third-party providers who assist with IT infrastructure, website hosting, payment processing, email communications, and event management, all of whom are bound by appropriate data processing agreements.</li>
+          <li><strong>Verification Requests</strong> — where an employer or third party submits a legitimate certificate verification request through CIML's official verification portal, CIML may confirm whether a certificate is valid, the grade held, and the date of award — no additional personal data beyond this is disclosed.</li>
+          <li><strong>Partner Institutions</strong> — where you have enrolled in a joint programme or where your consent has been obtained for such sharing.</li>
+          <li><strong>Legal &amp; Regulatory Authorities</strong> — where required by law, regulation, court order, or in connection with legal proceedings.</li>
+        </ul>
+        <p>All third parties with whom CIML shares data are required to maintain appropriate confidentiality and security standards and to process data only for the purposes for which it was shared.</p>
+      </div>
+
+      <hr class="pp-divider"/>
+
+      <!-- 8. RETENTION -->
+      <div class="pp-section reveal" id="retention">
+        <div class="pp-section-header">
+          <div class="pp-num">8</div>
+          <h2>Data Retention</h2>
+        </div>
+        <p>CIML retains personal data only for as long as is necessary for the purposes for which it was collected, or as required by applicable law. Our general retention guidelines are as follows:</p>
+        <div class="pp-table-wrap">
+          <table class="pp-table">
+            <thead>
+              <tr>
+                <th>Data Category</th>
+                <th>Retention Period</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Active membership records</td>
+                <td>Duration of membership plus 7 years after termination or lapse</td>
+              </tr>
+              <tr>
+                <td>Certification &amp; qualification records</td>
+                <td>Indefinitely (to enable certificate verification by third parties)</td>
+              </tr>
+              <tr>
+                <td>Financial &amp; payment records</td>
+                <td>7 years from the date of the transaction (legal and tax compliance)</td>
+              </tr>
+              <tr>
+                <td>Unsuccessful membership applications</td>
+                <td>2 years from the date of the application decision</td>
+              </tr>
+              <tr>
+                <td>General enquiries &amp; correspondence</td>
+                <td>3 years from the date of last correspondence</td>
+              </tr>
+              <tr>
+                <td>Newsletter / marketing subscribers</td>
+                <td>Until consent is withdrawn or the subscriber unsubscribes</td>
+              </tr>
+              <tr>
+                <td>Website usage / cookie data</td>
+                <td>Up to 13 months (varies by cookie type — see Section 10)</td>
+              </tr>
+              <tr>
+                <td>Disciplinary / complaints records</td>
+                <td>7 years from resolution of the matter</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>After the applicable retention period, personal data is securely deleted or anonymised. Where data must be retained beyond these periods to comply with a legal obligation or to defend a legal claim, CIML will retain only what is strictly necessary.</p>
+      </div>
+
+      <hr class="pp-divider"/>
+
+      <!-- 9. SECURITY -->
+      <div class="pp-section reveal" id="security">
+        <div class="pp-section-header">
+          <div class="pp-num">9</div>
+          <h2>Data Security</h2>
+        </div>
+        <p>CIML takes the security of your personal data seriously and has implemented appropriate technical and organisational measures to protect it against unauthorised access, accidental loss, destruction, alteration, or disclosure. These measures include:</p>
+        <ul class="pp-list">
+          <li>Secure Socket Layer (SSL/TLS) encryption for data transmitted through our website and Member Portal;</li>
+          <li>Encrypted storage of passwords and sensitive credentials;</li>
+          <li>Access controls restricting data access to authorised personnel only;</li>
+          <li>Regular security reviews and assessments of our systems and third-party service providers;</li>
+          <li>Staff training on data protection and information security best practices.</li>
+        </ul>
+        <p>While CIML employs robust security measures, no digital system can be guaranteed to be completely secure. You are responsible for maintaining the confidentiality of your Member Portal login credentials and for notifying CIML promptly if you suspect any unauthorised access to your account.</p>
+        <div class="pp-notice">
+          <div class="pp-notice-icon">🔒</div>
+          <p>In the event of a personal data breach that is likely to result in a risk to your rights and freedoms, CIML will notify affected individuals and, where applicable, relevant authorities in accordance with applicable legal requirements.</p>
+        </div>
+      </div>
+
+      <hr class="pp-divider"/>
+
+      <!-- 10. COOKIES -->
+      <div class="pp-section reveal" id="cookies">
+        <div class="pp-section-header">
+          <div class="pp-num">10</div>
+          <h2>Cookies &amp; Tracking Technologies</h2>
+        </div>
+        <p>CIML's website uses cookies and similar tracking technologies to enhance your browsing experience, analyse site performance, and understand how visitors engage with our content. A cookie is a small text file placed on your device when you visit a website.</p>
+
+        <p class="pp-sub">Types of Cookies We Use</p>
+        <div class="pp-table-wrap">
+          <table class="pp-table">
+            <thead>
+              <tr>
+                <th>Cookie Type</th>
+                <th>Purpose</th>
+                <th>Duration</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Strictly Necessary</td>
+                <td>Essential for the website and Member Portal to function. Cannot be disabled.</td>
+                <td>Session / up to 1 year</td>
+              </tr>
+              <tr>
+                <td>Functional</td>
+                <td>Remember your preferences (e.g. language, login state) to personalise your experience.</td>
+                <td>Up to 1 year</td>
+              </tr>
+              <tr>
+                <td>Analytics</td>
+                <td>Collect anonymous data on how visitors use the site to help CIML improve performance and content.</td>
+                <td>Up to 13 months</td>
+              </tr>
+              <tr>
+                <td>Marketing</td>
+                <td>Used only where you have provided consent to track engagement with CIML content and communications.</td>
+                <td>Up to 13 months</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>You may control cookie preferences through your browser settings. Disabling certain cookies may affect the functionality of the CIML website or Member Portal. Where required by applicable law, CIML will seek your consent before placing non-essential cookies on your device.</p>
+      </div>
+
+      <hr class="pp-divider"/>
+
+      <!-- 11. YOUR RIGHTS -->
+      <div class="pp-section reveal" id="rights">
+        <div class="pp-section-header">
+          <div class="pp-num">11</div>
+          <h2>Your Rights</h2>
+        </div>
+        <p>Subject to applicable law, you have the following rights in relation to your personal data held by CIML. To exercise any of these rights, please contact us at <a href="mailto:info@cimlglobal.us" style="color:var(--gold); font-weight:500;">info@cimlglobal.us</a>. CIML will respond to all verifiable requests within a reasonable timeframe and in any event within 30 days.</p>
+        <div class="rights-grid">
+          <div class="right-card">
+            <h4>👁️ Right of Access</h4>
+            <p>You have the right to request a copy of the personal data CIML holds about you and information about how it is processed.</p>
+          </div>
+          <div class="right-card">
+            <h4>✏️ Right to Rectification</h4>
+            <p>You have the right to request that inaccurate or incomplete personal data we hold about you be corrected or updated.</p>
+          </div>
+          <div class="right-card">
+            <h4>🗑️ Right to Erasure</h4>
+            <p>In certain circumstances, you may request that CIML delete your personal data, subject to legal retention obligations.</p>
+          </div>
+          <div class="right-card">
+            <h4>⏸️ Right to Restriction</h4>
+            <p>You may request that CIML restrict the processing of your data while a dispute or objection is under consideration.</p>
+          </div>
+          <div class="right-card">
+            <h4>📦 Right to Portability</h4>
+            <p>Where processing is based on your consent or a contract, you may request your data in a structured, commonly used, machine-readable format.</p>
+          </div>
+          <div class="right-card">
+            <h4>🚫 Right to Object</h4>
+            <p>You have the right to object to processing based on legitimate interests or direct marketing, including profiling related to direct marketing.</p>
+          </div>
+          <div class="right-card">
+            <h4>↩️ Right to Withdraw Consent</h4>
+            <p>Where processing is based on consent, you may withdraw that consent at any time. Withdrawal does not affect prior lawful processing.</p>
+          </div>
+          <div class="right-card">
+            <h4>⚖️ Right to Lodge a Complaint</h4>
+            <p>You have the right to lodge a complaint with a relevant supervisory authority if you believe your data has been processed unlawfully.</p>
+          </div>
+        </div>
+        <div class="pp-notice" style="margin-top:20px;">
+          <div class="pp-notice-icon">ℹ️</div>
+          <p>Some rights are subject to limitations — for example, CIML may be required to retain certain data to comply with a legal obligation or to defend a legal claim, even if you request erasure. CIML will inform you of any applicable limitation when responding to your request.</p>
+        </div>
+      </div>
+
+      <hr class="pp-divider"/>
+
+      <!-- 12. INTERNATIONAL TRANSFERS -->
+      <div class="pp-section reveal" id="international">
+        <div class="pp-section-header">
+          <div class="pp-num">12</div>
+          <h2>International Data Transfers</h2>
+        </div>
+        <p>CIML is a global organisation with members in over 70 countries. In the course of operating our international membership network, your personal data may be accessed by or transferred to CIML representatives, country directors, or accredited partners located outside your country of residence, including outside the United States.</p>
+        <p>Where such transfers occur, CIML takes steps to ensure that your personal data receives an adequate level of protection, including through the use of appropriate contractual safeguards with recipients. CIML's Accredited Representatives and Country Directors are required to handle member data in accordance with CIML's data protection standards and this Privacy Policy.</p>
+        <p>If you are located in a jurisdiction with specific international transfer requirements, you may contact CIML to obtain further information about the safeguards in place for your data.</p>
+      </div>
+
+      <hr class="pp-divider"/>
+
+      <!-- 13. CHILDREN -->
+      <div class="pp-section reveal" id="children">
+        <div class="pp-section-header">
+          <div class="pp-num">13</div>
+          <h2>Children's Privacy</h2>
+        </div>
+        <p>CIML's services, membership programmes, and certifications are designed for and directed at adults aged 18 and over. CIML does not knowingly collect or process personal data from individuals under the age of 18.</p>
+        <p>If CIML becomes aware that personal data has been collected from a minor without verifiable parental or guardian consent, we will take prompt steps to delete such data from our records. If you believe that a minor has provided personal data to CIML, please contact us immediately at <a href="mailto:info@cimlglobal.us" style="color:var(--gold); font-weight:500;">info@cimlglobal.us</a>.</p>
+      </div>
+
+      <hr class="pp-divider"/>
+
+      <!-- 14. THIRD-PARTY LINKS -->
+      <div class="pp-section reveal" id="thirdparty">
+        <div class="pp-section-header">
+          <div class="pp-num">14</div>
+          <h2>Third-Party Links &amp; Services</h2>
+        </div>
+        <p>The CIML website and Member Portal may contain links to third-party websites, social media platforms, or partner institutions. These external sites are not operated by CIML and are not governed by this Privacy Policy.</p>
+        <p>CIML has no control over, and accepts no responsibility for, the privacy practices or content of any third-party website. We encourage you to review the privacy policy of any external site you visit through a link from our website before providing any personal data to that site.</p>
+        <p>CIML's social media presence on platforms such as Facebook, Twitter/X, LinkedIn, Instagram, and YouTube is subject to those platforms' own privacy policies and terms of service, over which CIML has no control.</p>
+      </div>
+
+      <hr class="pp-divider"/>
+
+      <!-- 15. CHANGES -->
+      <div class="pp-section reveal" id="changes">
+        <div class="pp-section-header">
+          <div class="pp-num">15</div>
+          <h2>Changes to This Privacy Policy</h2>
+        </div>
+        <p>CIML reserves the right to update or revise this Privacy Policy from time to time to reflect changes in our data processing practices, legal requirements, or organisational structure. The "Last Updated" date at the top of this page will be updated whenever material changes are made.</p>
+        <p>Where changes are significant, CIML will notify members by email or through a prominent notice on the CIML website or Member Portal prior to the changes taking effect. We encourage you to review this policy periodically to stay informed about how CIML protects your personal data.</p>
+        <p>Your continued use of CIML's services after any changes to this policy constitutes your acknowledgement of the updated policy. If you do not agree with any changes, you should cease using CIML's services and, if applicable, contact CIML to close your account.</p>
+      </div>
+
+      <hr class="pp-divider"/>
+
+      <!-- 16. CONTACT -->
+      <div class="pp-section reveal" id="contact">
+        <div class="pp-section-header">
+          <div class="pp-num">16</div>
+          <h2>Contact &amp; Complaints</h2>
+        </div>
+        <p>If you have any questions, concerns, or requests relating to this Privacy Policy or the way CIML processes your personal data, please contact our team using the details below. We are committed to addressing all privacy-related enquiries promptly and transparently.</p>
+        <p>If you believe that CIML has processed your personal data in violation of applicable law or this policy, you have the right to lodge a complaint with a competent data protection authority in your jurisdiction. CIML would, however, appreciate the opportunity to address your concerns directly before any formal complaint is made.</p>
+      </div>
+
+      <div class="contact-card reveal">
+        <h3>Privacy Enquiries &amp; Data Requests</h3>
+        <p>Our team will respond to all privacy and data-related requests within 30 days. For urgent matters, please contact us by telephone during business hours.</p>
+        <div class="contact-details">
+          <div class="contact-item">
+            <span class="contact-item-icon">📍</span>
+            <span>212 N. 2nd St., STE 100, Richmond, KY 40475, USA</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-icon">📞</span>
+            <a href="tel:+18592033256">+1 (859) 203-3256</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-icon">✉</span>
+            <a href="mailto:info@cimlglobal.us">info@cimlglobal.us</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-icon">🌐</span>
+            <a href="https://cimlglobal.us" target="_blank">cimlglobal.us</a>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-logo-wrap">
+            <img src="assets/logos/logo.png" alt="CIML Logo" class="footer-logo"/>
+          </div>
+          <p>The Chartered Institute of Management and Leadership (CIML, USA) is a premier professional membership organisation dedicated to advancing excellence in management and leadership worldwide.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com" target="_blank" rel="noopener" class="fsocial-icon" title="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="https://www.twitter.com" target="_blank" rel="noopener" class="fsocial-icon" title="Twitter/X"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="fsocial-icon" title="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="https://www.instagram.com" target="_blank" rel="noopener" class="fsocial-icon" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://www.youtube.com" target="_blank" rel="noopener" class="fsocial-icon" title="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="io.html">About CIML</a></li>
+            <li><a href="mg.html">Membership Grade</a></li>
+            <li><a href="mu.html">Membership Upgrade</a></li>
+            <li><a href="cms.html">Council Members</a></li>
+            <li><a href="https://cimlglobal.us/ciml/user/">Certificate Verification</a></li>
+            <li><a href="c.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Our Programmes</h4>
+          <ul>
+            <li><a href="pc.html">Professional Certification</a></li>
+            <li><a href="qf.html">Qualification Frameworks</a></li>
+            <li><a href="cpd.html">CPD Programmes</a></li>
+            <li><a href="wj.html">Why Join Us</a></li>
+            <li><a href="ans.html">Annual Subscription</a></li>
+            <li><a href="coc.html">Code of Conduct</a></li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h4>Newsletter</h4>
+          <p>Enter your email and we'll send you news and updates from CIML.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Your email address"/>
+            <button>Subscribe</button>
+          </div>
+          <div class="footer-contact-info">
+            <div class="fcontact"><span class="fcontact-icon">📍</span><span>212 N. 2nd St., STE 100 Richmond, KY 40475, USA</span></div>
+            <div class="fcontact"><span class="fcontact-icon">📞</span><span>+1 (859) 203-3256</span></div>
+            <div class="fcontact"><span class="fcontact-icon">✉</span><span>info@cimlglobal.us</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 Chartered Institute of Management and Leadership (CIML). All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="pp.html" class="active-link">Privacy Policy</a>
+      <a href="tu.html">Terms of Service</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  function toggleMenu() {
+    const menu = document.getElementById('navMenu');
+    const ham = document.getElementById('hamburger');
+    menu.classList.toggle('open');
+    ham.classList.toggle('active');
+    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+  }
+  document.addEventListener('click', function(e) {
+    const menu = document.getElementById('navMenu');
+    const ham = document.getElementById('hamburger');
+    if (menu.classList.contains('open') && !menu.contains(e.target) && !ham.contains(e.target)) {
+      menu.classList.remove('open');
+      ham.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // TOC active state
+  const tocLinks = document.querySelectorAll('.toc-list a');
+  const scrollObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        tocLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#' + id) link.classList.add('active');
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('[id]').forEach(el => {
+    if ([...tocLinks].some(l => l.getAttribute('href') === '#' + el.id)) {
+      scrollObserver.observe(el);
+    }
+  });
+</script>
+</body>
+</html>

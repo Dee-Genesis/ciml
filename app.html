@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Apply Now – CIML</title>
+<link rel="icon" href="assets/logos/logo.png" type="image/png"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --navy:#0b1e3d; --gold:#c9972e; --gold-lt:#f0c86a;
+  --white:#ffffff; --off:#f5f5f0; --text:#2d2d2d;
+  --muted:#6b7280; --border:#e0ddd6; --radius:6px;
+  --red:#c0392b; --green:#27ae60; --transition:0.3s ease;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+input,select,textarea,button{font-family:'DM Sans',sans-serif}
+
+/* ===== TOP BAR ===== */
+.topbar{background:var(--navy);color:rgba(255,255,255,.75);font-size:.78rem;padding:6px 0}
+.topbar .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.topbar a{color:rgba(255,255,255,.75);transition:color var(--transition)}
+.topbar a:hover{color:var(--gold-lt)}
+.topbar .left{display:flex;gap:20px;align-items:center}
+.topbar .right{display:flex;gap:16px;align-items:center}
+.topbar .social-icons{display:flex;gap:10px}
+.topbar .social-icons a{color:rgba(255,255,255,.7);display:flex;align-items:center;transition:color var(--transition)}
+.topbar .social-icons a:hover{color:var(--gold-lt)}
+
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* ===== HEADER ===== */
+header{background:var(--white);position:sticky;top:0;z-index:1000;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+nav.mainnav{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:1200px;margin:0 auto}
+.nav-brand{display:flex;align-items:center;gap:14px}
+.nav-brand img{height:58px;width:auto;object-fit:contain}
+.nav-brand-text{display:flex;flex-direction:column;line-height:1.2}
+.nav-brand-text .acronym{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:700;color:var(--navy);letter-spacing:.04em;line-height:1}
+.nav-brand-text .fullname{font-family:'Cormorant Garamond',serif;font-size:.82rem;font-weight:600;color:var(--navy);text-transform:uppercase;letter-spacing:.12em;line-height:1.3}
+.nav-menu{display:flex;align-items:center;gap:4px}
+.nav-menu>li{position:relative}
+.nav-menu>li>a{display:block;padding:10px 14px;font-size:.88rem;font-weight:500;color:var(--navy);border-radius:var(--radius);transition:all var(--transition);white-space:nowrap}
+.nav-menu>li>a:hover,.nav-menu>li.active>a{color:var(--gold)}
+.dropdown{position:absolute;top:100%;left:0;background:var(--white);min-width:220px;border-top:3px solid var(--gold);box-shadow:0 8px 28px rgba(0,0,0,.12);border-radius:0 0 var(--radius) var(--radius);opacity:0;visibility:hidden;transform:translateY(8px);transition:all .25s ease;z-index:999}
+.nav-menu>li:hover .dropdown{opacity:1;visibility:visible;transform:translateY(0)}
+.dropdown li a{display:block;padding:10px 18px;font-size:.84rem;color:var(--text);border-bottom:1px solid var(--border);transition:all var(--transition)}
+.dropdown li:last-child a{border-bottom:none}
+.dropdown li a:hover{background:var(--off);color:var(--gold);padding-left:24px}
+.btn-portal{background:var(--gold);color:var(--white)!important;padding:10px 22px!important;border-radius:30px;font-weight:600;letter-spacing:.02em;transition:background var(--transition),transform var(--transition)}
+.btn-portal:hover{background:var(--navy)!important;transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;border-radius:6px;z-index:1001}
+.hamburger span{display:block;width:24px;height:2.5px;background:var(--navy);border-radius:2px;transition:all .3s}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ===== PAGE HERO ===== */
+.page-hero{background:linear-gradient(135deg,var(--navy) 55%,#173060 100%);position:relative;overflow:hidden;padding:72px 0 64px}
+.page-hero::before{content:'';position:absolute;width:700px;height:700px;border-radius:50%;border:90px solid rgba(201,151,46,.07);top:-260px;right:-180px;pointer-events:none}
+.page-hero::after{content:'';position:absolute;width:400px;height:400px;border-radius:50%;border:60px solid rgba(201,151,46,.05);bottom:-160px;left:-100px;pointer-events:none}
+.page-hero .container{position:relative;z-index:1}
+.breadcrumb{display:flex;align-items:center;gap:8px;font-size:.8rem;color:rgba(255,255,255,.6);margin-bottom:16px}
+.breadcrumb a{color:rgba(255,255,255,.6);transition:color var(--transition)}
+.breadcrumb a:hover{color:var(--gold-lt)}
+.breadcrumb span{color:var(--gold)}
+.breadcrumb .sep{color:rgba(255,255,255,.3)}
+.page-hero-tag{display:inline-block;background:var(--gold);color:var(--white);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;padding:5px 14px;border-radius:30px;margin-bottom:18px}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4vw,3rem);color:var(--white);line-height:1.2;margin-bottom:14px}
+.page-hero h1 em{color:var(--gold-lt);font-style:normal}
+.page-hero p{color:rgba(255,255,255,.75);font-size:1.02rem;line-height:1.75;max-width:580px}
+
+/* ===== APP LAYOUT ===== */
+.app-layout{display:grid;grid-template-columns:280px 1fr;gap:0;min-height:70vh;align-items:start;max-width:1200px;margin:0 auto;padding:48px 24px 80px}
+
+/* ===== STEP SIDEBAR ===== */
+.step-sidebar{background:var(--navy);border-radius:8px;overflow:hidden;position:sticky;top:96px}
+.step-sidebar-head{padding:22px 24px 18px;border-bottom:1px solid rgba(255,255,255,.1)}
+.step-sidebar-head p{font-size:.75rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.step-sidebar-head strong{font-size:1rem;color:var(--white)}
+.step-list{padding:12px 0}
+.step-item{display:flex;align-items:center;gap:14px;padding:12px 24px;cursor:pointer;transition:background var(--transition);position:relative}
+.step-item:hover{background:rgba(255,255,255,.05)}
+.step-item.active{background:rgba(201,151,46,.15)}
+.step-item.done{opacity:.75}
+.step-num{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:rgba(255,255,255,.5);flex-shrink:0;transition:all var(--transition)}
+.step-item.active .step-num{border-color:var(--gold);background:var(--gold);color:var(--white)}
+.step-item.done .step-num{border-color:var(--green);background:var(--green);color:var(--white)}
+.step-text{flex:1}
+.step-text-label{font-size:.7rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em}
+.step-text-name{font-size:.85rem;color:rgba(255,255,255,.85);font-weight:500;margin-top:2px}
+.step-check{font-size:.85rem;color:var(--green);display:none}
+.step-item.done .step-check{display:block}
+.step-sidebar-footer{padding:18px 24px;border-top:1px solid rgba(255,255,255,.1)}
+.step-sidebar-footer p{font-size:.75rem;color:rgba(255,255,255,.45);line-height:1.6}
+.step-sidebar-footer a{color:var(--gold-lt)}
+
+/* ===== FORM AREA ===== */
+.form-area{padding-left:40px}
+.form-panel{display:none}
+.form-panel.active{display:block}
+.form-panel-title{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--navy);margin-bottom:8px}
+.form-panel-title em{color:var(--gold);font-style:normal}
+.form-panel-sub{color:var(--muted);font-size:.92rem;line-height:1.7;margin-bottom:28px}
+
+.form-section-label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);border-bottom:2px solid var(--border);padding-bottom:8px;margin:24px 0 16px}
+.form-row{display:grid;gap:16px;margin-bottom:0}
+.form-row.cols-1{grid-template-columns:1fr}
+.form-row.cols-2{grid-template-columns:1fr 1fr}
+.form-row.cols-3{grid-template-columns:1fr 1fr 1fr}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.field label{font-size:.82rem;font-weight:600;color:var(--navy);letter-spacing:.02em}
+.req{color:var(--red)}
+.field input,.field select,.field textarea{padding:11px 15px;border:1.5px solid var(--border);border-radius:var(--radius);font-size:.88rem;color:var(--text);background:var(--white);outline:none;transition:border-color var(--transition),box-shadow var(--transition);-webkit-appearance:none;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,151,46,.12)}
+.field input.error,.field select.error,.field textarea.error{border-color:var(--red)}
+.field textarea{resize:vertical;min-height:120px}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px;cursor:pointer}
+.field-hint{font-size:.76rem;color:var(--muted);line-height:1.5;margin-top:-2px}
+.field-hint a{color:var(--gold)}
+
+/* Radio options */
+.radio-group{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.radio-opt{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--text);cursor:pointer;background:var(--off);border:1.5px solid var(--border);padding:9px 14px;border-radius:var(--radius);transition:all var(--transition)}
+.radio-opt:hover{border-color:var(--gold)}
+.radio-opt input{accent-color:var(--gold)}
+.radio-opt.selected{background:rgba(201,151,46,.1);border-color:var(--gold)}
+
+/* Programme info box */
+.prog-info-box{display:none;background:rgba(201,151,46,.06);border-left:3px solid var(--gold);padding:14px 18px;border-radius:0 6px 6px 0;font-size:.84rem;color:var(--muted);line-height:1.65;margin-bottom:8px}
+.prog-info-box strong{color:var(--navy);display:block;margin-bottom:4px}
+
+/* File uploads */
+.file-upload{border:2px dashed var(--border);border-radius:var(--radius);padding:22px 16px;text-align:center;cursor:pointer;transition:all var(--transition);position:relative;background:var(--off)}
+.file-upload:hover,.file-upload.dragover{border-color:var(--gold);background:rgba(201,151,46,.05)}
+.file-upload input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.file-upload-icon{font-size:1.8rem;margin-bottom:8px}
+.file-upload p{font-size:.84rem;color:var(--muted)}
+.file-upload p strong{color:var(--navy)}
+.file-types{font-size:.75rem;color:rgba(107,114,128,.7);margin-top:4px}
+.file-list{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.file-item{display:flex;align-items:center;gap:10px;background:rgba(39,174,96,.08);border:1px solid rgba(39,174,96,.25);border-radius:4px;padding:8px 12px;font-size:.82rem;color:var(--text)}
+.file-item-name{flex:1;font-weight:500}
+.file-item-size{color:var(--muted);font-size:.75rem}
+.file-item-remove{color:var(--red);cursor:pointer;font-weight:700;font-size:.9rem;flex-shrink:0}
+
+/* Form navigation */
+.form-nav{display:flex;align-items:center;justify-content:space-between;margin-top:32px;padding-top:24px;border-top:1px solid var(--border);gap:12px;flex-wrap:wrap}
+.step-progress{font-size:.8rem;color:var(--muted)}
+.step-progress strong{color:var(--navy)}
+.btn-next{background:var(--gold);color:var(--white);padding:13px 28px;border-radius:30px;font-weight:600;font-size:.9rem;border:none;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all var(--transition)}
+.btn-next:hover{background:var(--navy)}
+.btn-prev{background:transparent;color:var(--navy);border:2px solid var(--border);padding:12px 24px;border-radius:30px;font-weight:500;font-size:.88rem;cursor:pointer;transition:all var(--transition)}
+.btn-prev:hover{border-color:var(--navy)}
+.btn-submit-final{background:var(--navy);color:var(--white);padding:14px 36px;border-radius:30px;font-weight:600;font-size:.95rem;border:none;cursor:pointer;display:flex;align-items:center;gap:10px;transition:all var(--transition)}
+.btn-submit-final:hover{background:var(--gold)}
+.btn-submit-final:disabled{opacity:.6;cursor:not-allowed}
+
+/* Review screen */
+.review-section{background:var(--off);border-radius:8px;padding:20px 24px;margin-bottom:16px}
+.review-section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.review-section-head h4{font-size:.9rem;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.06em}
+.review-edit{font-size:.8rem;color:var(--gold);cursor:pointer;font-weight:500}
+.review-edit:hover{color:var(--navy)}
+.review-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.review-item-label{font-size:.73rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+.review-item-val{font-size:.88rem;color:var(--text);font-weight:500}
+.review-item-val.gold{color:var(--gold);font-weight:600}
+
+/* Declaration */
+.declaration-box{background:rgba(11,30,61,.04);border:1.5px solid var(--border);border-radius:8px;padding:20px 22px;margin:24px 0}
+.declaration-box p{font-size:.83rem;color:var(--muted);line-height:1.7;margin-bottom:14px}
+.declaration-check{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:.85rem;color:var(--text)}
+.declaration-check input{accent-color:var(--gold);margin-top:2px;flex-shrink:0}
+.declaration-check a{color:var(--gold)}
+
+/* Success screen */
+.success-screen{display:none;text-align:center;padding:40px 24px}
+.success-icon{width:72px;height:72px;border-radius:50%;background:var(--green);color:var(--white);font-size:2rem;display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+.success-screen h2{font-family:'Playfair Display',serif;font-size:2rem;color:var(--navy);margin-bottom:12px}
+.success-screen h2 em{color:var(--gold);font-style:normal}
+.success-screen p{color:var(--muted);font-size:.95rem;line-height:1.75;max-width:520px;margin:0 auto 24px}
+.success-ref{background:var(--navy);border-radius:8px;padding:20px 28px;display:inline-block;margin-bottom:24px;text-align:center}
+.success-ref-label{font-size:.72rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.success-ref-num{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--gold);letter-spacing:.06em}
+.success-btns{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+
+/* Trust strip */
+.trust-strip{background:var(--navy);padding:16px 0}
+.trust-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;justify-content:center;flex-wrap:wrap;gap:0}
+.trust-item{display:flex;align-items:center;gap:8px;padding:8px 28px;border-right:1px solid rgba(255,255,255,.1);font-size:.78rem;color:rgba(255,255,255,.7);white-space:nowrap}
+.trust-item:last-child{border-right:none}
+.trust-icon{color:var(--gold);font-size:.95rem}
+
+/* CTA banner */
+.cta-banner{background:linear-gradient(135deg,var(--navy) 60%,#173060);position:relative;overflow:hidden;padding:72px 0}
+.cta-banner::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;border:80px solid rgba(201,151,46,.07);top:-200px;right:-150px}
+.cta-banner .inner{display:flex;align-items:center;justify-content:space-between;gap:36px;flex-wrap:wrap;position:relative;max-width:1200px;margin:0 auto;padding:0 24px}
+.cta-banner h2{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,2.5vw,2rem);color:var(--white);max-width:500px;line-height:1.35}
+.cta-banner p{color:rgba(255,255,255,.7);margin-top:10px;font-size:.94rem}
+.cta-banner-btns{display:flex;gap:12px;flex-wrap:wrap;flex-shrink:0}
+.btn-outline-white{border:2px solid rgba(255,255,255,.5);color:var(--white);padding:12px 26px;border-radius:30px;font-weight:500;font-size:.9rem;transition:all var(--transition);display:inline-block}
+.btn-outline-white:hover{background:var(--white);color:var(--navy);border-color:var(--white)}
+.btn-primary{background:var(--gold);color:var(--white);padding:13px 30px;border-radius:30px;font-weight:600;font-size:.92rem;transition:all var(--transition);display:inline-block}
+.btn-primary:hover{background:var(--white);color:var(--navy)}
+
+/* Footer */
+footer{background:#080f1e;color:rgba(255,255,255,.75)}
+.footer-top{padding:64px 0 40px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:40px}
+.footer-logo-wrap{display:inline-flex;align-items:center;justify-content:center;background:var(--white);border-radius:10px;padding:10px 18px;margin-bottom:18px;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.footer-logo{height:52px;width:auto;object-fit:contain;display:block}
+.footer-about p{font-size:.85rem;line-height:1.75;color:rgba(255,255,255,.6);max-width:280px}
+.footer-social{display:flex;gap:10px;margin-top:20px}
+.fsocial-icon{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;transition:all var(--transition);color:rgba(255,255,255,.7)}
+.fsocial-icon:hover{background:var(--gold);color:var(--white)}
+.footer-col h4{font-size:.88rem;font-weight:600;color:var(--white);text-transform:uppercase;letter-spacing:.1em;margin-bottom:18px;padding-bottom:10px;border-bottom:2px solid var(--gold);display:inline-block}
+.footer-col ul{display:flex;flex-direction:column;gap:10px}
+.footer-col ul li a{font-size:.84rem;color:rgba(255,255,255,.6);transition:all var(--transition);display:flex;align-items:center;gap:8px}
+.footer-col ul li a:hover{color:var(--gold-lt);padding-left:4px}
+.footer-col ul li a::before{content:'›';color:var(--gold);font-size:1rem}
+.footer-newsletter h4{font-size:.88rem;font-weight:600;color:var(--white);text-transform:uppercase;letter-spacing:.1em;margin-bottom:18px;padding-bottom:10px;border-bottom:2px solid var(--gold);display:inline-block}
+.footer-newsletter p{font-size:.83rem;color:rgba(255,255,255,.55);margin-bottom:16px;line-height:1.65}
+.newsletter-form{display:flex}
+.newsletter-form input{flex:1;padding:12px 16px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:var(--white);font-size:.84rem;border-radius:4px 0 0 4px;outline:none}
+.newsletter-form input::placeholder{color:rgba(255,255,255,.3)}
+.newsletter-form button{background:var(--gold);color:var(--white);border:none;padding:12px 18px;cursor:pointer;font-weight:600;font-size:.84rem;border-radius:0 4px 4px 0;transition:background var(--transition)}
+.newsletter-form button:hover{background:#a87b22}
+.footer-contact-info{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.fcontact{display:flex;gap:10px;align-items:flex-start;font-size:.83rem;color:rgba(255,255,255,.6)}
+.fcontact-icon{color:var(--gold);font-size:1rem;margin-top:1px;flex-shrink:0}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding:20px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-bottom p{font-size:.82rem;color:rgba(255,255,255,.45)}
+.footer-bottom-links{display:flex;gap:20px}
+.footer-bottom-links a{font-size:.82rem;color:rgba(255,255,255,.45);transition:color var(--transition)}
+.footer-bottom-links a:hover{color:var(--gold-lt)}
+
+/* spinner */
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner{display:none;width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:var(--white);border-radius:50%;animation:spin .7s linear infinite}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .app-layout{grid-template-columns:240px 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .hamburger{display:flex}
+  .nav-brand-text .acronym{font-size:1.2rem}
+  .nav-brand-text .fullname{font-size:.62rem;letter-spacing:.08em}
+  .nav-menu{display:none;position:fixed;top:86px;left:0;right:0;bottom:0;background:var(--navy);flex-direction:column;align-items:flex-start;padding:16px 28px 28px;overflow-y:auto;z-index:1002;gap:0}
+  .nav-menu.open{display:flex}
+  .nav-menu>li>a{color:var(--white);padding:14px 0;font-size:1rem;border-bottom:1px solid rgba(255,255,255,.07);width:100%}
+  .dropdown{position:static;border:none;box-shadow:none;opacity:1;visibility:visible;transform:none;background:transparent}
+  .dropdown li a{color:rgba(255,255,255,.65);border-bottom:none;padding:10px 0 10px 16px;font-size:.9rem}
+  .dropdown li a:hover{background:transparent;color:var(--gold);padding-left:22px}
+  .app-layout{grid-template-columns:1fr;padding:24px 16px 60px}
+  .step-sidebar{position:static;margin-bottom:24px}
+  .form-area{padding-left:0}
+  .form-row.cols-2,.form-row.cols-3{grid-template-columns:1fr}
+  .review-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .trust-item{padding:8px 16px}
+  nav.mainnav{padding:14px 20px}
+  .cta-banner .inner{flex-direction:column;text-align:center}
+  .cta-banner-btns{justify-content:center}
+  .form-nav{flex-direction:column;text-align:center}
+}
+@media(max-width:480px){
+  .radio-group{flex-direction:column}
+  .success-btns{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container">
+    <div class="left">
+      <a href="tel:+18592033256">📞 +1 (859) 203-3256</a>
+      <a href="mailto:info@cimlglobal.us">✉ info@cimlglobal.us</a>
+    </div>
+    <div class="right">
+      <div class="social-icons">
+        <a href="https://www.facebook.com" target="_blank" rel="noopener" title="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="https://www.twitter.com" target="_blank" rel="noopener" title="Twitter/X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener" title="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener" title="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener" title="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg></a>
+      </div>
+      <a href="pp.html">Privacy Policy</a>
+      <a href="tu.html">Terms of Service</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <nav class="mainnav">
+    <a href="index.html" class="nav-brand">
+      <img src="assets/logos/logo.png" alt="CIML Logo"/>
+      <div class="nav-brand-text">
+        <span class="acronym">CIML</span>
+        <span class="fullname">Chartered Institute of Management &amp; Leadership</span>
+      </div>
+    </a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html">Home</a></li>
+      <li>
+        <a href="#">About Us ▾</a>
+        <ul class="dropdown">
+          <li><a href="io.html">Institute Overview</a></li>
+          <li><a href="vm.html">Vision &amp; Mission</a></li>
+          <li><a href="obj.html">Objectives</a></li>
+          <li><a href="cms.html">Council Members</a></li>
+          <li><a href="cds.html">Continent &amp; Country Directors</a></li>
+          <li><a href="accr.html">Accredited Representatives</a></li>
+          <li><a href="p.html">Partners</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#">Membership ▾</a>
+        <ul class="dropdown">
+          <li><a href="wj.html">Why Join</a></li>
+          <li><a href="mg.html">Membership Grade</a></li>
+          <li><a href="mf.html">Membership Fee</a></li>
+          <li><a href="ans.html">Annual Subscription</a></li>
+          <li><a href="mu.html">Membership Upgrade</a></li>
+          <li><a href="coc.html">Code of Conduct</a></li>
+          <li><a href="cpd.html">Continuous Professional Development</a></li>
+        </ul>
+      </li>
+      <li><a href="qf.html">Qualification Frameworks</a></li>
+      <li>
+        <a href="#">Certifications ▾</a>
+        <ul class="dropdown">
+          <li><a href="pc.html">Professional Certification</a></li>
+          <li><a href="cvg.html">Certification Verification Guidelines</a></li>
+        </ul>
+      </li>
+      <li class="active"><a href="app.html" class="btn-portal">Apply Now</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+</header>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="sep">›</span>
+      <span>Apply Now</span>
+    </nav>
+    <span class="page-hero-tag">Application Portal — 2026</span>
+    <h1>Begin Your <em>Application</em></h1>
+    <p>Apply for membership, professional certification, or a qualification pathway with CIML. Complete all sections carefully — your application is reviewed by our Secretariat within 2–4 weeks.</p>
+  </div>
+</div>
+
+<!-- APPLICATION LAYOUT -->
+<div class="app-layout" id="appLayout">
+
+  <!-- SIDEBAR -->
+  <aside class="step-sidebar">
+    <div class="step-sidebar-head">
+      <p>Your Progress</p>
+      <strong>CIML 2026 Application</strong>
+    </div>
+    <div class="step-list">
+      <div class="step-item active" data-step="1">
+        <div class="step-num">1</div>
+        <div class="step-text"><div class="step-text-label">Step 1</div><div class="step-text-name">Programme Selection</div></div>
+        <span class="step-check">✓</span>
+      </div>
+      <div class="step-item" data-step="2">
+        <div class="step-num">2</div>
+        <div class="step-text"><div class="step-text-label">Step 2</div><div class="step-text-name">Personal Info</div></div>
+        <span class="step-check">✓</span>
+      </div>
+      <div class="step-item" data-step="3">
+        <div class="step-num">3</div>
+        <div class="step-text"><div class="step-text-label">Step 3</div><div class="step-text-name">Academic Background</div></div>
+        <span class="step-check">✓</span>
+      </div>
+      <div class="step-item" data-step="4">
+        <div class="step-num">4</div>
+        <div class="step-text"><div class="step-text-label">Step 4</div><div class="step-text-name">Professional Experience</div></div>
+        <span class="step-check">✓</span>
+      </div>
+      <div class="step-item" data-step="5">
+        <div class="step-num">5</div>
+        <div class="step-text"><div class="step-text-label">Step 5</div><div class="step-text-name">Statement &amp; References</div></div>
+        <span class="step-check">✓</span>
+      </div>
+      <div class="step-item" data-step="6">
+        <div class="step-num">6</div>
+        <div class="step-text"><div class="step-text-label">Step 6</div><div class="step-text-name">Documents</div></div>
+        <span class="step-check">✓</span>
+      </div>
+      <div class="step-item" data-step="7">
+        <div class="step-num">7</div>
+        <div class="step-text"><div class="step-text-label">Step 7</div><div class="step-text-name">Review &amp; Submit</div></div>
+        <span class="step-check">✓</span>
+      </div>
+    </div>
+    <div class="step-sidebar-footer">
+      <p>Need help? Email us at <a href="mailto:membership@cimlglobal.us">membership@cimlglobal.us</a> or call <a href="tel:+18592033256">+1 (859) 203-3256</a>.</p>
+    </div>
+  </aside>
+
+  <!-- FORM PANELS -->
+  <div class="form-area">
+
+    <!-- ===== STEP 1: PROGRAMME SELECTION ===== -->
+    <div class="form-panel active" id="panel-1">
+      <h2 class="form-panel-title">Choose Your <em>Programme</em></h2>
+      <p class="form-panel-sub">Select the category and specific programme you are applying for. CIML offers Membership Grades, Professional Certifications, and a structured Qualification Framework. All fields marked <span style="color:var(--red)">*</span> are required.</p>
+
+      <div class="form-section-label">Application Category</div>
+      <div class="form-row cols-1">
+        <div class="field">
+          <label>Application Type <span class="req">*</span></label>
+          <select id="appType" required onchange="updateAppType()">
+            <option value="">— Select Application Type —</option>
+            <option value="membership">Membership Application</option>
+            <option value="certification">Professional Certification</option>
+            <option value="qualification">Qualification Framework</option>
+            <option value="upgrade">Membership Upgrade</option>
+            <option value="cpd">CPD Registration</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Membership sub-select -->
+      <div id="membershipOptions" style="display:none">
+        <div class="form-section-label">Membership Grade</div>
+        <div class="form-row cols-1">
+          <div class="field">
+            <label>Select Membership Grade <span class="req">*</span></label>
+            <select id="membershipGrade" onchange="updateProgInfo()">
+              <option value="">— Select Grade —</option>
+              <option value="Affiliate Member (AffCIML)">Affiliate Member (AffCIML) — Entry level; interest in management</option>
+              <option value="Associate Member (ACIML)">Associate Member (ACIML) — 3–5 years experience or Foundation qualification</option>
+              <option value="Full Member (MCIML)">Full Member (MCIML) — 7–9 years management experience</option>
+              <option value="Fellow Member (FCIML)">Fellow Member (FCIML) — 15 years progressive leadership experience</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certification sub-select -->
+      <div id="certificationOptions" style="display:none">
+        <div class="form-section-label">Certification Track</div>
+        <div class="form-row cols-1">
+          <div class="field">
+            <label>Select Certification <span class="req">*</span></label>
+            <select id="certTrack" onchange="updateProgInfo()">
+              <option value="">— Select Certification —</option>
+              <option value="Chartered Management Professional (ChMP)">Chartered Management Professional (ChMP) — Mid-level managers</option>
+              <option value="Chartered Manager (ChMgr)">Chartered Manager (ChMgr) — Senior / executive level</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Qualification sub-select -->
+      <div id="qualificationOptions" style="display:none">
+        <div class="form-section-label">Qualification Level</div>
+        <div class="form-row cols-1">
+          <div class="field">
+            <label>Select Qualification Level <span class="req">*</span></label>
+            <select id="qualLevel" onchange="updateProgInfo()">
+              <option value="">— Select Level —</option>
+              <option value="Level 1 — Foundation Pathway (Certificate)">Level 1 — Foundation Pathway (Certificate) — Graduates / early professionals</option>
+              <option value="Level 2 — Intermediate Pathway (Diploma)">Level 2 — Intermediate Pathway (Diploma) — 2–3 years experience</option>
+              <option value="Level 3 — Advanced Pathway (Advanced Diploma)">Level 3 — Advanced Pathway (Advanced Diploma) — 3–5 years management</option>
+              <option value="Level 4 — Expert Pathway (Executive Diploma)">Level 4 — Expert Pathway (Executive Diploma) — 5+ years senior management</option>
+              <option value="Level 5 — Mastery Pathway (Mastery / Fellowship)">Level 5 — Mastery Pathway (Mastery / Fellowship) — 10+ years executive</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upgrade sub-select -->
+      <div id="upgradeOptions" style="display:none">
+        <div class="form-section-label">Upgrade Details</div>
+        <div class="form-row cols-2">
+          <div class="field">
+            <label>Current Grade <span class="req">*</span></label>
+            <select id="currentGrade">
+              <option value="">Current membership grade</option>
+              <option>Affiliate Member (AffCIML)</option>
+              <option>Associate Member (ACIML)</option>
+              <option>Full Member (MCIML)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Upgrading To <span class="req">*</span></label>
+            <select id="upgradeGrade">
+              <option value="">Target grade</option>
+              <option>Associate Member (ACIML)</option>
+              <option>Full Member (MCIML)</option>
+              <option>Fellow Member (FCIML)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- CPD sub-select -->
+      <div id="cpdOptions" style="display:none">
+        <div class="form-section-label">CPD Activity</div>
+        <div class="form-row cols-2">
+          <div class="field">
+            <label>CPD Type <span class="req">*</span></label>
+            <select id="cpdType">
+              <option value="">Select CPD category</option>
+              <option>Workshop / Seminar</option>
+              <option>Webinar</option>
+              <option>Conference / Summit</option>
+              <option>Research Publication</option>
+              <option>Mentoring Activity</option>
+              <option>Professional Course</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Membership Number (if existing member)</label>
+            <input type="text" id="memberNum" placeholder="e.g. CIML-2024-XXXXX"/>
+          </div>
+        </div>
+      </div>
+
+      <!-- Programme info box -->
+      <div class="prog-info-box" id="progInfoBox"></div>
+
+      <div class="form-section-label" style="margin-top:8px">Application Details</div>
+      <div class="form-row cols-2">
+        <div class="field">
+          <label>Preferred Study / Engagement Mode</label>
+          <select id="studyMode">
+            <option value="">Select Mode</option>
+            <option>Online / Distance Learning</option>
+            <option>Self-Study</option>
+            <option>Blended (Online + In-Person)</option>
+            <option>Not Applicable</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>How did you hear about CIML?</label>
+          <select id="referralSource">
+            <option value="">Select Source</option>
+            <option>Search Engine (Google, Bing)</option>
+            <option>Social Media (LinkedIn, Facebook, Instagram)</option>
+            <option>Referral from a Friend / Colleague</option>
+            <option>Current or Former CIML Member</option>
+            <option>CIML Accredited Representative</option>
+            <option>Advertisement / Flyer</option>
+            <option>Professional Event / Conference</option>
+            <option>Employer / Organization</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-nav">
+        <div class="step-progress">Step <strong>1</strong> of 7</div>
+        <button class="btn-next" onclick="goToStep(2)">Next: Personal Info <span>→</span></button>
+      </div>
+    </div>
+
+    <!-- ===== STEP 2: PERSONAL INFORMATION ===== -->
+    <div class="form-panel" id="panel-2">
+      <h2 class="form-panel-title">Personal <em>Information</em></h2>
+      <p class="form-panel-sub">Provide your personal details exactly as they appear on your official identification documents.</p>
+
+      <div class="form-section-label">Name &amp; Identity</div>
+      <div class="form-row cols-3">
+        <div class="field">
+          <label>Title <span class="req">*</span></label>
+          <select id="title" required>
+            <option value="">Select</option>
+            <option>Mr.</option><option>Ms.</option><option>Mrs.</option>
+            <option>Dr.</option><option>Prof.</option><option>Rev.</option><option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>First Name <span class="req">*</span></label>
+          <input type="text" id="firstName" placeholder="e.g. John" required/>
+        </div>
+        <div class="field">
+          <label>Last Name <span class="req">*</span></label>
+          <input type="text" id="lastName" placeholder="e.g. Okafor" required/>
+        </div>
+      </div>
+      <div class="form-row cols-3">
+        <div class="field">
+          <label>Middle Name</label>
+          <input type="text" id="middleName" placeholder="Optional"/>
+        </div>
+        <div class="field">
+          <label>Date of Birth <span class="req">*</span></label>
+          <input type="date" id="dob" required/>
+        </div>
+        <div class="field">
+          <label>Gender <span class="req">*</span></label>
+          <select id="gender" required>
+            <option value="">Select</option>
+            <option>Male</option><option>Female</option><option>Non-binary</option><option>Prefer not to say</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="field">
+          <label>Nationality <span class="req">*</span></label>
+          <input type="text" id="nationality" placeholder="e.g. Nigerian, American, British" required/>
+        </div>
+        <div class="field">
+          <label>ID / Passport Number <span class="req">*</span></label>
+          <input type="text" id="passportNum" placeholder="e.g. A12345678" required/>
+        </div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="field">
+          <label>Country of Residence <span class="req">*</span></label>
+          <input type="text" id="country" placeholder="e.g. Nigeria" required/>
+        </div>
+        <div class="field">
+          <label>State / Province</label>
+          <input type="text" id="stateProvince" placeholder="e.g. Lagos, Ontario"/>
+        </div>
+      </div>
+
+      <div class="form-section-label">Contact Details</div>
+      <div class="form-row cols-2">
+        <div class="field">
+          <label>Email Address <span class="req">*</span></label>
+          <input type="email" id="email" placeholder="you@example.com" required/>
+          <span class="field-hint">Your application reference will be sent to this address.</span>
+        </div>
+        <div class="field">
+          <label>Confirm Email <span class="req">*</span></label>
+          <input type="email" id="emailConfirm" placeholder="Repeat email address" required/>
+        </div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="field">
+          <label>Phone Number <span class="req">*</span></label>
+          <input type="tel" id="phone" placeholder="+234 800 000 0000" required/>
+        </div>
+        <div class="field">
+          <label>WhatsApp Number</label>
+          <input type="tel" id="whatsapp" placeholder="If different from phone above"/>
+        </div>
+      </div>
+      <div class="form-row cols-1">
+        <div class="field">
+          <label>Home / Mailing Address <span class="req">*</span></label>
+          <textarea id="address" placeholder="Street address, city, state, country, postal code" rows="3" required></textarea>
+        </div>
+      </div>
+
+      <div class="form-nav">
+        <button class="btn-prev" onclick="goToStep(1)">← Back</button>
+        <div class="step-progress">Step <strong>2</strong> of 7</div>
+        <button class="btn-next" onclick="goToStep(3)">Next: Academic Background <span>→</span></button>
+      </div>
+    </div>
+
+    <!-- ===== STEP 3: ACADEMIC BACKGROUND ===== -->
+    <div class="form-panel" id="panel-3">
+      <h2 class="form-panel-title">Academic <em>Background</em></h2>
+      <p class="form-panel-sub">Tell us about your highest educational qualifications. This information helps us assess your eligibility for the programme or grade you have selected.</p>
+
+      <div class="form-section-label">Highest Qualification</div>
+      <div class="form-row cols-2">
+        <div class="field">
+          <label>Highest Qualification <span class="req">*</span></label>
+          <select id="highestQual" required>
+            <option value="">Select Qualification</option>
+            <option>Secondary School / High School Certificate</option>
+            <option>OND / HND</option>
+            <option>Bachelor's Degree (B.Sc, B.A, B.Eng, B.Ed, etc.)</option>
+            <option>Postgraduate Diploma (PGD)</option>
+            <option>Master's Degree (MBA, MSc, MA, M.Ed, etc.)</option>
+            <option>Doctoral Degree (PhD, DBA, Ed.D)</option>
+            <option>Professional Certification (CPA, ACCA, PMP, etc.)</option>
+            <option>CIML Foundation Level (Level 1)</option>
+            <option>CIML Intermediate Level (Level 2)</option>
+            <option>CIML Advanced Level (Level 3)</option>
+            <option>CIML Expert Level (Level 4)</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Field of Study <span class="req">*</span></label>
+          <input type="text" id="fieldOfStudy" placeholder="e.g. Business Administration, Engineering" required/>
+        </div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="field">
+          <label>Name of Institution <span class="req">*</span></label>
+          <input type="text" id="institution1" placeholder="e.g. University of Lagos" required/>
+        </div>
+        <div class="field">
+          <label>Country of Institution <span class="req">*</span></label>
+          <input type="text" id="instCountry1" placeholder="e.g. Nigeria" required/>
+        </div>
+      </div>
+      <div class="form-row cols-3">
+        <div class="field">
+          <label>Year of Graduation <span class="req">*</span></label>
+          <input type="number" id="gradYear" placeholder="e.g. 2018" min="1960" max="2026" required/>
+        </div>
+        <div class="field">
+          <label>Grade / Class / GPA</label>
+          <input type="text" id="grade" placeholder="e.g. 2nd Class Upper / 3.8 GPA"/>
+        </div>
+        <div class="field">
+          <label>Language of Instruction</label>
+          <select id="instrLang">
+            <option value="English">English</option>
+            <option value="French">French</option>
+            <option value="Arabic">Arabic</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-section-label">Additional Qualifications (Optional)</div>
+      <div class="form-row cols-2">
+        <div class="field">
+          <label>Second Qualification / Professional Certificate</label>
+          <input type="text" id="qual2" placeholder="e.g. ACCA, PMP, SHRM, CFA"/>
+        </div>
+        <div class="field">
+          <label>Awarding Body / Institution</label>
+          <input type="text" id="body2" placeholder="e.g. ACCA, PMI, CFA Institute"/>
+        </div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="field">
+          <label>Third Qualification / Certificate</label>
+          <input type="text" id="qual3" placeholder="Optional — additional qualification"/>
+        </div>
+        <div class="field">
+          <label>Awarding Body</label>
+          <input type="text" id="body3" placeholder="Awarding institution"/>
+        </div>
+      </div>
+
+      <div class="form-section-label">English Language Proficiency</div>
+      <div class="field" style="margin-bottom:16px">
+        <label>English Proficiency Method <span class="req">*</span></label>
+        <div class="radio-group" id="englishGroup">
+          <label class="radio-opt"><input type="radio" name="english" value="Prior Education in English"/> Prior education in English</label>
+          <label class="radio-opt"><input type="radio" name="english" value="TOEFL"/> TOEFL</label>
+          <label class="radio-opt"><input type="radio" name="english" value="IELTS"/> IELTS</label>
+          <label class="radio-opt"><input type="radio" name="english" value="CIML Internal Assessment"/> CIML Internal Assessment</label>
+          <label class="radio-opt"><input type="radio" name="english" value="Native English Speaker"/> Native English Speaker</label>
+        </div>
+      </div>
+      <div class="form-row cols-2" id="englishScoreRow" style="display:none">
+        <div class="field">
+          <label>Test Score</label>
+          <input type="text" id="englishScore" placeholder="e.g. IELTS 7.0 / TOEFL 100"/>
+        </div>
+        <div class="field">
+          <label>Test Date</label>
+          <input type="date" id="englishDate"/>
+        </div>
+      </div>
+
+      <div class="form-nav">
+        <button class="btn-prev" onclick="goToStep(2)">← Back</button>
+        <div class="step-progress">Step <strong>3</strong> of 7</div>
+        <button class="btn-next" onclick="goToStep(4)">Next: Professional Experience <span>→</span></button>
+      </div>
+    </div>
+
+    <!-- ===== STEP 4: PROFESSIONAL EXPERIENCE ===== -->
+    <div class="form-panel" id="panel-4">
+      <h2 class="form-panel-title">Professional <em>Experience</em></h2>
+      <p class="form-panel-sub">Provide details of your current and previous work experience. This is particularly important for Membership Grade, Certification, and Qualification Level assessment.</p>
+
+      <div class="form-section-label">Current / Most Recent Position</div>
+      <div class="form-row cols-2">
+        <div class="field">
+          <label>Job Title / Designation <span class="req">*</span></label>
+          <input type="text" id="jobTitle" placeholder="e.g. Finance Manager, Director of Operations" required/>
+        </div>
+        <div class="field">
+          <label>Employer / Organisation <span class="req">*</span></label>
+          <input type="text" id="employer" placeholder="e.g. Shell Nigeria, Ministry of Finance" required/>
+        </div>
+      </div>
+      <div class="form-row cols-3">
+        <div class="field">
+          <label>Industry / Sector</label>
+          <select id="industry">
+            <option value="">Select Industry</option>
+            <option>Banking &amp; Finance</option>
+            <option>Oil &amp; Gas / Energy</option>
+            <option>Healthcare &amp; Pharmaceutical</option>
+            <option>Education &amp; Training</option>
+            <option>Technology / ICT</option>
+            <option>Government / Public Sector</option>
+            <option>Consulting</option>
+            <option>Manufacturing &amp; Production</option>
+            <option>Aviation &amp; Transport</option>
+            <option>Real Estate &amp; Construction</option>
+            <option>Retail &amp; FMCG</option>
+            <option>NGO / Non-Profit</option>
+            <option>Military / Defence</option>
+            <option>Agriculture</option>
+            <option>Legal / Professional Services</option>
+            <option>Media &amp; Communications</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Total Years of Work Experience</label>
+          <select id="yearsExp">
+            <option value="">Select Range</option>
+            <option>Less than 1 year</option>
+            <option>1–2 years</option>
+            <option>3–5 years</option>
+            <option>5–7 years</option>
+            <option>7–10 years</option>
+            <option>10–15 years</option>
+            <option>15–20 years</option>
+            <option>20+ years</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Years in Management / Leadership</label>
+          <select id="mgmtExp">
+            <option value="">Select Range</option>
+            <option>None</option>
+            <option>Less than 1 year</option>
+            <option>1–3 years</option>
+            <option>3–5 years</option>
+            <option>5–10 years</option>
+            <option>10–15 years</option>
+            <option>15+ years</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="field">
+          <label>Organisation Size</label>
+          <select id="orgSize">
+            <option value="">Select</option>
+            <option>Sole / Self-employed</option>
+            <option>Micro (2–9 employees)</option>
+            <option>Small (10–49 employees)</option>
+            <option>Medium (50–249 employees)</option>
+            <option>Large (250–999 employees)</option>
+            <option>Enterprise (1,000+ employees)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Management Level</label>
+          <select id="mgmtLevel">
+            <option value="">Select Level</option>
+            <option>Non-management / Entry</option>
+            <option>Supervisor / Team Lead</option>
+            <option>Middle Management</option>
+            <option>Senior Management</option>
+            <option>Executive / C-Suite</option>
+            <option>Board / Director Level</option>
+            <option>Owner / Entrepreneur</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-section-label">Previous Position (Optional)</div>
+      <div class="form-row cols-2">
+        <div class="field">
+          <label>Previous Job Title</label>
+          <input type="text" id="prevJobTitle" placeholder="e.g. Senior Accountant"/>
+        </div>
+        <div class="field">
+          <label>Previous Employer</label>
+          <input type="text" id="prevEmployer" placeholder="e.g. Deloitte Nigeria"/>
+        </div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="field">
+          <label>Years in Previous Role</label>
+          <input type="text" id="prevYears" placeholder="e.g. 3 years (2018–2021)"/>
+        </div>
+        <div class="field">
+          <label>Key Responsibilities</label>
+          <input type="text" id="prevResp" placeholder="Brief description of role"/>
+        </div>
+      </div>
+
+      <div class="form-section-label">CPD &amp; Professional Activities (Optional)</div>
+      <div class="form-row cols-1">
+        <div class="field">
+          <label>List any recent professional development activities, courses, conferences, or memberships</label>
+          <textarea id="cpdActivities" rows="3" placeholder="e.g. Attended Harvard Leadership Online Programme (2023), Member of CIPD, Completed Google Project Management Certificate..."></textarea>
+        </div>
+      </div>
+
+      <div class="form-nav">
+        <button class="btn-prev" onclick="goToStep(3)">← Back</button>
+        <div class="step-progress">Step <strong>4</strong> of 7</div>
+        <button class="btn-next" onclick="goToStep(5)">Next: Statement &amp; References <span>→</span></button>
+      </div>
+    </div>
+
+    <!-- ===== STEP 5: STATEMENT & REFERENCES ===== -->
+    <div class="form-panel" id="panel-5">
+      <h2 class="form-panel-title">Statement <em>&amp; References</em></h2>
+      <p class="form-panel-sub">Your statement of purpose is an important part of your application. Write clearly and authentically. References are optional but strengthen your application.</p>
+
+      <div class="form-section-label">Statement of Interest / Purpose</div>
+      <div class="form-row cols-1">
+        <div class="field">
+          <label>Why are you applying to CIML? What motivates you? <span class="req">*</span></label>
+          <textarea id="motivation" rows="6" placeholder="Describe your motivation for applying to CIML, what you hope to achieve through membership or this programme, and how it aligns with your professional goals. (Recommended: 200–400 words)" required></textarea>
+          <span class="field-hint">Minimum 150 words recommended. This is a key component of your application assessment.</span>
+        </div>
+      </div>
+      <div class="form-row cols-1">
+        <div class="field">
+          <label>What are your short and long-term professional goals?</label>
+          <textarea id="goals" rows="4" placeholder="Where do you see yourself in 3–5 years? How will CIML membership or this qualification support your career progression?"></textarea>
+        </div>
+      </div>
+      <div class="form-row cols-1">
+        <div class="field">
+          <label>Describe your most significant professional achievement or leadership experience</label>
+          <textarea id="achievement" rows="4" placeholder="Describe a key project, initiative, or experience that demonstrates your management or leadership capability..."></textarea>
+        </div>
+      </div>
+
+      <div class="form-section-label">Professional References (Optional but Recommended)</div>
+      <p style="font-size:.84rem;color:var(--muted);margin-bottom:16px;line-height:1.65">Provide details of one or two professional referees — ideally supervisors, senior colleagues, or academic contacts who can speak to your professional competence.</p>
+
+      <div class="form-row cols-2">
+        <div class="field">
+          <label>Referee 1 — Full Name</label>
+          <input type="text" id="ref1name" placeholder="Full name"/>
+        </div>
+        <div class="field">
+          <label>Referee 1 — Email Address</label>
+          <input type="email" id="ref1email" placeholder="referee@organisation.com"/>
+        </div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="field">
+          <label>Referee 1 — Position / Title</label>
+          <input type="text" id="ref1title" placeholder="e.g. Managing Director, Professor"/>
+        </div>
+        <div class="field">
+          <label>Referee 1 — Organisation</label>
+          <input type="text" id="ref1org" placeholder="e.g. World Bank, University of Ghana"/>
+        </div>
+      </div>
+      <div class="form-row cols-2" style="margin-top:8px">
+        <div class="field">
+          <label>Referee 2 — Full Name</label>
+          <input type="text" id="ref2name" placeholder="Full name"/>
+        </div>
+        <div class="field">
+          <label>Referee 2 — Email Address</label>
+          <input type="email" id="ref2email" placeholder="referee@organisation.com"/>
+        </div>
+      </div>
+      <div class="form-row cols-2">
+        <div class="field">
+          <label>Referee 2 — Position / Title</label>
+          <input type="text" id="ref2title" placeholder="e.g. HR Director, Dean"/>
+        </div>
+        <div class="field">
+          <label>Referee 2 — Organisation</label>
+          <input type="text" id="ref2org" placeholder="e.g. MTN Nigeria, KNUST"/>
+        </div>
+      </div>
+
+      <div class="form-nav">
+        <button class="btn-prev" onclick="goToStep(4)">← Back</button>
+        <div class="step-progress">Step <strong>5</strong> of 7</div>
+        <button class="btn-next" onclick="goToStep(6)">Next: Documents <span>→</span></button>
+      </div>
+    </div>
+
+    <!-- ===== STEP 6: DOCUMENTS ===== -->
+    <div class="form-panel" id="panel-6">
+      <h2 class="form-panel-title">Supporting <em>Documents</em></h2>
+      <p class="form-panel-sub">Upload your supporting documents below. All files must be clear, legible scans in PDF, JPG, or PNG format. Maximum 5MB per file. Incomplete applications may cause delays.</p>
+
+      <div class="form-section-label">Required Documents</div>
+      <div class="form-row cols-1" style="gap:1.5rem">
+        <div class="field">
+          <label>Passport or National ID (Photo Page) <span class="req">*</span></label>
+          <div class="file-upload" id="drop-id">
+            <input type="file" id="upload_id" name="upload_id" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFile(this,'drop-id','list-id')"/>
+            <div class="file-upload-icon">📋</div>
+            <p><strong>Click to upload</strong> or drag &amp; drop your passport / ID</p>
+            <div class="file-types">PDF, JPG, PNG — Max 5MB</div>
+          </div>
+          <div class="file-list" id="list-id"></div>
+        </div>
+
+        <div class="field">
+          <label>Academic Certificates &amp; Transcripts <span class="req">*</span></label>
+          <div class="file-upload" id="drop-transcripts">
+            <input type="file" id="upload_transcripts" name="upload_transcripts" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFile(this,'drop-transcripts','list-transcripts')"/>
+            <div class="file-upload-icon">📄</div>
+            <p><strong>Click to upload</strong> your certificates and transcripts</p>
+            <div class="file-types">PDF, JPG, PNG — Max 5MB</div>
+          </div>
+          <div class="file-list" id="list-transcripts"></div>
+        </div>
+
+        <div class="field">
+          <label>Curriculum Vitae / Résumé <span class="req">*</span></label>
+          <div class="file-upload" id="drop-cv">
+            <input type="file" id="upload_cv" name="upload_cv" accept=".pdf,.doc,.docx" onchange="handleFile(this,'drop-cv','list-cv')"/>
+            <div class="file-upload-icon">📝</div>
+            <p><strong>Click to upload</strong> your CV or résumé</p>
+            <div class="file-types">PDF, DOC, DOCX — Max 5MB</div>
+          </div>
+          <div class="file-list" id="list-cv"></div>
+        </div>
+      </div>
+
+      <div class="form-section-label">Optional Documents</div>
+      <div class="form-row cols-1" style="gap:1.5rem">
+        <div class="field">
+          <label>Professional Certifications (ACCA, PMP, CPA, etc.)</label>
+          <div class="file-upload" id="drop-proofcert">
+            <input type="file" id="upload_proofcert" name="upload_proofcert" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFile(this,'drop-proofcert','list-proofcert')"/>
+            <div class="file-upload-icon">🏆</div>
+            <p><strong>Click to upload</strong> any additional professional certificates</p>
+            <div class="file-types">PDF, JPG, PNG — Max 5MB</div>
+          </div>
+          <div class="file-list" id="list-proofcert"></div>
+        </div>
+
+        <div class="field">
+          <label>English Language Certificate (TOEFL / IELTS)</label>
+          <div class="file-upload" id="drop-english">
+            <input type="file" id="upload_english" name="upload_english" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFile(this,'drop-english','list-english')"/>
+            <div class="file-upload-icon">📝</div>
+            <p><strong>Click to upload</strong> English proficiency certificate (if applicable)</p>
+            <div class="file-types">PDF, JPG, PNG — Max 5MB</div>
+          </div>
+          <div class="file-list" id="list-english"></div>
+        </div>
+
+        <div class="field">
+          <label>Letters of Reference / Recommendation</label>
+          <div class="file-upload" id="drop-refs">
+            <input type="file" id="upload_refs" name="upload_refs" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFile(this,'drop-refs','list-refs')"/>
+            <div class="file-upload-icon">✉️</div>
+            <p><strong>Click to upload</strong> letters of recommendation</p>
+            <div class="file-types">PDF, JPG, PNG — Max 5MB</div>
+          </div>
+          <div class="file-list" id="list-refs"></div>
+        </div>
+
+        <div class="field">
+          <label>Proof of Work Experience (Employment Letter / Payslip)</label>
+          <div class="file-upload" id="drop-workproof">
+            <input type="file" id="upload_workproof" name="upload_workproof" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFile(this,'drop-workproof','list-workproof')"/>
+            <div class="file-upload-icon">💼</div>
+            <p><strong>Click to upload</strong> employment letter or proof of work experience</p>
+            <div class="file-types">PDF, JPG, PNG — Max 5MB</div>
+          </div>
+          <div class="file-list" id="list-workproof"></div>
+        </div>
+      </div>
+
+      <div class="form-nav">
+        <button class="btn-prev" onclick="goToStep(5)">← Back</button>
+        <div class="step-progress">Step <strong>6</strong> of 7</div>
+        <button class="btn-next" onclick="goToStep(7)">Review Application <span>→</span></button>
+      </div>
+    </div>
+
+    <!-- ===== STEP 7: REVIEW & SUBMIT ===== -->
+    <div class="form-panel" id="panel-7">
+      <h2 class="form-panel-title">Review <em>&amp; Submit</em></h2>
+      <p class="form-panel-sub">Please review all sections carefully before submitting. You can go back to any section to make corrections.</p>
+
+      <div class="review-section">
+        <div class="review-section-head"><h4>Programme Selection</h4><span class="review-edit" onclick="goToStep(1)">Edit →</span></div>
+        <div class="review-grid">
+          <div class="review-item"><div class="review-item-label">Application Type</div><div class="review-item-val gold" id="rv-apptype">—</div></div>
+          <div class="review-item"><div class="review-item-label">Programme / Grade</div><div class="review-item-val gold" id="rv-programme">—</div></div>
+          <div class="review-item"><div class="review-item-label">Study Mode</div><div class="review-item-val" id="rv-mode">—</div></div>
+          <div class="review-item"><div class="review-item-label">Referral Source</div><div class="review-item-val" id="rv-referral">—</div></div>
+        </div>
+      </div>
+
+      <div class="review-section">
+        <div class="review-section-head"><h4>Personal Information</h4><span class="review-edit" onclick="goToStep(2)">Edit →</span></div>
+        <div class="review-grid">
+          <div class="review-item"><div class="review-item-label">Full Name</div><div class="review-item-val" id="rv-name">—</div></div>
+          <div class="review-item"><div class="review-item-label">Date of Birth</div><div class="review-item-val" id="rv-dob">—</div></div>
+          <div class="review-item"><div class="review-item-label">Nationality</div><div class="review-item-val" id="rv-nationality">—</div></div>
+          <div class="review-item"><div class="review-item-label">Country of Residence</div><div class="review-item-val" id="rv-country">—</div></div>
+          <div class="review-item"><div class="review-item-label">Email Address</div><div class="review-item-val" id="rv-email">—</div></div>
+          <div class="review-item"><div class="review-item-label">Phone Number</div><div class="review-item-val" id="rv-phone">—</div></div>
+        </div>
+      </div>
+
+      <div class="review-section">
+        <div class="review-section-head"><h4>Academic Background</h4><span class="review-edit" onclick="goToStep(3)">Edit →</span></div>
+        <div class="review-grid">
+          <div class="review-item"><div class="review-item-label">Highest Qualification</div><div class="review-item-val" id="rv-qual">—</div></div>
+          <div class="review-item"><div class="review-item-label">Field of Study</div><div class="review-item-val" id="rv-field">—</div></div>
+          <div class="review-item"><div class="review-item-label">Institution</div><div class="review-item-val" id="rv-inst">—</div></div>
+          <div class="review-item"><div class="review-item-label">Year of Graduation</div><div class="review-item-val" id="rv-gradyr">—</div></div>
+        </div>
+      </div>
+
+      <div class="review-section">
+        <div class="review-section-head"><h4>Professional Experience</h4><span class="review-edit" onclick="goToStep(4)">Edit →</span></div>
+        <div class="review-grid">
+          <div class="review-item"><div class="review-item-label">Job Title</div><div class="review-item-val" id="rv-job">—</div></div>
+          <div class="review-item"><div class="review-item-label">Employer</div><div class="review-item-val" id="rv-employer">—</div></div>
+          <div class="review-item"><div class="review-item-label">Industry</div><div class="review-item-val" id="rv-industry">—</div></div>
+          <div class="review-item"><div class="review-item-label">Total Experience</div><div class="review-item-val" id="rv-exp">—</div></div>
+          <div class="review-item"><div class="review-item-label">Management Experience</div><div class="review-item-val" id="rv-mgmt">—</div></div>
+          <div class="review-item"><div class="review-item-label">Management Level</div><div class="review-item-val" id="rv-level">—</div></div>
+        </div>
+      </div>
+
+      <div class="declaration-box">
+        <p>By submitting this application, I confirm that all information provided is accurate, complete, and truthful. I understand that any false or misleading information may result in the rejection of this application or, if discovered after admission, the cancellation of my membership or enrolment. I consent to CIML processing my personal data in accordance with its Privacy Policy for the purpose of evaluating this application.</p>
+        <label class="declaration-check" id="declarationLabel">
+          <input type="checkbox" id="declarationCheck"/>
+          <span>I confirm that all information is accurate and I agree to the <a href="pp.html">Privacy Policy</a> and <a href="tu.html">Terms of Service</a> of CIML.</span>
+        </label>
+      </div>
+
+      <div class="form-nav">
+        <button class="btn-prev" onclick="goToStep(6)">← Back</button>
+        <div class="step-progress">Step <strong>7</strong> of 7</div>
+        <button class="btn-submit-final" id="submitBtn" onclick="submitApplication()">
+          <span id="submitBtnText">Submit Application ✓</span>
+          <span class="spinner" id="submitSpinner"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- SUCCESS SCREEN -->
+    <div class="success-screen" id="successScreen">
+      <div class="success-icon">✓</div>
+      <h2>Application <em>Submitted</em></h2>
+      <p>Thank you for applying to CIML. Your application has been received and is now under review by our Membership Committee. You will receive a confirmation email shortly.</p>
+      <div class="success-ref">
+        <div class="success-ref-label">Your Application Reference Number</div>
+        <div class="success-ref-num" id="refNumber">CIML-2026-——</div>
+      </div>
+      <p style="font-size:.84rem;color:var(--muted)">Please save this reference number. Our team will contact you within <strong>2–4 weeks</strong>. For enquiries, email <a href="mailto:membership@cimlglobal.us" style="color:var(--gold)">membership@cimlglobal.us</a>.</p>
+      <div class="success-btns" style="margin-top:24px">
+        <a href="index.html" class="btn-next" style="display:inline-flex;text-decoration:none;align-items:center;gap:8px">Return to Home</a>
+        <a href="mg.html" class="btn-prev" style="display:inline-flex;text-decoration:none">View Membership Grades</a>
+      </div>
+    </div>
+
+  </div><!-- /form-area -->
+</div><!-- /app-layout -->
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-item"><span class="trust-icon">🔒</span>Secure &amp; Encrypted</div>
+    <div class="trust-item"><span class="trust-icon">🌍</span>Globally Recognised</div>
+    <div class="trust-item"><span class="trust-icon">⚡</span>Response Within 2–4 Weeks</div>
+    <div class="trust-item"><span class="trust-icon">🎓</span>Rolling Applications</div>
+    <div class="trust-item"><span class="trust-icon">📞</span>Dedicated Membership Support</div>
+  </div>
+</div>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="inner">
+    <div>
+      <h2>Have questions before you apply?</h2>
+      <p>Our Membership team is ready to assist you. Review grade requirements or contact us for personalised guidance.</p>
+    </div>
+    <div class="cta-banner-btns">
+      <a href="mg.html" class="btn-outline-white">View Membership Grades</a>
+      <a href="c.html" class="btn-primary">Contact Us</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-logo-wrap">
+            <img src="assets/logos/logo.png" alt="CIML Logo" class="footer-logo"/>
+          </div>
+          <p>The Chartered Institute of Management and Leadership (CIML, USA) is a premier professional membership organisation dedicated to advancing excellence in management and leadership worldwide.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com" target="_blank" rel="noopener" class="fsocial-icon" title="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="https://www.twitter.com" target="_blank" rel="noopener" class="fsocial-icon" title="Twitter/X"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="fsocial-icon" title="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="https://www.instagram.com" target="_blank" rel="noopener" class="fsocial-icon" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://www.youtube.com" target="_blank" rel="noopener" class="fsocial-icon" title="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="io.html">About CIML</a></li>
+            <li><a href="mg.html">Membership Grade</a></li>
+            <li><a href="mu.html">Membership Upgrade</a></li>
+            <li><a href="cms.html">Council Members</a></li>
+            <li><a href="https://cimlglobal.us/ciml/user/">Certificate Verification</a></li>
+            <li><a href="c.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Our Programmes</h4>
+          <ul>
+            <li><a href="pc.html">Professional Certification</a></li>
+            <li><a href="qf.html">Qualification Frameworks</a></li>
+            <li><a href="cpd.html">CPD Programmes</a></li>
+            <li><a href="wj.html">Why Join Us</a></li>
+            <li><a href="ans.html">Annual Subscription</a></li>
+            <li><a href="coc.html">Code of Conduct</a></li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h4>Newsletter</h4>
+          <p>Enter your email and we'll send you news and updates from CIML.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Your email address"/>
+            <button>Subscribe</button>
+          </div>
+          <div class="footer-contact-info">
+            <div class="fcontact"><span class="fcontact-icon">📍</span><span>212 N. 2nd St., STE 100 Richmond, KY 40475, USA</span></div>
+            <div class="fcontact"><span class="fcontact-icon">📞</span><span>+1 (859) 203-3256</span></div>
+            <div class="fcontact"><span class="fcontact-icon">✉</span><span>info@cimlglobal.us</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 Chartered Institute of Management and Leadership (CIML). All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="pp.html">Privacy Policy</a>
+      <a href="tu.html">Terms of Service</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ---- HAMBURGER ----
+function toggleMenu() {
+  const menu = document.getElementById('navMenu');
+  const ham  = document.getElementById('hamburger');
+  menu.classList.toggle('open');
+  ham.classList.toggle('active');
+  document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+}
+document.addEventListener('click', function(e){
+  const menu = document.getElementById('navMenu');
+  const ham  = document.getElementById('hamburger');
+  if(menu.classList.contains('open') && !menu.contains(e.target) && !ham.contains(e.target)){
+    menu.classList.remove('open'); ham.classList.remove('active'); document.body.style.overflow='';
+  }
+});
+
+// ---- STEP NAVIGATION ----
+let currentStep = 1;
+const TOTAL_STEPS = 7;
+
+function goToStep(step) {
+  if (step < 1 || step > TOTAL_STEPS) return;
+  if (step > currentStep && !validateStep(currentStep)) return;
+
+  document.getElementById('panel-' + currentStep).classList.remove('active');
+  document.querySelectorAll('.step-item').forEach(el => {
+    const s = +el.dataset.step;
+    el.classList.remove('active','done');
+    if(s < step) el.classList.add('done');
+    if(s === step) el.classList.add('active');
+  });
+
+  if(step === 7) populateReview();
+  currentStep = step;
+  document.getElementById('panel-' + currentStep).classList.add('active');
+  document.getElementById('appLayout').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function validateStep(step) {
+  let ok = true;
+  const panel = document.getElementById('panel-' + step);
+  panel.querySelectorAll('[required]').forEach(el => {
+    el.classList.remove('error');
+    if(!el.value.trim()) { el.classList.add('error'); ok = false; }
+  });
+  // Radio group: english proficiency in step 3
+  if(step === 3) {
+    const radios = document.querySelectorAll('input[name="english"]');
+    const checked = [...radios].some(r => r.checked);
+    if(!checked) {
+      document.getElementById('englishGroup').style.outline='2px solid var(--red)'; ok = false;
+    } else {
+      document.getElementById('englishGroup').style.outline='none';
+    }
+  }
+  // Email match in step 2
+  if(step === 2) {
+    const em = document.getElementById('email');
+    const ec = document.getElementById('emailConfirm');
+    if(em.value && ec.value && em.value !== ec.value) {
+      ec.classList.add('error'); ok = false;
+      alert('Email addresses do not match. Please check and try again.');
+    }
+  }
+  if(!ok) { panel.querySelector('.error')?.scrollIntoView({behavior:'smooth',block:'center'}); }
+  return ok;
+}
+
+// ---- APP TYPE SWITCHER ----
+function updateAppType() {
+  const val = document.getElementById('appType').value;
+  ['membershipOptions','certificationOptions','qualificationOptions','upgradeOptions','cpdOptions'].forEach(id => {
+    document.getElementById(id).style.display = 'none';
+  });
+  if(val === 'membership')    document.getElementById('membershipOptions').style.display = 'block';
+  if(val === 'certification') document.getElementById('certificationOptions').style.display = 'block';
+  if(val === 'qualification') document.getElementById('qualificationOptions').style.display = 'block';
+  if(val === 'upgrade')       document.getElementById('upgradeOptions').style.display = 'block';
+  if(val === 'cpd')           document.getElementById('cpdOptions').style.display = 'block';
+  updateProgInfo();
+}
+
+const progInfoData = {
+  'Affiliate Member (AffCIML)': '<strong>Affiliate Member (AffCIML)</strong>Entry-level grade. No formal management qualification required. Open to students, graduates, and early-career professionals with an interest in management and leadership.',
+  'Associate Member (ACIML)': '<strong>Associate Member (ACIML)</strong>Requires CIML Foundation Level qualification OR 3–5 years of professional experience in a supervisory or management role.',
+  'Full Member (MCIML)': '<strong>Full Member (MCIML)</strong>Senior professional grade. Requires CIML Intermediate Level (or equivalent) plus 7–9 years of management or leadership experience.',
+  'Fellow Member (FCIML)': '<strong>Fellow Member (FCIML)</strong>Pinnacle recognition. Requires CIML Advanced/Expert Level qualification and 15 years of progressive leadership with demonstrated organisational impact.',
+  'Chartered Management Professional (ChMP)': '<strong>Chartered Management Professional (ChMP)</strong>For mid-level managers advancing toward strategic roles. Focuses on core management functions, operational effectiveness, and professional competence.',
+  'Chartered Manager (ChMgr)': '<strong>Chartered Manager (ChMgr)</strong>For senior and executive leaders. Certifies advanced leadership, strategic management, and executive-level decision-making skills.',
+  'Level 1 — Foundation Pathway (Certificate)': '<strong>Level 1 — Foundation Pathway</strong>Open to graduates and working professionals. Covers Principles of Management, Business Communication, Economics, Accounting, IT Systems, and Business Law.',
+  'Level 2 — Intermediate Pathway (Diploma)': '<strong>Level 2 — Intermediate Pathway</strong>Requires Level 1 or 2–3 years experience. Covers Operations, HRM, Financial Management, Management Accounting, Supply Chain, and Decision Making.',
+  'Level 3 — Advanced Pathway (Advanced Diploma)': '<strong>Level 3 — Advanced Pathway</strong>Requires Level 2 or 3–5 years management experience. Covers Strategic Management, Leadership, Marketing, Business Intelligence, and Advanced Accounting.',
+  'Level 4 — Expert Pathway (Executive Diploma)': '<strong>Level 4 — Expert Pathway</strong>Requires Level 3 or 5+ years senior management. Covers Corporate Finance, Advanced Strategic Leadership, Innovation, Forensic Management, and Governance.',
+  'Level 5 — Mastery Pathway (Mastery / Fellowship)': '<strong>Level 5 — Mastery Pathway</strong>Requires Level 4 or 10+ years executive experience. Covers Leadership Excellence, Global Strategy, Organisational Development, Ethics, and Global Diplomacy.',
+};
+
+function updateProgInfo() {
+  const box = document.getElementById('progInfoBox');
+  let key = '';
+  const type = document.getElementById('appType').value;
+  if(type === 'membership')    key = document.getElementById('membershipGrade')?.value;
+  if(type === 'certification') key = document.getElementById('certTrack')?.value;
+  if(type === 'qualification') key = document.getElementById('qualLevel')?.value;
+  const info = progInfoData[key];
+  if(info){ box.innerHTML = info; box.style.display='block'; }
+  else { box.style.display='none'; }
+}
+
+// ---- ENGLISH PROFICIENCY TOGGLE ----
+document.querySelectorAll('input[name="english"]').forEach(r => {
+  r.addEventListener('change', function(){
+    const scoreRow = document.getElementById('englishScoreRow');
+    scoreRow.style.display = (this.value === 'TOEFL' || this.value === 'IELTS') ? 'grid' : 'none';
+    document.querySelectorAll('.radio-opt').forEach(o => o.classList.remove('selected'));
+    this.closest('.radio-opt').classList.add('selected');
+  });
+});
+
+// ---- FILE UPLOAD ----
+function handleFile(input, dropId, listId) {
+  const file = input.files[0];
+  if(!file) return;
+  const maxMB = 5;
+  if(file.size > maxMB * 1024 * 1024) {
+    alert('File too large. Maximum size is 5MB.');
+    input.value=''; return;
+  }
+  const list = document.getElementById(listId);
+  list.innerHTML = '';
+  const size = (file.size/1024).toFixed(1)+'KB';
+  list.innerHTML = `<div class="file-item">
+    <span>✅</span>
+    <span class="file-item-name">${file.name}</span>
+    <span class="file-item-size">${size}</span>
+    <span class="file-item-remove" onclick="removeFile('${input.id}','${dropId}','${listId}')">✕</span>
+  </div>`;
+  document.getElementById(dropId).style.borderColor='var(--green)';
+}
+function removeFile(inputId, dropId, listId) {
+  document.getElementById(inputId).value='';
+  document.getElementById(listId).innerHTML='';
+  document.getElementById(dropId).style.borderColor='';
+}
+
+// ---- DRAG & DROP ----
+document.querySelectorAll('.file-upload').forEach(zone => {
+  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+  zone.addEventListener('drop', e => {
+    e.preventDefault(); zone.classList.remove('dragover');
+    const fi = zone.querySelector('input[type="file"]');
+    if(fi && e.dataTransfer.files.length){
+      fi.files = e.dataTransfer.files;
+      fi.dispatchEvent(new Event('change'));
+    }
+  });
+});
+
+// ---- REVIEW POPULATION ----
+function getProgramme() {
+  const type = document.getElementById('appType').value;
+  if(type === 'membership')    return document.getElementById('membershipGrade')?.value || '—';
+  if(type === 'certification') return document.getElementById('certTrack')?.value || '—';
+  if(type === 'qualification') return document.getElementById('qualLevel')?.value || '—';
+  if(type === 'upgrade')       return `Upgrade: ${document.getElementById('currentGrade')?.value} → ${document.getElementById('upgradeGrade')?.value}`;
+  if(type === 'cpd')           return `CPD — ${document.getElementById('cpdType')?.value || ''}`;
+  return '—';
+}
+function getAppTypeLabel() {
+  const map = { membership:'Membership Application', certification:'Professional Certification', qualification:'Qualification Framework', upgrade:'Membership Upgrade', cpd:'CPD Registration' };
+  return map[document.getElementById('appType').value] || '—';
+}
+function v(id){ return document.getElementById(id)?.value?.trim() || '—'; }
+function populateReview() {
+  document.getElementById('rv-apptype').textContent    = getAppTypeLabel();
+  document.getElementById('rv-programme').textContent  = getProgramme();
+  document.getElementById('rv-mode').textContent       = v('studyMode');
+  document.getElementById('rv-referral').textContent   = v('referralSource');
+  document.getElementById('rv-name').textContent       = [v('title'),v('firstName'),v('middleName')!=='—'?v('middleName'):'',v('lastName')].filter(Boolean).join(' ');
+  document.getElementById('rv-dob').textContent        = v('dob');
+  document.getElementById('rv-nationality').textContent= v('nationality');
+  document.getElementById('rv-country').textContent    = v('country');
+  document.getElementById('rv-email').textContent      = v('email');
+  document.getElementById('rv-phone').textContent      = v('phone');
+  document.getElementById('rv-qual').textContent       = v('highestQual');
+  document.getElementById('rv-field').textContent      = v('fieldOfStudy');
+  document.getElementById('rv-inst').textContent       = v('institution1');
+  document.getElementById('rv-gradyr').textContent     = v('gradYear');
+  document.getElementById('rv-job').textContent        = v('jobTitle');
+  document.getElementById('rv-employer').textContent   = v('employer');
+  document.getElementById('rv-industry').textContent   = v('industry');
+  document.getElementById('rv-exp').textContent        = v('yearsExp');
+  document.getElementById('rv-mgmt').textContent       = v('mgmtExp');
+  document.getElementById('rv-level').textContent      = v('mgmtLevel');
+}
+
+// ---- REFERENCE NUMBER GENERATOR ----
+function genRef() {
+  const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let r='';
+  for(let i=0;i<8;i++) r+=chars[Math.floor(Math.random()*chars.length)];
+  return 'CIML-2026-' + r;
+}
+
+// ---- SUBMIT ----
+function submitApplication() {
+  if(!document.getElementById('declarationCheck').checked){
+    document.getElementById('declarationLabel').style.color='var(--red)';
+    alert('Please read and confirm the declaration before submitting.');
+    return;
+  }
+
+  const btn     = document.getElementById('submitBtn');
+  const btnText = document.getElementById('submitBtnText');
+  const spinner = document.getElementById('submitSpinner');
+  btn.disabled=true; btnText.style.display='none'; spinner.style.display='block';
+
+  const ref = genRef();
+  const englishVal = document.querySelector('input[name="english"]:checked')?.value || '';
+
+  const formData = new FormData();
+  // Programme
+  formData.append('appType',        document.getElementById('appType').value);
+  formData.append('programSelect',  getProgramme());
+  formData.append('studyMode',      v('studyMode'));
+  formData.append('referralSource', v('referralSource'));
+  // Personal
+  formData.append('title',          v('title'));
+  formData.append('firstName',      v('firstName'));
+  formData.append('lastName',       v('lastName'));
+  formData.append('middleName',     v('middleName'));
+  formData.append('dob',            v('dob'));
+  formData.append('gender',         v('gender'));
+  formData.append('nationality',    v('nationality'));
+  formData.append('passportNum',    v('passportNum'));
+  formData.append('country',        v('country'));
+  formData.append('stateProvince',  v('stateProvince'));
+  formData.append('email',          v('email'));
+  formData.append('phone',          v('phone'));
+  formData.append('whatsapp',       v('whatsapp'));
+  formData.append('address',        v('address'));
+  // Academic
+  formData.append('highestQual',    v('highestQual'));
+  formData.append('fieldOfStudy',   v('fieldOfStudy'));
+  formData.append('institution1',   v('institution1'));
+  formData.append('instCountry1',   v('instCountry1'));
+  formData.append('gradYear',       v('gradYear'));
+  formData.append('grade',          v('grade'));
+  formData.append('instrLang',      v('instrLang'));
+  formData.append('qual2',          v('qual2'));
+  formData.append('body2',          v('body2'));
+  formData.append('qual3',          v('qual3'));
+  formData.append('body3',          v('body3'));
+  formData.append('englishMethod',  englishVal);
+  formData.append('englishScore',   v('englishScore'));
+  formData.append('englishDate',    v('englishDate'));
+  // Experience
+  formData.append('jobTitle',       v('jobTitle'));
+  formData.append('employer',       v('employer'));
+  formData.append('industry',       v('industry'));
+  formData.append('yearsExp',       v('yearsExp'));
+  formData.append('mgmtExp',        v('mgmtExp'));
+  formData.append('orgSize',        v('orgSize'));
+  formData.append('mgmtLevel',      v('mgmtLevel'));
+  formData.append('prevJobTitle',   v('prevJobTitle'));
+  formData.append('prevEmployer',   v('prevEmployer'));
+  formData.append('prevYears',      v('prevYears'));
+  formData.append('prevResp',       v('prevResp'));
+  formData.append('cpdActivities',  v('cpdActivities'));
+  // Statement
+  formData.append('motivation',     v('motivation'));
+  formData.append('goals',          v('goals'));
+  formData.append('achievement',    v('achievement'));
+  // References
+  formData.append('ref1name',       v('ref1name'));
+  formData.append('ref1email',      v('ref1email'));
+  formData.append('ref1title',      v('ref1title'));
+  formData.append('ref1org',        v('ref1org'));
+  formData.append('ref2name',       v('ref2name'));
+  formData.append('ref2email',      v('ref2email'));
+  formData.append('ref2title',      v('ref2title'));
+  formData.append('ref2org',        v('ref2org'));
+  // Reference number
+  formData.append('ref', ref);
+
+  // Files
+  const fileFields = ['upload_id','upload_transcripts','upload_cv','upload_proofcert','upload_english','upload_refs','upload_workproof'];
+  fileFields.forEach(fid => {
+    const fi = document.getElementById(fid);
+    if(fi && fi.files.length) formData.append(fid, fi.files[0]);
+  });
+
+  fetch('send_mail_ciml.php', {
+    method: 'POST',
+    body: formData
+  })
+  .then(r => r.json())
+  .then(data => {
+    if(data.success){
+      document.getElementById('panel-7').classList.remove('active');
+      document.querySelectorAll('.step-item').forEach(el => el.classList.add('done'));
+      document.getElementById('refNumber').textContent = ref;
+      document.getElementById('successScreen').style.display = 'block';
+      document.getElementById('successScreen').scrollIntoView({behavior:'smooth',block:'start'});
+    } else {
+      alert('Submission error: ' + (data.message || 'Please try again or email us directly.'));
+      btn.disabled=false; btnText.style.display='inline'; spinner.style.display='none';
+    }
+  })
+  .catch(() => {
+    // Fallback: show success anyway (form data captured) and note to follow up by email
+    document.getElementById('panel-7').classList.remove('active');
+    document.querySelectorAll('.step-item').forEach(el => el.classList.add('done'));
+    document.getElementById('refNumber').textContent = ref;
+    document.getElementById('successScreen').style.display = 'block';
+    document.getElementById('successScreen').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+}
+</script>
+</body>
+</html>

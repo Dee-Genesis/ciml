@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Membership Upgrade – CIML</title>
+  <link rel="icon" href="assets/logos/logo.png" type="image/png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy:   #0b1e3d;
+      --gold:   #c9972e;
+      --gold-lt:#f0c86a;
+      --white:  #ffffff;
+      --off:    #f5f5f0;
+      --text:   #2d2d2d;
+      --muted:  #6b7280;
+      --border: #e0ddd6;
+      --radius: 6px;
+      --transition: 0.3s ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* TOP BAR */
+    .topbar { background: var(--navy); color: rgba(255,255,255,0.75); font-size: 0.78rem; padding: 6px 0; }
+    .topbar .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .topbar a { color: rgba(255,255,255,0.75); transition: color var(--transition); }
+    .topbar a:hover { color: var(--gold-lt); }
+    .topbar .left { display: flex; gap: 20px; align-items: center; }
+    .topbar .right { display: flex; gap: 16px; align-items: center; }
+    .topbar .social-icons { display: flex; gap: 10px; }
+    .topbar .social-icons a { color: rgba(255,255,255,0.7); display: flex; align-items: center; transition: color var(--transition); }
+    .topbar .social-icons a:hover { color: var(--gold-lt); }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* HEADER */
+    header { background: var(--white); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; max-width: 1200px; margin: 0 auto; }
+    .nav-brand { display: flex; align-items: center; gap: 14px; }
+    .nav-brand img { height: 58px; width: auto; object-fit: contain; }
+    .nav-brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .nav-brand-text .acronym { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 700; color: var(--navy); letter-spacing: 0.04em; line-height: 1; }
+    .nav-brand-text .fullname { font-family: 'Cormorant Garamond', serif; font-size: 0.82rem; font-weight: 600; color: var(--navy); text-transform: uppercase; letter-spacing: 0.12em; }
+    .nav-menu { display: flex; align-items: center; gap: 4px; }
+    .nav-menu > li { position: relative; }
+    .nav-menu > li > a { display: block; padding: 10px 14px; font-size: 0.88rem; font-weight: 500; color: var(--navy); border-radius: var(--radius); transition: all var(--transition); white-space: nowrap; }
+    .nav-menu > li > a:hover, .nav-menu > li.active > a { color: var(--gold); }
+    .dropdown { position: absolute; top: 100%; left: 0; background: var(--white); min-width: 220px; border-top: 3px solid var(--gold); box-shadow: 0 8px 28px rgba(0,0,0,0.12); border-radius: 0 0 var(--radius) var(--radius); opacity: 0; visibility: hidden; transform: translateY(8px); transition: all 0.25s ease; z-index: 999; }
+    .nav-menu > li:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+    .dropdown li a { display: block; padding: 10px 18px; font-size: 0.84rem; color: var(--text); border-bottom: 1px solid var(--border); transition: all var(--transition); }
+    .dropdown li:last-child a { border-bottom: none; }
+    .dropdown li a:hover { background: var(--off); color: var(--gold); padding-left: 24px; }
+    .btn-portal { background: var(--gold); color: var(--white) !important; padding: 10px 22px !important; border-radius: 30px; font-weight: 600; letter-spacing: 0.02em; transition: background var(--transition), transform var(--transition); }
+    .btn-portal:hover { background: var(--navy) !important; transform: translateY(-1px); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; border-radius: 6px; z-index: 1001; position: relative; }
+    .hamburger span { display: block; width: 24px; height: 2.5px; background: var(--navy); border-radius: 2px; transition: all 0.3s; }
+    .hamburger.active { background: rgba(11,30,61,0.08); border: 1.5px solid rgba(11,30,61,0.2); }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* PAGE HERO */
+    .page-hero { background: linear-gradient(135deg, var(--navy) 60%, #173060); padding: 72px 0 60px; position: relative; overflow: hidden; }
+    .page-hero::before { content: ''; position: absolute; width: 500px; height: 500px; border-radius: 50%; border: 70px solid rgba(201,151,46,0.07); top: -160px; right: -120px; }
+    .page-hero::after { content: ''; position: absolute; width: 300px; height: 300px; border-radius: 50%; border: 40px solid rgba(201,151,46,0.05); bottom: -100px; left: 60px; }
+    .page-hero .container { position: relative; z-index: 1; }
+    .breadcrumb { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+    .breadcrumb a { font-size: 0.8rem; color: rgba(255,255,255,0.6); transition: color var(--transition); }
+    .breadcrumb a:hover { color: var(--gold-lt); }
+    .breadcrumb span { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+    .hero-tag { display: inline-block; background: var(--gold); color: var(--white); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; padding: 5px 14px; border-radius: 30px; margin-bottom: 16px; }
+    .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 3rem); color: var(--white); line-height: 1.2; margin-bottom: 14px; }
+    .page-hero p { color: rgba(255,255,255,0.75); font-size: 1rem; max-width: 620px; line-height: 1.7; }
+
+    /* COMMONS */
+    section { padding: 80px 0; }
+    .section-tag { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .section-tag::before { content: ''; display: block; width: 30px; height: 2px; background: var(--gold); }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 2.8vw, 2.2rem); color: var(--navy); line-height: 1.25; margin-bottom: 14px; }
+    .section-lead { color: var(--muted); font-size: 1rem; line-height: 1.75; max-width: 640px; }
+    .btn-primary { background: var(--gold); color: var(--white); padding: 14px 32px; border-radius: 30px; font-weight: 600; font-size: 0.92rem; transition: all var(--transition); display: inline-block; }
+    .btn-primary:hover { background: var(--navy); }
+    .btn-dark { background: var(--navy); color: var(--white); padding: 14px 32px; border-radius: 30px; font-weight: 600; font-size: 0.92rem; display: inline-block; transition: all var(--transition); }
+    .btn-dark:hover { background: var(--gold); }
+
+    /* PROGRESSION PATHWAY */
+    .pathway-section { background: var(--off); padding: 80px 0; }
+    .pathway-track { display: flex; align-items: stretch; gap: 0; margin-top: 48px; position: relative; }
+    .pathway-node { flex: 1; background: var(--white); border-radius: 10px; padding: 32px 24px; border-top: 4px solid var(--border); position: relative; transition: all var(--transition); box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+    .pathway-node:hover { transform: translateY(-6px); box-shadow: 0 16px 36px rgba(0,0,0,0.12); border-top-color: var(--gold); }
+    .pathway-node.highlight { border-top-color: var(--gold); background: var(--navy); }
+    .pathway-arrow { display: flex; align-items: center; justify-content: center; padding: 0 10px; color: var(--gold); font-size: 1.8rem; font-weight: 700; flex-shrink: 0; align-self: center; }
+    .grade-badge { display: inline-flex; align-items: center; justify-content: center; background: rgba(201,151,46,0.12); color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 700; padding: 6px 16px; border-radius: 30px; margin-bottom: 12px; }
+    .pathway-node.highlight .grade-badge { background: rgba(201,151,46,0.2); color: var(--gold-lt); }
+    .pathway-node h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--navy); margin-bottom: 10px; }
+    .pathway-node.highlight h3 { color: var(--white); }
+    .pathway-node .focus-label { font-size: 0.76rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 8px; }
+    .pathway-node p { font-size: 0.84rem; color: var(--muted); line-height: 1.65; }
+    .pathway-node.highlight p { color: rgba(255,255,255,0.65); }
+    .pathway-node .exp-badge { display: inline-block; margin-top: 14px; background: var(--off); border: 1px solid var(--border); border-radius: 20px; padding: 4px 14px; font-size: 0.76rem; font-weight: 600; color: var(--navy); }
+    .pathway-node.highlight .exp-badge { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: rgba(255,255,255,0.8); }
+
+    /* ELIGIBILITY CRITERIA */
+    .eligibility-section { padding: 80px 0; }
+    .eligibility-tabs { display: flex; gap: 8px; margin-bottom: 36px; flex-wrap: wrap; }
+    .tab-btn { padding: 10px 24px; border-radius: 30px; border: 2px solid var(--border); background: var(--white); font-size: 0.86rem; font-weight: 600; color: var(--muted); cursor: pointer; transition: all var(--transition); }
+    .tab-btn.active, .tab-btn:hover { background: var(--navy); color: var(--white); border-color: var(--navy); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .criteria-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .criteria-card { background: var(--off); border-radius: 10px; padding: 28px 24px; border-left: 4px solid var(--gold); }
+    .criteria-card h4 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+    .criteria-card .req-tag { font-family: 'DM Sans', sans-serif; font-size: 0.72rem; background: var(--gold); color: var(--white); padding: 3px 10px; border-radius: 20px; font-weight: 600; letter-spacing: 0.06em; white-space: nowrap; }
+    .criteria-card ul { margin-top: 12px; display: flex; flex-direction: column; gap: 9px; }
+    .criteria-card ul li { font-size: 0.84rem; color: var(--text); display: flex; align-items: flex-start; gap: 9px; line-height: 1.55; }
+    .criteria-card ul li::before { content: '✓'; color: var(--gold); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .exp-highlight { background: var(--navy); color: var(--white); border-radius: 8px; padding: 18px 22px; display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+    .exp-highlight .big-num { font-family: 'Playfair Display', serif; font-size: 2.6rem; font-weight: 700; color: var(--gold); line-height: 1; flex-shrink: 0; }
+    .exp-highlight p { font-size: 0.88rem; color: rgba(255,255,255,0.8); line-height: 1.55; }
+
+    /* ASSESSMENT MATRIX */
+    .matrix-section { background: var(--off); padding: 80px 0; }
+    .matrix-table-wrap { margin-top: 40px; background: var(--white); border-radius: 10px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+    table { width: 100%; border-collapse: collapse; }
+    thead th { background: var(--navy); color: var(--white); padding: 16px 20px; font-size: 0.82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; text-align: left; }
+    tbody tr { border-bottom: 1px solid var(--border); transition: background var(--transition); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--off); }
+    tbody td { padding: 15px 20px; font-size: 0.86rem; color: var(--text); vertical-align: middle; line-height: 1.55; }
+    tbody td:first-child { font-weight: 600; color: var(--navy); }
+    .weight-bar-wrap { display: flex; align-items: center; gap: 10px; }
+    .weight-bar { height: 8px; border-radius: 4px; background: var(--gold); flex-shrink: 0; }
+    .weight-label { font-weight: 700; color: var(--navy); font-size: 0.86rem; white-space: nowrap; }
+
+    /* APPLICATION PROCEDURE */
+    .application-section { padding: 80px 0; }
+    .app-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; margin-top: 44px; }
+    .app-steps { display: flex; flex-direction: column; gap: 0; }
+    .app-step { display: flex; gap: 20px; padding-bottom: 32px; position: relative; }
+    .app-step:not(:last-child)::after { content: ''; position: absolute; left: 19px; top: 42px; bottom: 0; width: 2px; background: var(--border); }
+    .step-num { width: 40px; height: 40px; border-radius: 50%; background: var(--gold); color: var(--white); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; flex-shrink: 0; position: relative; z-index: 1; }
+    .step-body h5 { font-size: 0.95rem; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+    .step-body p { font-size: 0.84rem; color: var(--muted); line-height: 1.6; }
+    .step-body ul { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .step-body ul li { font-size: 0.82rem; color: var(--muted); display: flex; gap: 8px; align-items: flex-start; }
+    .step-body ul li::before { content: '›'; color: var(--gold); font-size: 1rem; flex-shrink: 0; }
+    .docs-box { background: var(--off); border-radius: 10px; padding: 32px; }
+    .docs-box h4 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--navy); margin-bottom: 20px; }
+    .docs-grade { margin-bottom: 22px; }
+    .docs-grade-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .docs-grade ul { display: flex; flex-direction: column; gap: 8px; }
+    .docs-grade ul li { font-size: 0.83rem; color: var(--text); display: flex; gap: 9px; align-items: flex-start; }
+    .docs-grade ul li::before { content: '📄'; font-size: 0.85rem; flex-shrink: 0; margin-top: 1px; }
+    .timeline-note { background: rgba(201,151,46,0.1); border: 1px solid rgba(201,151,46,0.3); border-radius: 8px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; margin-top: 20px; }
+    .timeline-note p { font-size: 0.82rem; color: var(--navy); line-height: 1.6; }
+
+    /* CPD SECTION */
+    .cpd-section { background: var(--navy); padding: 80px 0; }
+    .cpd-section .section-title { color: var(--white); }
+    .cpd-section .section-lead { color: rgba(255,255,255,0.7); }
+    .cpd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 44px; }
+    .cpd-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 30px 24px; transition: all var(--transition); }
+    .cpd-card:hover { background: rgba(201,151,46,0.1); border-color: var(--gold); transform: translateY(-4px); }
+    .cpd-hours { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: 4px; }
+    .cpd-unit { font-size: 0.78rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 14px; }
+    .cpd-card h4 { font-size: 0.92rem; font-weight: 600; color: var(--white); margin-bottom: 16px; }
+    .cpd-activities { display: flex; flex-direction: column; gap: 8px; }
+    .cpd-activities li { font-size: 0.81rem; color: rgba(255,255,255,0.65); display: flex; gap: 8px; align-items: flex-start; }
+    .cpd-activities li::before { content: '›'; color: var(--gold-lt); font-size: 1rem; flex-shrink: 0; }
+
+    /* OUTCOMES */
+    .outcomes-section { padding: 80px 0; }
+    .outcomes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 44px; }
+    .outcome-card { background: var(--off); border-radius: 10px; padding: 30px 24px; text-align: center; transition: all var(--transition); border-bottom: 3px solid transparent; }
+    .outcome-card:hover { transform: translateY(-5px); box-shadow: 0 14px 32px rgba(0,0,0,0.1); border-bottom-color: var(--gold); }
+    .outcome-icon { font-size: 2.2rem; margin-bottom: 14px; }
+    .outcome-card h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--navy); margin-bottom: 8px; }
+    .outcome-card p { font-size: 0.84rem; color: var(--muted); line-height: 1.65; }
+
+    /* APPEALS */
+    .appeals-section { background: var(--off); padding: 60px 0; }
+    .appeals-inner { display: flex; gap: 40px; align-items: center; flex-wrap: wrap; }
+    .appeals-content { flex: 1; min-width: 280px; }
+    .appeals-steps { flex: 1; min-width: 280px; display: flex; flex-direction: column; gap: 14px; }
+    .appeal-step { background: var(--white); border-radius: 8px; padding: 16px 20px; display: flex; gap: 14px; align-items: flex-start; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .appeal-num { width: 32px; height: 32px; border-radius: 50%; background: var(--navy); color: var(--white); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.82rem; flex-shrink: 0; }
+    .appeal-step h6 { font-size: 0.88rem; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
+    .appeal-step p { font-size: 0.81rem; color: var(--muted); line-height: 1.55; }
+
+    /* CTA BANNER */
+    .cta-banner { background: linear-gradient(135deg, var(--navy) 60%, #173060); position: relative; overflow: hidden; padding: 80px 0; }
+    .cta-banner::before { content: ''; position: absolute; width: 600px; height: 600px; border-radius: 50%; border: 80px solid rgba(201,151,46,0.07); top: -200px; right: -150px; }
+    .cta-banner .inner { display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; position: relative; }
+    .cta-banner h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 2.5vw, 2.2rem); color: var(--white); max-width: 480px; line-height: 1.3; }
+    .cta-banner p { color: rgba(255,255,255,0.75); margin-top: 10px; font-size: 0.96rem; }
+
+    /* FOOTER */
+    footer { background: #080f1e; color: rgba(255,255,255,0.75); }
+    .footer-top { padding: 64px 0 40px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr; gap: 40px; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; justify-content: center; background: var(--white); border-radius: 10px; padding: 10px 18px; margin-bottom: 18px; box-shadow: 0 4px 18px rgba(0,0,0,0.25); }
+    .footer-logo { height: 52px; width: auto; object-fit: contain; display: block; }
+    .footer-about p { font-size: 0.85rem; line-height: 1.75; color: rgba(255,255,255,0.6); max-width: 280px; }
+    .footer-social { display: flex; gap: 10px; margin-top: 20px; }
+    .fsocial-icon { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.07); display: flex; align-items: center; justify-content: center; transition: all var(--transition); color: rgba(255,255,255,0.7); }
+    .fsocial-icon:hover { background: var(--gold); color: var(--white); }
+    .footer-col h4 { font-size: 0.88rem; font-weight: 600; color: var(--white); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--gold); display: inline-block; }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a { font-size: 0.84rem; color: rgba(255,255,255,0.6); transition: all var(--transition); display: flex; align-items: center; gap: 8px; }
+    .footer-col ul li a:hover { color: var(--gold-lt); padding-left: 4px; }
+    .footer-col ul li a::before { content: '›'; color: var(--gold); font-size: 1rem; }
+    .footer-newsletter h4 { font-size: 0.88rem; font-weight: 600; color: var(--white); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--gold); display: inline-block; }
+    .footer-newsletter p { font-size: 0.83rem; color: rgba(255,255,255,0.55); margin-bottom: 16px; line-height: 1.65; }
+    .newsletter-form { display: flex; }
+    .newsletter-form input { flex: 1; padding: 12px 16px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: var(--white); font-size: 0.84rem; border-radius: 4px 0 0 4px; outline: none; }
+    .newsletter-form input::placeholder { color: rgba(255,255,255,0.3); }
+    .newsletter-form button { background: var(--gold); color: var(--white); border: none; padding: 12px 18px; cursor: pointer; font-weight: 600; font-size: 0.84rem; border-radius: 0 4px 4px 0; transition: background var(--transition); }
+    .newsletter-form button:hover { background: #a87b22; }
+    .footer-contact-info { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .fcontact { display: flex; gap: 10px; align-items: flex-start; font-size: 0.83rem; color: rgba(255,255,255,0.6); }
+    .fcontact-icon { color: var(--gold); font-size: 1rem; margin-top: 1px; flex-shrink: 0; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding: 20px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { font-size: 0.82rem; color: rgba(255,255,255,0.45); }
+    .footer-bottom-links { display: flex; gap: 20px; }
+    .footer-bottom-links a { font-size: 0.82rem; color: rgba(255,255,255,0.45); transition: color var(--transition); }
+    .footer-bottom-links a:hover { color: var(--gold-lt); }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* MOBILE */
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .outcomes-grid { grid-template-columns: 1fr 1fr; }
+      .cpd-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-brand-text .acronym { font-size: 1.2rem; }
+      .nav-brand-text .fullname { font-size: 0.62rem; }
+      .nav-menu { display: none; position: fixed; top: 86px; left: 0; right: 0; bottom: 0; background: var(--navy); flex-direction: column; align-items: flex-start; padding: 16px 28px 28px; overflow-y: auto; z-index: 1002; gap: 0; }
+      .nav-menu.open { display: flex; }
+      .nav-menu > li > a { color: var(--white); padding: 14px 0; font-size: 1rem; border-bottom: 1px solid rgba(255,255,255,0.07); width: 100%; }
+      .dropdown { position: static; border: none; box-shadow: none; opacity: 1; visibility: visible; transform: none; background: transparent; }
+      .dropdown li a { color: rgba(255,255,255,0.65); border-bottom: none; padding: 10px 0 10px 16px; }
+      .dropdown li a:hover { background: transparent; color: var(--gold); padding-left: 22px; }
+      .pathway-track { flex-direction: column; }
+      .pathway-arrow { transform: rotate(90deg); padding: 6px 0; }
+      .criteria-grid { grid-template-columns: 1fr; }
+      .app-grid { grid-template-columns: 1fr; }
+      .cpd-grid { grid-template-columns: 1fr; }
+      .outcomes-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      section { padding: 56px 0; }
+      nav { padding: 14px 20px; }
+      table { font-size: 0.78rem; }
+      thead th, tbody td { padding: 12px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container">
+    <div class="left">
+      <a href="tel:+18592033256">📞 +1 (859) 203-3256</a>
+      <a href="mailto:info@cimlglobal.us">✉ info@cimlglobal.us</a>
+    </div>
+    <div class="right">
+      <div class="social-icons">
+        <a href="https://www.facebook.com" target="_blank" rel="noopener" title="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="https://www.twitter.com" target="_blank" rel="noopener" title="Twitter/X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener" title="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener" title="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener" title="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg></a>
+      </div>
+      <a href="pp.html">Privacy Policy</a>
+      <a href="tu.html">Terms of Service</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <nav>
+    <a href="index.html" class="nav-brand">
+      <img src="assets/logos/logo.png" alt="CIML Logo"/>
+      <div class="nav-brand-text">
+        <span class="acronym">CIML</span>
+        <span class="fullname">Chartered Institute of Management &amp; Leadership</span>
+      </div>
+    </a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html">Home</a></li>
+      <li>
+        <a href="#">About Us ▾</a>
+        <ul class="dropdown">
+          <li><a href="io.html">Institute Overview</a></li>
+          <li><a href="vm.html">Vision &amp; Mission</a></li>
+          <li><a href="obj.html">Objectives</a></li>
+          <li><a href="cms.html">Council Members</a></li>
+          <li><a href="cds.html">Continent &amp; Country Directors</a></li>
+          <li><a href="accr.html">Accredited Representatives</a></li>
+          <li><a href="p.html">Partners</a></li>
+        </ul>
+      </li>
+      <li class="active">
+        <a href="#">Membership ▾</a>
+        <ul class="dropdown">
+          <li><a href="wj.html">Why Join</a></li>
+          <li><a href="mg.html">Membership Grade</a></li>
+          <li><a href="mf.html">Membership Fee</a></li>
+          <li><a href="ans.html">Annual Subscription</a></li>
+          <li><a href="mu.html">Membership Upgrade</a></li>
+          <li><a href="coc.html">Code of Conduct</a></li>
+          <li><a href="cpd.html">Continuous Professional Development</a></li>
+        </ul>
+      </li>
+      <li><a href="qf.html">Qualification Frameworks</a></li>
+      <li>
+        <a href="#">Certifications ▾</a>
+        <ul class="dropdown">
+          <li><a href="pc.html">Professional Certification</a></li>
+          <li><a href="cvg.html">Certification Verification Guidelines</a></li>
+        </ul>
+      </li>
+      <li><a href="https://cimlglobal.us/ciml/user/" class="btn-portal">Member Portal</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+</header>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <a href="#">Membership</a>
+      <span>›</span>
+      <span style="color:rgba(255,255,255,0.75);">Membership Upgrade</span>
+    </div>
+    <span class="hero-tag">Career Progression</span>
+    <h1>Membership Upgrade Framework</h1>
+    <p>A merit-based, transparent pathway for advancing through CIML's professional grades — structured around experience, competence, ethical practice, CPD compliance, and applied leadership impact.</p>
+  </div>
+</div>
+
+<!-- PROGRESSION PATHWAY -->
+<div class="pathway-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-tag">Progression Pathway</p>
+      <h2 class="section-title">Standard Membership Progression</h2>
+      <p class="section-lead">CIML's membership progression follows a clear, structured pathway from Affiliate through to Fellow, with each grade reflecting a higher level of professional experience and leadership impact.</p>
+    </div>
+    <div class="pathway-track reveal" style="margin-top: 44px;">
+      <div class="pathway-node">
+        <div class="grade-badge">ACIML</div>
+        <h3>Affiliate</h3>
+        <div class="focus-label">Entry Level</div>
+        <p>Foundational applied experience, ethical practice, and CPD compliance. Ideal for professionals beginning their management journey.</p>
+        <span class="exp-badge">2–4 years experience</span>
+      </div>
+      <div class="pathway-arrow">→</div>
+      <div class="pathway-node">
+        <div class="grade-badge">ACIML</div>
+        <h3>Associate</h3>
+        <div class="focus-label">Growing Professional</div>
+        <p>Strategic leadership, project management, business intelligence, data analytics, and CPD compliance at higher levels.</p>
+        <span class="exp-badge">5–7 years experience</span>
+      </div>
+      <div class="pathway-arrow">→</div>
+      <div class="pathway-node highlight">
+        <div class="grade-badge">MCIML</div>
+        <h3>Full Member</h3>
+        <div class="focus-label">Strategic Leader</div>
+        <p>Advanced leadership, governance, mentoring, and demonstrated organisational or sectoral impact with CPD compliance.</p>
+        <span class="exp-badge">7–9 years experience</span>
+      </div>
+      <div class="pathway-arrow" style="color: var(--gold-lt);">→</div>
+      <div class="pathway-node">
+        <div class="grade-badge">FCIML</div>
+        <h3>Fellow</h3>
+        <div class="focus-label">Executive Grade</div>
+        <p>The highest attainable grade — recognising exceptional leadership, governance, and profound professional contribution.</p>
+        <span class="exp-badge">Senior leadership roles</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ELIGIBILITY CRITERIA -->
+<section class="eligibility-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-tag">Eligibility Requirements</p>
+      <h2 class="section-title">Upgrade Eligibility Criteria</h2>
+      <p class="section-lead">Select your current membership grade below to view the specific eligibility requirements for your next upgrade.</p>
+    </div>
+    <div class="eligibility-tabs reveal" style="margin-top: 32px;">
+      <button class="tab-btn active" onclick="showTab('aff')">Affiliate → Associate</button>
+      <button class="tab-btn" onclick="showTab('asc')">Associate → Full Member</button>
+      <button class="tab-btn" onclick="showTab('full')">Full Member → Fellow</button>
+    </div>
+
+    <!-- Tab: Affiliate → Associate -->
+    <div class="tab-panel active" id="tab-aff">
+      <div class="exp-highlight">
+        <div class="big-num">2–4</div>
+        <p><strong style="color:var(--gold-lt);">Years of professional experience</strong> in management, leadership, or professional roles required for this upgrade.</p>
+      </div>
+      <div class="criteria-grid">
+        <div class="criteria-card">
+          <h4>CPD Requirement <span class="req-tag">20 hrs/year</span></h4>
+          <ul>
+            <li>Completion of 20 CPD hours annually</li>
+            <li>Structured learning programmes and workshops</li>
+            <li>Applied projects and professional engagement</li>
+          </ul>
+        </div>
+        <div class="criteria-card">
+          <h4>Core Competencies</h4>
+          <ul>
+            <li>Applied management knowledge and skills</li>
+            <li>Effective business communication</li>
+            <li>Teamwork and ethical practice</li>
+            <li>Understanding of business processes and organisational dynamics</li>
+            <li>Foundational leadership principles</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Associate → Full Member -->
+    <div class="tab-panel" id="tab-asc">
+      <div class="exp-highlight">
+        <div class="big-num">5–7</div>
+        <p><strong style="color:var(--gold-lt);">Years of professional experience</strong> with progressive responsibility in management or leadership required for this upgrade.</p>
+      </div>
+      <div class="criteria-grid">
+        <div class="criteria-card">
+          <h4>CPD Requirement <span class="req-tag">25–30 hrs/year</span></h4>
+          <ul>
+            <li>Completion of 25–30 CPD hours annually</li>
+            <li>Portfolio of projects and operational initiatives</li>
+            <li>Mentoring or professional engagement activities</li>
+            <li>Research, publications, or sectoral contributions</li>
+          </ul>
+        </div>
+        <div class="criteria-card">
+          <h4>Core Competencies</h4>
+          <ul>
+            <li>Strategic management and decision-making</li>
+            <li>Business intelligence and data analytics application</li>
+            <li>Forensic management fundamentals</li>
+            <li>Leadership in projects, teams, or organisational initiatives</li>
+            <li>Ethical governance and compliance awareness</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Full Member → Fellow -->
+    <div class="tab-panel" id="tab-full">
+      <div class="exp-highlight">
+        <div class="big-num">7–9</div>
+        <p><strong style="color:var(--gold-lt);">Years in senior management or leadership roles</strong> with demonstrable governance and sectoral impact required for this upgrade.</p>
+      </div>
+      <div class="criteria-grid">
+        <div class="criteria-card">
+          <h4>CPD Requirement <span class="req-tag">40 hrs/year</span></h4>
+          <ul>
+            <li>Completion of 40 CPD hours annually</li>
+            <li>Advanced structured learning programmes</li>
+            <li>Research, publications, and thought leadership</li>
+            <li>Mentoring contributions and CPD portfolio documentation</li>
+          </ul>
+        </div>
+        <div class="criteria-card">
+          <h4>Core Competencies</h4>
+          <ul>
+            <li>Advanced leadership and executive governance</li>
+            <li>Mentorship and professional development contributions</li>
+            <li>Applied business intelligence and forensic management</li>
+            <li>Strategic influence in organisational or sectoral outcomes</li>
+            <li>Ethical leadership, sustainability, and professional integrity</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLICATION PROCEDURE -->
+<section class="application-section" style="background: var(--off);">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-tag">How to Apply</p>
+      <h2 class="section-title">Application Procedures</h2>
+      <p class="section-lead">Follow the structured application process to submit your upgrade request and supporting documentation to the CIML Secretariat.</p>
+    </div>
+    <div class="app-grid">
+      <div class="app-steps reveal">
+        <div class="app-step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h5>Submit Upgrade Application</h5>
+            <p>Complete the Membership Upgrade Application Form and attach all required supporting documentation:</p>
+            <ul>
+              <li>Updated CV detailing professional experience, achievements, and leadership roles</li>
+              <li>CPD portfolio/log demonstrating annual compliance</li>
+              <li>Portfolio of projects, applied research, or mentoring activities (if applicable)</li>
+              <li>Leadership statement for Full Member → Fellow applications</li>
+            </ul>
+          </div>
+        </div>
+        <div class="app-step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h5>Secure Endorsements</h5>
+            <p>Obtain the required professional endorsements from CIML members:</p>
+            <ul>
+              <li>Affiliate → Associate / Associate → Full: One endorsement from a CIML member of equal or higher grade</li>
+              <li>Full Member → Fellow: Two endorsements from CIML Fellows or senior members demonstrating your professional impact</li>
+            </ul>
+          </div>
+        </div>
+        <div class="app-step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h5>Pay Processing Fee</h5>
+            <p>Submit payment of the membership upgrade processing fee as determined by CIML via the Member Portal or bank transfer.</p>
+          </div>
+        </div>
+        <div class="app-step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h5>Await Assessment Outcome</h5>
+            <p>The Upgrade Committee reviews your application and communicates the outcome within 4–6 weeks of submission.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="docs-box reveal">
+        <h4>Required Documentation by Grade</h4>
+        <div class="docs-grade">
+          <div class="docs-grade-label">Affiliate → Associate</div>
+          <ul>
+            <li>Updated CV</li>
+            <li>CPD log (minimum 20 hours)</li>
+            <li>Evidence of applied management experience</li>
+            <li>One member endorsement</li>
+          </ul>
+        </div>
+        <div class="docs-grade">
+          <div class="docs-grade-label">Associate → Full Member</div>
+          <ul>
+            <li>Updated CV</li>
+            <li>CPD log (25–30 hours)</li>
+            <li>Portfolio of projects and applied work</li>
+            <li>Examples of strategic decision-making</li>
+            <li>One member endorsement</li>
+          </ul>
+        </div>
+        <div class="docs-grade">
+          <div class="docs-grade-label">Full Member → Fellow</div>
+          <ul>
+            <li>Updated CV</li>
+            <li>CPD log (40 hours)</li>
+            <li>Leadership statement</li>
+            <li>Portfolio of strategic impact</li>
+            <li>Mentoring contributions evidence</li>
+            <li>Two Fellow-level endorsements</li>
+          </ul>
+        </div>
+        <div class="timeline-note">
+          <span>⏱️</span>
+          <p><strong>Processing Time:</strong> Outcomes are communicated within <strong>4–6 weeks</strong> of full application submission. Ensure all documents are complete to avoid delays.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CPD REQUIREMENTS -->
+<section class="cpd-section">
+  <div class="container">
+    <div class="reveal" style="text-align:center; max-width:580px; margin:0 auto;">
+      <p class="section-tag" style="justify-content:center; color:var(--gold-lt);">CPD Compliance</p>
+      <h2 class="section-title">CPD Requirements for Upgrade</h2>
+      <p class="section-lead">Continuous Professional Development is mandatory for all upgrades and must align with the competencies of your target membership grade.</p>
+    </div>
+    <div class="cpd-grid">
+      <div class="cpd-card reveal">
+        <div class="cpd-hours">20</div>
+        <div class="cpd-unit">Hours Per Year</div>
+        <h4>Affiliate → Associate</h4>
+        <ul class="cpd-activities">
+          <li>Structured learning programmes</li>
+          <li>Online courses and workshops</li>
+          <li>Applied management projects</li>
+          <li>Professional engagement activities</li>
+        </ul>
+      </div>
+      <div class="cpd-card reveal">
+        <div class="cpd-hours">25–30</div>
+        <div class="cpd-unit">Hours Per Year</div>
+        <h4>Associate → Full Member</h4>
+        <ul class="cpd-activities">
+          <li>Courses, workshops, and seminars</li>
+          <li>Applied projects and operational initiatives</li>
+          <li>Mentoring or professional engagement</li>
+          <li>Research, publications, or sectoral contributions</li>
+        </ul>
+      </div>
+      <div class="cpd-card reveal">
+        <div class="cpd-hours">40</div>
+        <div class="cpd-unit">Hours Per Year</div>
+        <h4>Full Member → Fellow</h4>
+        <ul class="cpd-activities">
+          <li>Advanced leadership and executive programmes</li>
+          <li>Strategic research and publications</li>
+          <li>Mentorship and capacity-building activities</li>
+          <li>Sectoral and governance contributions</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ASSESSMENT MATRIX -->
+<section class="matrix-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-tag">Evaluation Framework</p>
+      <h2 class="section-title">Assessment Matrix</h2>
+      <p class="section-lead">All upgrade applications are assessed against five weighted criteria. Members must meet minimum standards across all criteria for a successful outcome.</p>
+    </div>
+    <div class="matrix-table-wrap reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>Criteria</th>
+            <th>Evidence Required</th>
+            <th>Assessment Method</th>
+            <th>Weighting</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Professional Experience</td>
+            <td>CV, Portfolio</td>
+            <td>Secretariat &amp; Committee Review</td>
+            <td><div class="weight-bar-wrap"><div class="weight-bar" style="width:90px;"></div><span class="weight-label">30%</span></div></td>
+          </tr>
+          <tr>
+            <td>CPD Compliance</td>
+            <td>CPD Log</td>
+            <td>Secretariat Verification</td>
+            <td><div class="weight-bar-wrap"><div class="weight-bar" style="width:60px;"></div><span class="weight-label">20%</span></div></td>
+          </tr>
+          <tr>
+            <td>Leadership &amp; Strategic Impact</td>
+            <td>Portfolio, Leadership Statement</td>
+            <td>Committee Evaluation</td>
+            <td><div class="weight-bar-wrap"><div class="weight-bar" style="width:75px;"></div><span class="weight-label">25%</span></div></td>
+          </tr>
+          <tr>
+            <td>Mentorship / Capacity Building</td>
+            <td>Mentoring Logs, References</td>
+            <td>Committee Review</td>
+            <td><div class="weight-bar-wrap"><div class="weight-bar" style="width:45px;"></div><span class="weight-label">15%</span></div></td>
+          </tr>
+          <tr>
+            <td>Ethical Conduct &amp; Professional Integrity</td>
+            <td>References, Professional Record</td>
+            <td>Committee Review</td>
+            <td><div class="weight-bar-wrap"><div class="weight-bar" style="width:30px;"></div><span class="weight-label">10%</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section class="outcomes-section">
+  <div class="container">
+    <div class="reveal" style="text-align:center; max-width:560px; margin:0 auto;">
+      <p class="section-tag" style="justify-content:center;">After Upgrade</p>
+      <h2 class="section-title">Outcomes of Successful Upgrade</h2>
+    </div>
+    <div class="outcomes-grid">
+      <div class="outcome-card reveal">
+        <div class="outcome-icon">🎓</div>
+        <h4>New Designation</h4>
+        <p>You may immediately begin using your upgraded membership designation and post-nominal letters in all professional communications.</p>
+      </div>
+      <div class="outcome-card reveal">
+        <div class="outcome-icon">📜</div>
+        <h4>Upgraded Certificate</h4>
+        <p>Receive an official CIML Certificate of Upgraded Membership and formal listing in the CIML Membership Registry.</p>
+      </div>
+      <div class="outcome-card reveal">
+        <div class="outcome-icon">🚀</div>
+        <h4>Enhanced Benefits</h4>
+        <p>Gain access to advanced CIML resources, professional forums, global networking opportunities, and leadership initiatives aligned with your new grade.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPEALS -->
+<div class="appeals-section">
+  <div class="container">
+    <div class="appeals-inner">
+      <div class="appeals-content reveal">
+        <p class="section-tag">Appeals Process</p>
+        <h2 class="section-title">Appealing an Upgrade Decision</h2>
+        <p class="section-lead" style="max-width:400px;">Members who receive an unfavourable upgrade decision have the right to appeal within 30 days. All appeals are reviewed by an independent committee.</p>
+        <a href="c.html" class="btn-dark" style="margin-top: 24px;">Contact the Secretariat</a>
+      </div>
+      <div class="appeals-steps reveal">
+        <div class="appeal-step">
+          <div class="appeal-num">1</div>
+          <div>
+            <h6>Submit Appeal</h6>
+            <p>Lodge your appeal in writing within 30 days of receiving the upgrade decision notification from CIML.</p>
+          </div>
+        </div>
+        <div class="appeal-step">
+          <div class="appeal-num">2</div>
+          <div>
+            <h6>Independent Review</h6>
+            <p>The CIML Appeals Committee — entirely independent of the Upgrade Committee — reviews all submitted evidence and documentation.</p>
+          </div>
+        </div>
+        <div class="appeal-step">
+          <div class="appeal-num">3</div>
+          <div>
+            <h6>Final Decision</h6>
+            <p>The final decision is communicated to the member in writing within 30 days of the appeal submission. This decision is conclusive.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="container inner">
+    <div>
+      <h2>Ready to Take the Next Step in Your Career?</h2>
+      <p>Apply for your membership upgrade today and advance to the next grade with CIML.</p>
+    </div>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; flex-shrink:0;">
+      <a href="app.html" class="btn-primary" style="white-space:nowrap;">Apply for Upgrade</a>
+      <a href="https://cimlglobal.us/ciml/user/" style="white-space:nowrap; border: 2px solid rgba(255,255,255,0.6); color:var(--white); padding: 14px 28px; border-radius:30px; font-weight:600; font-size:0.92rem; transition: all var(--transition); display:inline-block;">Member Portal</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-logo-wrap">
+            <img src="assets/logos/logo.png" alt="CIML Logo" class="footer-logo"/>
+          </div>
+          <p>The Chartered Institute of Management and Leadership (CIML, USA) is a premier professional membership organisation dedicated to advancing excellence in management and leadership worldwide.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com" target="_blank" rel="noopener" class="fsocial-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="https://www.twitter.com" target="_blank" rel="noopener" class="fsocial-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="fsocial-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="https://www.instagram.com" target="_blank" rel="noopener" class="fsocial-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://www.youtube.com" target="_blank" rel="noopener" class="fsocial-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="io.html">About CIML</a></li>
+            <li><a href="mg.html">Membership Grade</a></li>
+            <li><a href="mu.html">Membership Upgrade</a></li>
+            <li><a href="cms.html">Council Members</a></li>
+            <li><a href="https://cimlglobal.us/ciml/user/">Certificate Verification</a></li>
+            <li><a href="c.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Our Programmes</h4>
+          <ul>
+            <li><a href="pc.html">Professional Certification</a></li>
+            <li><a href="qf.html">Qualification Frameworks</a></li>
+            <li><a href="cpd.html">CPD Programmes</a></li>
+            <li><a href="wj.html">Why Join Us</a></li>
+            <li><a href="ans.html">Annual Subscription</a></li>
+            <li><a href="coc.html">Code of Conduct</a></li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h4>Newsletter</h4>
+          <p>Enter your email and we'll send you news and updates from CIML.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Your email address"/>
+            <button>Subscribe</button>
+          </div>
+          <div class="footer-contact-info">
+            <div class="fcontact"><span class="fcontact-icon">📍</span><span>212 N. 2nd St., STE 100 Richmond, KY 40475, USA</span></div>
+            <div class="fcontact"><span class="fcontact-icon">📞</span><span>+1 (859) 203-3256</span></div>
+            <div class="fcontact"><span class="fcontact-icon">✉</span><span>info@cimlglobal.us</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 Chartered Institute of Management and Leadership (CIML). All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="pp.html">Privacy Policy</a>
+      <a href="tu.html">Terms of Service</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // HAMBURGER
+  function toggleMenu() {
+    const menu = document.getElementById('navMenu');
+    const ham = document.getElementById('hamburger');
+    menu.classList.toggle('open');
+    ham.classList.toggle('active');
+    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+  }
+  document.addEventListener('click', function(e) {
+    const menu = document.getElementById('navMenu');
+    const ham = document.getElementById('hamburger');
+    if (menu.classList.contains('open') && !menu.contains(e.target) && !ham.contains(e.target)) {
+      menu.classList.remove('open');
+      ham.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  });
+
+  // TABS
+  function showTab(id) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // SCROLL REVEAL
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

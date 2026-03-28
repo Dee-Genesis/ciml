@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Qualification Frameworks – CIML | Chartered Institute of Management &amp; Leadership</title>
+  <link rel="icon" href="assets/logos/logo.png" type="image/png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy:   #0b1e3d;
+      --gold:   #c9972e;
+      --gold-lt:#f0c86a;
+      --white:  #ffffff;
+      --off:    #f5f5f0;
+      --text:   #2d2d2d;
+      --muted:  #6b7280;
+      --border: #e0ddd6;
+      --radius: 6px;
+      --transition: 0.3s ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===== TOP BAR ===== */
+    .topbar { background: var(--navy); color: rgba(255,255,255,0.75); font-size: 0.78rem; padding: 6px 0; }
+    .topbar .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .topbar a { color: rgba(255,255,255,0.75); transition: color var(--transition); }
+    .topbar a:hover { color: var(--gold-lt); }
+    .topbar .left { display: flex; gap: 20px; align-items: center; }
+    .topbar .right { display: flex; gap: 16px; align-items: center; }
+    .topbar .social-icons { display: flex; gap: 10px; }
+    .topbar .social-icons a { color: rgba(255,255,255,0.7); display: flex; align-items: center; transition: color var(--transition); }
+    .topbar .social-icons a:hover { color: var(--gold-lt); }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===== HEADER ===== */
+    header { background: var(--white); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; max-width: 1200px; margin: 0 auto; }
+    .nav-brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .nav-brand img { height: 58px; width: auto; object-fit: contain; }
+    .nav-brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .nav-brand-text .acronym { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 700; color: var(--navy); letter-spacing: 0.04em; line-height: 1; }
+    .nav-brand-text .fullname { font-family: 'Cormorant Garamond', serif; font-size: 0.82rem; font-weight: 600; color: var(--navy); text-transform: uppercase; letter-spacing: 0.12em; line-height: 1.3; }
+    .nav-menu { display: flex; align-items: center; gap: 4px; }
+    .nav-menu > li { position: relative; }
+    .nav-menu > li > a { display: block; padding: 10px 14px; font-size: 0.88rem; font-weight: 500; color: var(--navy); border-radius: var(--radius); transition: all var(--transition); white-space: nowrap; }
+    .nav-menu > li > a:hover, .nav-menu > li.active > a { color: var(--gold); }
+    .dropdown { position: absolute; top: 100%; left: 0; background: var(--white); min-width: 220px; border-top: 3px solid var(--gold); box-shadow: 0 8px 28px rgba(0,0,0,0.12); border-radius: 0 0 var(--radius) var(--radius); opacity: 0; visibility: hidden; transform: translateY(8px); transition: all 0.25s ease; z-index: 999; }
+    .nav-menu > li:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+    .dropdown li a { display: block; padding: 10px 18px; font-size: 0.84rem; color: var(--text); border-bottom: 1px solid var(--border); transition: all var(--transition); }
+    .dropdown li:last-child a { border-bottom: none; }
+    .dropdown li a:hover { background: var(--off); color: var(--gold); padding-left: 24px; }
+    .btn-portal { background: var(--gold); color: var(--white) !important; padding: 10px 22px !important; border-radius: 30px; font-weight: 600; letter-spacing: 0.02em; transition: background var(--transition), transform var(--transition); }
+    .btn-portal:hover { background: var(--navy) !important; transform: translateY(-1px); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; border-radius: 6px; z-index: 1001; position: relative; }
+    .hamburger span { display: block; width: 24px; height: 2.5px; background: var(--navy); border-radius: 2px; transition: all 0.3s; }
+    .hamburger.active { background: rgba(11,30,61,0.08); border: 1.5px solid rgba(11,30,61,0.2); }
+    .hamburger.active span { background: var(--navy); }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ===== PAGE HERO ===== */
+    .page-hero { background: linear-gradient(135deg, var(--navy) 60%, #173060); padding: 72px 0 60px; position: relative; overflow: hidden; }
+    .page-hero::before { content: ''; position: absolute; width: 500px; height: 500px; border-radius: 50%; border: 70px solid rgba(201,151,46,0.07); top: -160px; right: -100px; }
+    .page-hero::after { content: ''; position: absolute; width: 300px; height: 300px; border-radius: 50%; border: 50px solid rgba(201,151,46,0.05); bottom: -100px; left: 60px; }
+    .page-hero .container { position: relative; z-index: 1; }
+    .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: rgba(255,255,255,0.55); margin-bottom: 18px; flex-wrap: wrap; }
+    .breadcrumb a { color: rgba(255,255,255,0.55); transition: color var(--transition); }
+    .breadcrumb a:hover { color: var(--gold-lt); }
+    .breadcrumb span { color: var(--gold-lt); }
+    .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); color: var(--white); line-height: 1.2; margin-bottom: 14px; }
+    .page-hero p { color: rgba(255,255,255,0.72); font-size: 1rem; max-width: 640px; line-height: 1.75; }
+    .hero-pills { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+    .hero-pill { background: rgba(201,151,46,0.18); border: 1px solid rgba(201,151,46,0.35); color: var(--gold-lt); font-size: 0.78rem; font-weight: 600; padding: 6px 16px; border-radius: 30px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===== SECTION COMMONS ===== */
+    section { padding: 80px 0; }
+    .section-tag { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .section-tag::before { content: ''; display: block; width: 30px; height: 2px; background: var(--gold); }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--navy); line-height: 1.25; margin-bottom: 14px; }
+    .section-lead { color: var(--muted); font-size: 0.98rem; line-height: 1.75; }
+    .btn-dark { background: var(--navy); color: var(--white); padding: 14px 32px; border-radius: 30px; font-weight: 600; font-size: 0.92rem; display: inline-block; transition: all var(--transition); }
+    .btn-dark:hover { background: var(--gold); }
+    .btn-primary { background: var(--gold); color: var(--white); padding: 14px 32px; border-radius: 30px; font-weight: 600; font-size: 0.92rem; transition: all var(--transition); letter-spacing: 0.02em; display: inline-block; }
+    .btn-primary:hover { background: var(--navy); }
+    .btn-outline-gold { border: 2px solid var(--gold); color: var(--gold); padding: 12px 28px; border-radius: 30px; font-weight: 600; font-size: 0.88rem; display: inline-block; transition: all var(--transition); }
+    .btn-outline-gold:hover { background: var(--gold); color: var(--white); }
+
+    /* ===== OVERVIEW SECTION ===== */
+    .overview-section { background: var(--white); }
+    .overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .overview-img { position: relative; }
+    .overview-img img { border-radius: 8px; width: 100%; object-fit: cover; height: 480px; }
+    .overview-badge { position: absolute; bottom: -20px; right: -20px; background: var(--gold); color: var(--white); padding: 24px 20px; border-radius: 8px; text-align: center; box-shadow: 0 6px 24px rgba(201,151,46,0.4); min-width: 140px; }
+    .overview-badge .big { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700; display: block; line-height: 1; }
+    .overview-badge small { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; }
+    .competencies-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+    .comp-item { display: flex; gap: 12px; align-items: flex-start; }
+    .comp-icon { width: 36px; height: 36px; background: rgba(201,151,46,0.12); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.95rem; }
+    .comp-item h5 { font-size: 0.86rem; font-weight: 600; color: var(--navy); margin-bottom: 2px; }
+    .comp-item p { font-size: 0.78rem; color: var(--muted); line-height: 1.55; }
+
+    /* ===== STATS STRIP ===== */
+    .stats-strip { background: var(--navy); }
+    .stats-strip .inner { display: flex; justify-content: center; flex-wrap: wrap; }
+    .stat-item { flex: 1; min-width: 160px; display: flex; flex-direction: column; align-items: center; padding: 28px 20px; border-right: 1px solid rgba(255,255,255,0.1); transition: background var(--transition); }
+    .stat-item:last-child { border-right: none; }
+    .stat-item:hover { background: rgba(201,151,46,0.12); }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--gold); font-weight: 700; }
+    .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; text-align: center; }
+
+    /* ===== 5-LEVEL PATHWAY ===== */
+    .pathway-section { background: var(--off); }
+    .pathway-tabs { display: flex; gap: 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 36px; flex-wrap: wrap; }
+    .ptab { flex: 1; min-width: 140px; padding: 14px 12px; text-align: center; background: var(--white); border-right: 1px solid var(--border); cursor: pointer; transition: all var(--transition); }
+    .ptab:last-child { border-right: none; }
+    .ptab:hover { background: var(--off); }
+    .ptab.active { background: var(--navy); color: var(--white); }
+    .ptab .tab-level { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 4px; }
+    .ptab.active .tab-level { color: var(--gold-lt); }
+    .ptab .tab-name { font-size: 0.86rem; font-weight: 600; color: var(--navy); }
+    .ptab.active .tab-name { color: var(--white); }
+    .ptab .tab-badge { display: inline-block; background: rgba(201,151,46,0.12); color: var(--gold); font-size: 0.66rem; font-weight: 700; padding: 2px 8px; border-radius: 20px; margin-top: 4px; }
+    .ptab.active .tab-badge { background: rgba(201,151,46,0.25); color: var(--gold-lt); }
+
+    .level-panels { position: relative; }
+    .level-panel { display: none; }
+    .level-panel.active { display: block; animation: fadeUp 0.4s ease; }
+    .level-card { background: var(--white); border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,0.07); overflow: hidden; }
+    .level-card-head { background: var(--navy); padding: 32px 36px; display: flex; align-items: center; gap: 24px; position: relative; overflow: hidden; }
+    .level-card-head::after { content: attr(data-level); position: absolute; right: 32px; top: 50%; transform: translateY(-50%); font-family: 'Playfair Display', serif; font-size: 6rem; font-weight: 700; color: rgba(255,255,255,0.05); line-height: 1; }
+    .level-num-badge { width: 64px; height: 64px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--white); flex-shrink: 0; }
+    .level-card-head-text .level-sub { font-size: 0.72rem; color: var(--gold-lt); text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 4px; }
+    .level-card-head-text h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+    .level-award { display: inline-block; background: rgba(201,151,46,0.2); color: var(--gold-lt); font-size: 0.76rem; font-weight: 600; padding: 4px 14px; border-radius: 30px; letter-spacing: 0.06em; }
+    .level-card-body { padding: 32px 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .modules-col h4 { font-size: 0.82rem; font-weight: 600; color: var(--navy); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid var(--gold); display: inline-block; }
+    .module-list { display: flex; flex-direction: column; gap: 10px; }
+    .module-item { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius); transition: all var(--transition); }
+    .module-item:hover { border-color: var(--gold); background: rgba(201,151,46,0.04); }
+    .module-num { width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: var(--white); font-size: 0.72rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: 'Playfair Display', serif; }
+    .module-item span { font-size: 0.85rem; color: var(--text); font-weight: 500; }
+    .eligibility-col h4 { font-size: 0.82rem; font-weight: 600; color: var(--navy); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid var(--gold); display: inline-block; }
+    .eligibility-box { background: var(--off); border-radius: 8px; padding: 20px; }
+    .elig-item { display: flex; gap: 10px; align-items: flex-start; font-size: 0.83rem; color: var(--text); line-height: 1.6; margin-bottom: 12px; }
+    .elig-item:last-child { margin-bottom: 0; }
+    .elig-icon { color: var(--gold); font-size: 0.9rem; margin-top: 2px; flex-shrink: 0; }
+
+    /* ===== GRADING SECTION ===== */
+    .grading-section { background: var(--white); }
+    .grading-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+    .grade-table { width: 100%; border-collapse: collapse; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.07); }
+    .grade-table thead tr { background: var(--navy); }
+    .grade-table thead th { padding: 14px 20px; text-align: left; font-size: 0.78rem; font-weight: 600; color: rgba(255,255,255,0.85); text-transform: uppercase; letter-spacing: 0.08em; }
+    .grade-table tbody tr { border-bottom: 1px solid var(--border); background: var(--white); transition: background var(--transition); }
+    .grade-table tbody tr:nth-child(even) { background: var(--off); }
+    .grade-table tbody tr:last-child { border-bottom: none; }
+    .grade-table tbody tr:hover { background: rgba(201,151,46,0.06); }
+    .grade-table tbody td { padding: 16px 20px; font-size: 0.84rem; color: var(--text); vertical-align: middle; }
+    .grade-table tbody td:first-child { font-weight: 700; }
+    .badge-distinction { background: #d4af37; color: var(--white); font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+    .badge-merit { background: var(--navy); color: var(--white); font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+    .badge-pass { background: #22c55e; color: var(--white); font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+    .badge-fail { background: #ef4444; color: var(--white); font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+
+    /* Level awards list */
+    .awards-list { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+    .award-item { display: flex; gap: 16px; align-items: center; padding: 16px 18px; border: 1px solid var(--border); border-radius: 8px; transition: all var(--transition); }
+    .award-item:hover { border-color: var(--gold); background: rgba(201,151,46,0.04); }
+    .award-level-badge { width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: var(--gold); font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .award-item h5 { font-size: 0.88rem; font-weight: 600; color: var(--navy); margin-bottom: 2px; }
+    .award-item p { font-size: 0.78rem; color: var(--muted); }
+
+    /* ===== ASSESSMENT SECTION ===== */
+    .assessment-section { background: var(--off); }
+    .assessment-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
+    .assess-card { background: var(--white); border-radius: 8px; padding: 26px; border-top: 3px solid var(--gold); box-shadow: 0 2px 10px rgba(0,0,0,0.05); transition: all var(--transition); }
+    .assess-card:hover { box-shadow: 0 12px 30px rgba(0,0,0,0.1); transform: translateY(-4px); }
+    .assess-icon { font-size: 1.8rem; margin-bottom: 12px; }
+    .assess-card h4 { font-size: 0.92rem; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+    .assess-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+    .weighting-box { background: var(--navy); border-radius: 10px; padding: 28px; margin-top: 40px; }
+    .weighting-box h4 { font-size: 0.84rem; font-weight: 600; color: var(--gold-lt); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 20px; }
+    .weight-bar-row { display: grid; grid-template-columns: 200px 1fr 60px; align-items: center; gap: 16px; margin-bottom: 14px; }
+    .weight-bar-row:last-child { margin-bottom: 0; }
+    .weight-label { font-size: 0.82rem; color: rgba(255,255,255,0.8); }
+    .weight-track { background: rgba(255,255,255,0.1); border-radius: 20px; height: 10px; overflow: hidden; }
+    .weight-fill { height: 100%; border-radius: 20px; background: var(--gold); }
+    .weight-pct { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--gold); text-align: right; }
+
+    /* ===== EXEMPTIONS SECTION ===== */
+    .exemptions-section { background: var(--white); }
+    .exemption-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
+    .exemption-card { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; transition: all var(--transition); }
+    .exemption-card:hover { border-color: var(--gold); box-shadow: 0 10px 28px rgba(201,151,46,0.1); transform: translateY(-4px); }
+    .exemption-head { background: var(--navy); padding: 22px 24px; }
+    .exemption-head .e-icon { font-size: 1.5rem; margin-bottom: 8px; }
+    .exemption-head h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 700; color: var(--white); }
+    .exemption-head .e-tag { font-size: 0.7rem; color: var(--gold-lt); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+    .exemption-body { padding: 20px 24px; }
+    .exemption-body p { font-size: 0.82rem; color: var(--muted); line-height: 1.65; margin-bottom: 14px; }
+    .exemption-body ul { display: flex; flex-direction: column; gap: 8px; }
+    .exemption-body ul li { font-size: 0.81rem; color: var(--text); padding-left: 14px; position: relative; line-height: 1.55; }
+    .exemption-body ul li::before { content: '›'; color: var(--gold); position: absolute; left: 0; font-size: 1rem; }
+    .exemption-process { background: var(--off); border-radius: 10px; padding: 32px; margin-top: 36px; }
+    .exemption-process h4 { font-size: 0.88rem; font-weight: 600; color: var(--navy); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 24px; }
+    .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .process-step { text-align: center; }
+    .process-step-num { width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: var(--gold); font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
+    .process-step h5 { font-size: 0.84rem; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+    .process-step p { font-size: 0.78rem; color: var(--muted); line-height: 1.55; }
+
+    /* ===== EXEMPTION GUIDELINES ===== */
+    .exemption-notes { background: rgba(201,151,46,0.06); border: 1px solid rgba(201,151,46,0.2); border-radius: 8px; padding: 24px; margin-top: 28px; }
+    .exemption-notes h4 { font-size: 0.84rem; font-weight: 600; color: var(--navy); margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .note-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .note-item { display: flex; gap: 10px; align-items: flex-start; font-size: 0.81rem; color: var(--text); line-height: 1.55; }
+    .note-icon { color: var(--gold); flex-shrink: 0; font-size: 0.85rem; margin-top: 2px; }
+
+    /* ===== CPD CONNECTION ===== */
+    .cpd-section { background: var(--navy); }
+    .cpd-section .section-title { color: var(--white); }
+    .cpd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-top: 40px; }
+    .cpd-text p { color: rgba(255,255,255,0.72); font-size: 0.96rem; line-height: 1.8; margin-bottom: 20px; }
+    .cpd-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .cpd-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 20px 18px; transition: all var(--transition); }
+    .cpd-card:hover { background: rgba(201,151,46,0.15); border-color: var(--gold); }
+    .cpd-card .cc-icon { font-size: 1.4rem; margin-bottom: 10px; }
+    .cpd-card h4 { font-size: 0.86rem; font-weight: 600; color: var(--white); margin-bottom: 6px; }
+    .cpd-card p { font-size: 0.78rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+    /* ===== RECOGNITION SECTION ===== */
+    .recognition-section { background: var(--off); }
+    .recog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
+    .recog-card { background: var(--white); border-radius: 10px; padding: 28px; text-align: center; border-bottom: 3px solid var(--gold); box-shadow: 0 2px 10px rgba(0,0,0,0.05); transition: all var(--transition); }
+    .recog-card:hover { transform: translateY(-6px); box-shadow: 0 16px 36px rgba(0,0,0,0.1); }
+    .recog-icon { width: 64px; height: 64px; border-radius: 50%; background: rgba(201,151,46,0.1); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 16px; }
+    .recog-card h4 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .recog-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+
+    /* ===== DOWNLOAD CTA ===== */
+    .download-strip { background: var(--off); padding: 56px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .download-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; background: var(--white); border-radius: 12px; padding: 36px 44px; box-shadow: 0 4px 24px rgba(0,0,0,0.07); border-left: 5px solid var(--gold); }
+    .download-text h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--navy); margin-bottom: 8px; }
+    .download-text p { font-size: 0.88rem; color: var(--muted); max-width: 500px; line-height: 1.65; }
+    .download-btns { display: flex; gap: 14px; flex-shrink: 0; flex-wrap: wrap; }
+
+    /* ===== CTA BANNER ===== */
+    .cta-banner { background: linear-gradient(135deg, var(--navy) 60%, #173060); position: relative; overflow: hidden; padding: 80px 0; }
+    .cta-banner::before { content: ''; position: absolute; width: 600px; height: 600px; border-radius: 50%; border: 80px solid rgba(201,151,46,0.07); top: -200px; right: -150px; }
+    .cta-banner .inner { display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; position: relative; }
+    .cta-banner h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 2.5vw, 2.2rem); color: var(--white); max-width: 480px; line-height: 1.3; }
+    .cta-banner p { color: rgba(255,255,255,0.75); margin-top: 10px; font-size: 0.96rem; }
+
+    /* ===== FOOTER ===== */
+    footer { background: #080f1e; color: rgba(255,255,255,0.75); }
+    .footer-top { padding: 64px 0 40px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr; gap: 40px; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; justify-content: center; background: var(--white); border-radius: 10px; padding: 10px 18px; margin-bottom: 18px; box-shadow: 0 4px 18px rgba(0,0,0,0.25); }
+    .footer-logo { height: 52px; width: auto; object-fit: contain; display: block; }
+    .footer-about p { font-size: 0.85rem; line-height: 1.75; color: rgba(255,255,255,0.6); max-width: 280px; }
+    .footer-social { display: flex; gap: 10px; margin-top: 20px; }
+    .fsocial-icon { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.07); display: flex; align-items: center; justify-content: center; transition: all var(--transition); color: rgba(255,255,255,0.7); }
+    .fsocial-icon:hover { background: var(--gold); color: var(--white); }
+    .footer-col h4 { font-size: 0.88rem; font-weight: 600; color: var(--white); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--gold); display: inline-block; }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a { font-size: 0.84rem; color: rgba(255,255,255,0.6); transition: all var(--transition); display: flex; align-items: center; gap: 8px; }
+    .footer-col ul li a:hover { color: var(--gold-lt); padding-left: 4px; }
+    .footer-col ul li a::before { content: '›'; color: var(--gold); font-size: 1rem; }
+    .footer-newsletter h4 { font-size: 0.88rem; font-weight: 600; color: var(--white); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--gold); display: inline-block; }
+    .footer-newsletter p { font-size: 0.83rem; color: rgba(255,255,255,0.55); margin-bottom: 16px; line-height: 1.65; }
+    .newsletter-form { display: flex; }
+    .newsletter-form input { flex: 1; padding: 12px 16px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: var(--white); font-size: 0.84rem; border-radius: 4px 0 0 4px; outline: none; }
+    .newsletter-form input::placeholder { color: rgba(255,255,255,0.3); }
+    .newsletter-form button { background: var(--gold); color: var(--white); border: none; padding: 12px 18px; cursor: pointer; font-weight: 600; font-size: 0.84rem; border-radius: 0 4px 4px 0; transition: background var(--transition); }
+    .newsletter-form button:hover { background: #a87b22; }
+    .footer-contact-info { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .fcontact { display: flex; gap: 10px; align-items: flex-start; font-size: 0.83rem; color: rgba(255,255,255,0.6); }
+    .fcontact-icon { color: var(--gold); font-size: 1rem; margin-top: 1px; flex-shrink: 0; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding: 20px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { font-size: 0.82rem; color: rgba(255,255,255,0.45); }
+    .footer-bottom-links { display: flex; gap: 20px; }
+    .footer-bottom-links a { font-size: 0.82rem; color: rgba(255,255,255,0.45); transition: color var(--transition); }
+    .footer-bottom-links a:hover { color: var(--gold-lt); }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 1024px) {
+      .overview-grid { grid-template-columns: 1fr; }
+      .overview-img { max-width: 540px; }
+      .grading-grid { grid-template-columns: 1fr; }
+      .cpd-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .exemption-grid { grid-template-columns: 1fr 1fr; }
+      .recog-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-brand-text .acronym { font-size: 1.2rem; }
+      .nav-brand-text .fullname { font-size: 0.62rem; letter-spacing: 0.08em; }
+      .nav-menu { display: none; position: fixed; top: 86px; left: 0; right: 0; bottom: 0; background: var(--navy); flex-direction: column; align-items: flex-start; padding: 16px 28px 28px; overflow-y: auto; z-index: 1002; gap: 0; }
+      .nav-menu.open { display: flex; }
+      .nav-menu > li > a { color: var(--white); padding: 14px 0; font-size: 1rem; border-bottom: 1px solid rgba(255,255,255,0.07); width: 100%; }
+      .dropdown { position: static; border: none; box-shadow: none; opacity: 1; visibility: visible; transform: none; background: transparent; }
+      .dropdown li a { color: rgba(255,255,255,0.65); border-bottom: none; padding: 10px 0 10px 16px; font-size: 0.9rem; }
+      .dropdown li a:hover { background: transparent; color: var(--gold); padding-left: 22px; }
+      .level-card-body { grid-template-columns: 1fr; }
+      .assessment-grid { grid-template-columns: 1fr; }
+      .weight-bar-row { grid-template-columns: 140px 1fr 50px; }
+      .exemption-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .recog-grid { grid-template-columns: 1fr; }
+      .competencies-list { grid-template-columns: 1fr; }
+      .cpd-cards { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .download-inner { flex-direction: column; align-items: flex-start; padding: 24px; }
+      .note-grid { grid-template-columns: 1fr; }
+      section { padding: 56px 0; }
+      nav { padding: 14px 20px; }
+      .level-card-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+    }
+    @media (max-width: 480px) {
+      .ptab { min-width: 100px; padding: 10px 8px; }
+      .ptab .tab-name { font-size: 0.76rem; }
+      .process-steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<div class="topbar">
+  <div class="container">
+    <div class="left">
+      <a href="tel:+18592033256">📞 +1 (859) 203-3256</a>
+      <a href="mailto:info@cimlglobal.us">✉ info@cimlglobal.us</a>
+    </div>
+    <div class="right">
+      <div class="social-icons">
+        <a href="https://www.facebook.com" target="_blank" rel="noopener" title="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="https://www.twitter.com" target="_blank" rel="noopener" title="Twitter/X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener" title="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener" title="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener" title="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg></a>
+      </div>
+      <a href="pp.html">Privacy Policy</a>
+      <a href="tu.html">Terms of Service</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <nav>
+    <a href="index.html" class="nav-brand">
+      <img src="assets/logos/logo.png" alt="CIML Logo"/>
+      <div class="nav-brand-text">
+        <span class="acronym">CIML</span>
+        <span class="fullname">Chartered Institute of Management &amp; Leadership</span>
+      </div>
+    </a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html">Home</a></li>
+      <li>
+        <a href="#">About Us ▾</a>
+        <ul class="dropdown">
+          <li><a href="io.html">Institute Overview</a></li>
+          <li><a href="vm.html">Vision &amp; Mission</a></li>
+          <li><a href="obj.html">Objectives</a></li>
+          <li><a href="cms.html">Council Members</a></li>
+          <li><a href="cds.html">Continent &amp; Country Directors</a></li>
+          <li><a href="accr.html">Accredited Representatives</a></li>
+          <li><a href="p.html">Partners</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#">Membership ▾</a>
+        <ul class="dropdown">
+          <li><a href="wj.html">Why Join</a></li>
+          <li><a href="mg.html">Membership Grade</a></li>
+          <li><a href="mf.html">Membership Fee</a></li>
+          <li><a href="ans.html">Annual Subscription</a></li>
+          <li><a href="mu.html">Membership Upgrade</a></li>
+          <li><a href="coc.html">Code of Conduct</a></li>
+          <li><a href="cpd.html">Continuous Professional Development</a></li>
+        </ul>
+      </li>
+      <li class="active"><a href="qf.html">Qualification Frameworks</a></li>
+      <li>
+        <a href="#">Certifications ▾</a>
+        <ul class="dropdown">
+          <li><a href="pc.html">Professional Certification</a></li>
+          <li><a href="cvg.html">Certification Verification Guidelines</a></li>
+        </ul>
+      </li>
+      <li><a href="https://cimlglobal.us/ciml/user/" class="btn-portal">Member Portal</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+</header>
+
+<!-- ===== PAGE HERO ===== -->
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> ›
+      <span>Qualification Frameworks</span>
+    </div>
+    <h1>CIML Qualification<br/>Frameworks</h1>
+    <p>A progressive, five-level pathway designed to equip professionals with the knowledge, skills, and competencies necessary to excel at every stage of their management and leadership journey — from foundational principles to mastery-level strategic excellence.</p>
+    <div class="hero-pills">
+      <span class="hero-pill">5 Progressive Levels</span>
+      <span class="hero-pill">6 Modules Per Level</span>
+      <span class="hero-pill">Globally Recognised</span>
+      <span class="hero-pill">Internationally Benchmarked</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== OVERVIEW ===== -->
+<section class="overview-section">
+  <div class="container">
+    <div class="overview-grid">
+      <div class="overview-img reveal">
+        <img src="assets/images/homepage/hmp5.jpg" alt="CIML Qualification Framework"/>
+        <div class="overview-badge">
+          <span class="big">30</span>
+          <small>Total Modules</small>
+        </div>
+      </div>
+      <div class="reveal" style="padding-left: 10px;">
+        <p class="section-tag">Framework Overview</p>
+        <h2 class="section-title">A Comprehensive Developmental Journey</h2>
+        <p class="section-lead">The CIML Qualification Framework is built on internationally recognised standards, reflecting best practices in management, leadership, governance, ethics, and strategic decision-making. Structured across five progressive levels — Foundation, Intermediate, Advanced, Expert, and Mastery — each with six specialised modules encompassing disciplines from management accounting and business law to forensic management and global strategic leadership.</p>
+        <p class="section-lead" style="margin-top:14px;">By combining practical application, theoretical knowledge, and strategic leadership competencies, CIML ensures its members are fully prepared to lead responsibly, innovate continuously, and contribute meaningfully to their organisations and society at large.</p>
+        <div class="competencies-list">
+          <div class="comp-item">
+            <div class="comp-icon">🎯</div>
+            <div>
+              <h5>Strategic Thinking</h5>
+              <p>Informed, data-driven, forward-looking decisions</p>
+            </div>
+          </div>
+          <div class="comp-item">
+            <div class="comp-icon">⚖️</div>
+            <div>
+              <h5>Ethical Leadership</h5>
+              <p>Integrity, accountability, and ethical governance</p>
+            </div>
+          </div>
+          <div class="comp-item">
+            <div class="comp-icon">💡</div>
+            <div>
+              <h5>Innovation &amp; Change</h5>
+              <p>Fostering creativity and managing transformation</p>
+            </div>
+          </div>
+          <div class="comp-item">
+            <div class="comp-icon">🌍</div>
+            <div>
+              <h5>Global Perspective</h5>
+              <p>Cross-cultural management and global strategy</p>
+            </div>
+          </div>
+          <div class="comp-item">
+            <div class="comp-icon">📜</div>
+            <div>
+              <h5>Professional Recognition</h5>
+              <p>Structured career progression and global credibility</p>
+            </div>
+          </div>
+          <div class="comp-item">
+            <div class="comp-icon">🤝</div>
+            <div>
+              <h5>Network Access</h5>
+              <p>International benchmarking and professional networks</p>
+            </div>
+          </div>
+        </div>
+        <a href="app.html" class="btn-dark" style="margin-top:28px;">Enrol Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS STRIP ===== -->
+<div class="stats-strip">
+  <div class="inner">
+    <div class="stat-item reveal">
+      <span class="stat-num">5</span>
+      <span class="stat-label">Progressive Levels</span>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-num">30</span>
+      <span class="stat-label">Specialised Modules</span>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-num">4</span>
+      <span class="stat-label">Award Designations</span>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-num">70+</span>
+      <span class="stat-label">Countries Recognised</span>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Globally Benchmarked</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 5-LEVEL PATHWAY ===== -->
+<section class="pathway-section">
+  <div class="container">
+    <div class="reveal" style="max-width:640px; margin-bottom:40px;">
+      <p class="section-tag">5-Level, 6-Module Framework</p>
+      <h2 class="section-title">CIML Qualification Pathway</h2>
+      <p class="section-lead">Navigate each level at your own pace. Each level builds progressively on the last, with eligibility requirements ensuring you are suitably prepared before advancing.</p>
+    </div>
+    <!-- Tabs -->
+    <div class="pathway-tabs reveal">
+      <div class="ptab active" onclick="showLevel(0)">
+        <p class="tab-level">Level 1</p>
+        <p class="tab-name">Foundation</p>
+        <span class="tab-badge">Certificate</span>
+      </div>
+      <div class="ptab" onclick="showLevel(1)">
+        <p class="tab-level">Level 2</p>
+        <p class="tab-name">Intermediate</p>
+        <span class="tab-badge">Diploma</span>
+      </div>
+      <div class="ptab" onclick="showLevel(2)">
+        <p class="tab-level">Level 3</p>
+        <p class="tab-name">Advanced</p>
+        <span class="tab-badge">Adv. Diploma</span>
+      </div>
+      <div class="ptab" onclick="showLevel(3)">
+        <p class="tab-level">Level 4</p>
+        <p class="tab-name">Expert</p>
+        <span class="tab-badge">Exec. Diploma</span>
+      </div>
+      <div class="ptab" onclick="showLevel(4)">
+        <p class="tab-level">Level 5</p>
+        <p class="tab-name">Mastery</p>
+        <span class="tab-badge">Mastery / FCIML</span>
+      </div>
+    </div>
+
+    <!-- Level Panels -->
+    <div class="level-panels">
+
+      <!-- Level 1 -->
+      <div class="level-panel active" id="level-0">
+        <div class="level-card">
+          <div class="level-card-head" data-level="1">
+            <div class="level-num-badge">1</div>
+            <div class="level-card-head-text">
+              <p class="level-sub">Level 1 · Foundation Pathway</p>
+              <h3>Foundation Pathway</h3>
+              <span class="level-award">🎓 Award: Certificate in Management &amp; Leadership</span>
+            </div>
+          </div>
+          <div class="level-card-body">
+            <div class="modules-col">
+              <h4>6 Core Modules</h4>
+              <div class="module-list">
+                <div class="module-item"><div class="module-num">1</div><span>Principles of Management and Leadership</span></div>
+                <div class="module-item"><div class="module-num">2</div><span>Business Communication</span></div>
+                <div class="module-item"><div class="module-num">3</div><span>Fundamentals of Economics</span></div>
+                <div class="module-item"><div class="module-num">4</div><span>Accounting Fundamentals</span></div>
+                <div class="module-item"><div class="module-num">5</div><span>Information Systems</span></div>
+                <div class="module-item"><div class="module-num">6</div><span>Business Law</span></div>
+              </div>
+            </div>
+            <div class="eligibility-col">
+              <h4>Eligibility &amp; Outcome</h4>
+              <div class="eligibility-box">
+                <div class="elig-item"><span class="elig-icon">✓</span><span>Open to graduates, diploma holders, or working professionals with a minimum of 1 year work experience (preferred)</span></div>
+                <div class="elig-item"><span class="elig-icon">✓</span><span>No prior management qualification required</span></div>
+                <div class="elig-item"><span class="elig-icon">✓</span><span>Ideal for those starting in management and leadership or exploring a career in this domain</span></div>
+                <div class="elig-item"><span class="elig-icon">🏆</span><span>Graduates receive a <strong>Certificate in Management &amp; Leadership</strong> upon successful completion</span></div>
+                <div class="elig-item"><span class="elig-icon">→</span><span>Eligible to progress to Level 2: Intermediate Pathway</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level 2 -->
+      <div class="level-panel" id="level-1">
+        <div class="level-card">
+          <div class="level-card-head" data-level="2">
+            <div class="level-num-badge">2</div>
+            <div class="level-card-head-text">
+              <p class="level-sub">Level 2 · Intermediate Pathway</p>
+              <h3>Intermediate Pathway</h3>
+              <span class="level-award">🎓 Award: Diploma in Management &amp; Leadership</span>
+            </div>
+          </div>
+          <div class="level-card-body">
+            <div class="modules-col">
+              <h4>6 Core Modules</h4>
+              <div class="module-list">
+                <div class="module-item"><div class="module-num">1</div><span>Operations and Project Management</span></div>
+                <div class="module-item"><div class="module-num">2</div><span>Human Resource Management</span></div>
+                <div class="module-item"><div class="module-num">3</div><span>Financial Management Basics</span></div>
+                <div class="module-item"><div class="module-num">4</div><span>Management Accounting</span></div>
+                <div class="module-item"><div class="module-num">5</div><span>Logistics and Supply Chain Management</span></div>
+                <div class="module-item"><div class="module-num">6</div><span>Decision Making and Problem Solving</span></div>
+              </div>
+            </div>
+            <div class="eligibility-col">
+              <h4>Eligibility &amp; Outcome</h4>
+              <div class="eligibility-box">
+                <div class="elig-item"><span class="elig-icon">✓</span><span>Completion of Level 1 (Foundation) or equivalent professional experience of 2–3 years</span></div>
+                <div class="elig-item"><span class="elig-icon">✓</span><span>Knowledge of basic management and accounting concepts is recommended</span></div>
+                <div class="elig-item"><span class="elig-icon">✓</span><span>Suited for professionals seeking applied management skills and project leadership experience</span></div>
+                <div class="elig-item"><span class="elig-icon">🏆</span><span>Graduates receive a <strong>Diploma in Management &amp; Leadership</strong> upon successful completion</span></div>
+                <div class="elig-item"><span class="elig-icon">→</span><span>Eligible to progress to Level 3: Advanced Pathway</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level 3 -->
+      <div class="level-panel" id="level-2">
+        <div class="level-card">
+          <div class="level-card-head" data-level="3">
+            <div class="level-num-badge">3</div>
+            <div class="level-card-head-text">
+              <p class="level-sub">Level 3 · Advanced Pathway</p>
+              <h3>Advanced Pathway</h3>
+              <span class="level-award">🎓 Award: Advanced Diploma in Management &amp; Leadership</span>
+            </div>
+          </div>
+          <div class="level-card-body">
+            <div class="modules-col">
+              <h4>6 Core Modules</h4>
+              <div class="module-list">
+                <div class="module-item"><div class="module-num">1</div><span>Strategic &amp; Change Management</span></div>
+                <div class="module-item"><div class="module-num">2</div><span>Leadership in Organizations</span></div>
+                <div class="module-item"><div class="module-num">3</div><span>Marketing and Customer Relationship Management</span></div>
+                <div class="module-item"><div class="module-num">4</div><span>Business Intelligence &amp; Analytics</span></div>
+                <div class="module-item"><div class="module-num">5</div><span>Global Business Environment</span></div>
+                <div class="module-item"><div class="module-num">6</div><span>Advanced Accounting</span></div>
+              </div>
+            </div>
+            <div class="eligibility-col">
+              <h4>Eligibility &amp; Outcome</h4>
+              <div class="eligibility-box">
+                <div class="elig-item"><span class="elig-icon">✓</span><span>Completion of Level 2 (Intermediate) or equivalent professional experience of 3–5 years in management/leadership roles</span></div>
+                <div class="elig-item"><span class="elig-icon">✓</span><span>Applicants should have a solid foundation in managerial functions and decision-making</span></div>
+                <div class="elig-item"><span class="elig-icon">✓</span><span>Designed for mid-level managers, departmental heads, and senior professionals</span></div>
+                <div class="elig-item"><span class="elig-icon">🏆</span><span>Graduates receive an <strong>Advanced Diploma in Management &amp; Leadership</strong> upon successful completion</span></div>
+                <div class="elig-item"><span class="elig-icon">→</span><span>Eligible to progress to Level 4: Expert Pathway</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level 4 -->
+      <div class="level-panel" id="level-3">
+        <div class="level-card">
+          <div class="level-card-head" data-level="4">
+            <div class="level-num-badge">4</div>
+            <div class="level-card-head-text">
+              <p class="level-sub">Level 4 · Expert Pathway</p>
+              <h3>Expert Pathway</h3>
+              <span class="level-award">🎓 Award: Executive Diploma in Management &amp; Leadership</span>
+            </div>
+          </div>
+          <div class="level-card-body">
+            <div class="modules-col">
+              <h4>6 Core Modules</h4>
+              <div class="module-list">
+                <div class="module-item"><div class="module-num">1</div><span>Corporate Finance and Risk Management</span></div>
+                <div class="module-item"><div class="module-num">2</div><span>Advanced Strategic Leadership</span></div>
+                <div class="module-item"><div class="module-num">3</div><span>Innovation and Change Management</span></div>
+                <div class="module-item"><div class="module-num">4</div><span>Forensic Management</span></div>
+                <div class="module-item"><div class="module-num">5</div><span>Sustainability and Corporate Social Responsibility</span></div>
+                <div class="module-item"><div class="module-num">6</div><span>Corporate Governance &amp; Strategic Risk Management</span></div>
+              </div>
+            </div>
+            <div class="eligibility-col">
+              <h4>Eligibility &amp; Outcome</h4>
+              <div class="eligibility-box">
+                <div class="elig-item"><span class="elig-icon">✓</span><span>Completion of Level 3 (Advanced) or 5+ years of senior management experience</span></div>
+                <div class="elig-item"><span class="elig-icon">✓</span><span>Open to professionals in executive, strategic, or senior leadership roles</span></div>
+                <div class="elig-item"><span class="elig-icon">✓</span><span>Focused on governance, forensic management, corporate finance, and strategic risk</span></div>
+                <div class="elig-item"><span class="elig-icon">🏆</span><span>Graduates receive an <strong>Executive Diploma in Management &amp; Leadership</strong> upon successful completion</span></div>
+                <div class="elig-item"><span class="elig-icon">→</span><span>Eligible to progress to Level 5: Mastery Pathway</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level 5 -->
+      <div class="level-panel" id="level-4">
+        <div class="level-card">
+          <div class="level-card-head" data-level="5">
+            <div class="level-num-badge" style="background: var(--gold);">5</div>
+            <div class="level-card-head-text">
+              <p class="level-sub">Level 5 · Mastery Pathway</p>
+              <h3>Mastery Pathway</h3>
+              <span class="level-award">🎓 Award: Mastery Designation · Eligible for FCIML</span>
+            </div>
+          </div>
+          <div class="level-card-body">
+            <div class="modules-col">
+              <h4>6 Core Modules</h4>
+              <div class="module-list">
+                <div class="module-item"><div class="module-num" style="background:var(--gold);">1</div><span>Leadership Excellence and Mentorship</span></div>
+                <div class="module-item"><div class="module-num" style="background:var(--gold);">2</div><span>Global Strategic Management</span></div>
+                <div class="module-item"><div class="module-num" style="background:var(--gold);">3</div><span>Advanced Organizational Development</span></div>
+                <div class="module-item"><div class="module-num" style="background:var(--gold);">4</div><span>Innovation, Entrepreneurship, and Corporate Strategy</span></div>
+                <div class="module-item"><div class="module-num" style="background:var(--gold);">5</div><span>Professional Ethics, Policy, and Governance</span></div>
+                <div class="module-item"><div class="module-num" style="background:var(--gold);">6</div><span>Global Leadership &amp; Diplomacy</span></div>
+              </div>
+            </div>
+            <div class="eligibility-col">
+              <h4>Eligibility &amp; Outcome</h4>
+              <div class="eligibility-box">
+                <div class="elig-item"><span class="elig-icon">✓</span><span>Completion of Level 4 (Expert) or 10+ years of senior/executive experience</span></div>
+                <div class="elig-item"><span class="elig-icon">✓</span><span>Candidates may also qualify through equivalent professional qualifications or distinguished leadership achievements</span></div>
+                <div class="elig-item"><span class="elig-icon">✓</span><span>No exemptions granted for Level 5 modules without demonstrated executive leadership experience</span></div>
+                <div class="elig-item"><span class="elig-icon">🏆</span><span>Graduates receive the <strong>Mastery Designation</strong> and are eligible for <strong>Fellowship (FCIML)</strong> upon successful completion</span></div>
+                <div class="elig-item"><span class="elig-icon">🌟</span><span>Highest qualification level — positions holders as global leaders and sector authorities</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /level-panels -->
+  </div>
+</section>
+
+<!-- ===== GRADING SECTION ===== -->
+<section class="grading-section">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:44px;">
+      <p class="section-tag">Grading &amp; Assessment</p>
+      <h2 class="section-title">Grading System &amp; Level Awards</h2>
+    </div>
+    <div class="grading-grid">
+      <div class="reveal">
+        <p style="font-size:0.92rem; color:var(--muted); margin-bottom:20px; line-height:1.7;">CIML uses a standardised grading system aligned with international professional qualifications, ensuring consistent and transparent evaluation of every candidate.</p>
+        <table class="grade-table">
+          <thead>
+            <tr>
+              <th>Grade</th>
+              <th>Score Range</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge-distinction">Distinction</span></td>
+              <td>85–100%</td>
+              <td>Exceptional understanding, application, and leadership competence</td>
+            </tr>
+            <tr>
+              <td><span class="badge-merit">Merit</span></td>
+              <td>70–84%</td>
+              <td>Strong knowledge and practical application</td>
+            </tr>
+            <tr>
+              <td><span class="badge-pass">Pass</span></td>
+              <td>50–69%</td>
+              <td>Satisfactory performance meeting minimum requirements</td>
+            </tr>
+            <tr>
+              <td><span class="badge-fail">Fail</span></td>
+              <td>0–49%</td>
+              <td>Does not meet minimum standard; re-assessment required</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="reveal">
+        <h4 style="font-size:0.84rem; font-weight:600; color:var(--navy); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:20px; padding-bottom:10px; border-bottom:2px solid var(--gold); display:inline-block;">Level-Specific Awards</h4>
+        <div class="awards-list">
+          <div class="award-item">
+            <div class="award-level-badge">L1</div>
+            <div>
+              <h5>Certificate in Management &amp; Leadership</h5>
+              <p>Awarded upon successful completion of Level 1: Foundation Pathway</p>
+            </div>
+          </div>
+          <div class="award-item">
+            <div class="award-level-badge">L2</div>
+            <div>
+              <h5>Diploma in Management &amp; Leadership</h5>
+              <p>Awarded upon successful completion of Level 2: Intermediate Pathway</p>
+            </div>
+          </div>
+          <div class="award-item">
+            <div class="award-level-badge">L3</div>
+            <div>
+              <h5>Advanced Diploma in Management &amp; Leadership</h5>
+              <p>Awarded upon successful completion of Level 3: Advanced Pathway</p>
+            </div>
+          </div>
+          <div class="award-item">
+            <div class="award-level-badge">L4</div>
+            <div>
+              <h5>Executive Diploma in Management &amp; Leadership</h5>
+              <p>Awarded upon successful completion of Level 4: Expert Pathway</p>
+            </div>
+          </div>
+          <div class="award-item" style="border-color:var(--gold); background:rgba(201,151,46,0.04);">
+            <div class="award-level-badge" style="background:var(--gold);">L5</div>
+            <div>
+              <h5>Mastery Designation · FCIML Eligible</h5>
+              <p>Mastery/Fellowship designation awarded upon successful completion of Level 5: Mastery Pathway</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ASSESSMENT METHODS ===== -->
+<section class="assessment-section">
+  <div class="container">
+    <div class="reveal" style="max-width:600px;">
+      <p class="section-tag">Assessment Methods</p>
+      <h2 class="section-title">Multi-Dimensional Assessment Approach</h2>
+      <p class="section-lead">CIML evaluates candidates' theoretical knowledge, practical skills, and leadership capabilities through a comprehensive, balanced assessment framework.</p>
+    </div>
+    <div class="assessment-grid">
+      <div class="assess-card reveal">
+        <div class="assess-icon">📝</div>
+        <h4>Written Examinations</h4>
+        <p>Multiple-choice, short answer, and essay-based questions assessing theoretical understanding and conceptual application across all modules.</p>
+      </div>
+      <div class="assess-card reveal">
+        <div class="assess-icon">🗂️</div>
+        <h4>Case Studies</h4>
+        <p>Analysis of real-world business scenarios to assess the candidate's practical application of management and leadership knowledge.</p>
+      </div>
+      <div class="assess-card reveal">
+        <div class="assess-icon">🛠️</div>
+        <h4>Projects &amp; Assignments</h4>
+        <p>Individual or group projects demonstrating decision-making, strategic thinking, and practical management application in context.</p>
+      </div>
+      <div class="assess-card reveal">
+        <div class="assess-icon">🎤</div>
+        <h4>Presentations</h4>
+        <p>Oral presentations and defence of solutions to business challenges, evaluating communication, analytical, and leadership competencies.</p>
+      </div>
+      <div class="assess-card reveal">
+        <div class="assess-icon">⚗️</div>
+        <h4>Practical Assessments</h4>
+        <p>For specialist modules — Forensic Management, Logistics &amp; Supply Chain, and Accounting — practical simulations are used to test applied skills.</p>
+      </div>
+      <div class="assess-card reveal">
+        <div class="assess-icon">🔁</div>
+        <h4>Re-sit Opportunities</h4>
+        <p>Assessments can be taken once per module per examination period. Re-sit opportunities are available for candidates who do not meet the passing criteria.</p>
+      </div>
+    </div>
+    <div class="weighting-box reveal" style="margin-top:40px;">
+      <h4>Assessment Weighting</h4>
+      <div class="weight-bar-row">
+        <span class="weight-label">Written Examinations</span>
+        <div class="weight-track"><div class="weight-fill" style="width:40%"></div></div>
+        <span class="weight-pct">40%</span>
+      </div>
+      <div class="weight-bar-row">
+        <span class="weight-label">Case Studies / Projects</span>
+        <div class="weight-track"><div class="weight-fill" style="width:35%; background:var(--gold-lt);"></div></div>
+        <span class="weight-pct">35%</span>
+      </div>
+      <div class="weight-bar-row">
+        <span class="weight-label">Presentations / Practical Work</span>
+        <div class="weight-track"><div class="weight-fill" style="width:25%; background:rgba(240,200,106,0.7);"></div></div>
+        <span class="weight-pct">25%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXEMPTIONS ===== -->
+<section class="exemptions-section">
+  <div class="container">
+    <div class="reveal" style="max-width:640px; margin-bottom:12px;">
+      <p class="section-tag">Exemptions Policy</p>
+      <h2 class="section-title">Recognising Prior Learning &amp; Experience</h2>
+      <p class="section-lead">CIML acknowledges that many candidates possess relevant academic qualifications, professional certifications, or extensive work experience. Exemption pathways allow eligible candidates to bypass certain modules or levels while maintaining the rigour and credibility of the certification.</p>
+    </div>
+    <div class="exemption-grid">
+      <div class="exemption-card reveal">
+        <div class="exemption-head">
+          <div class="e-icon">🎓</div>
+          <h3>Academic Qualifications</h3>
+          <p class="e-tag">Category A</p>
+        </div>
+        <div class="exemption-body">
+          <p>Undergraduate or postgraduate degrees in management, business administration, finance, accounting, logistics, or related fields may qualify for module-level exemptions.</p>
+          <ul>
+            <li>Professional diplomas from recognised institutions (e.g., ACCA, CPA, CIMA, PMP, MBA) may be considered</li>
+            <li>Exemptions granted on a module-by-module basis based on curriculum alignment</li>
+            <li>Official transcripts and certificates required as supporting documentation</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exemption-card reveal">
+        <div class="exemption-head">
+          <div class="e-icon">📋</div>
+          <h3>Professional Certifications</h3>
+          <p class="e-tag">Category B</p>
+        </div>
+        <div class="exemption-body">
+          <p>Recognised global certifications in management, leadership, accounting, project management, or logistics may qualify for module exemptions.</p>
+          <ul>
+            <li>ACCA or CIMA → exemptions in Accounting/Financial Management modules</li>
+            <li>PMP → exemption in Operations &amp; Project Management</li>
+            <li>CSCP → exemption in Logistics &amp; Supply Chain Management</li>
+            <li>Other globally recognised certifications evaluated on merit</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exemption-card reveal">
+        <div class="exemption-head">
+          <div class="e-icon">💼</div>
+          <h3>Work Experience</h3>
+          <p class="e-tag">Category C</p>
+        </div>
+        <div class="exemption-body">
+          <p>Candidates with extensive professional experience — typically 5+ years in relevant management or leadership roles — may apply for module-level or level-level exemptions.</p>
+          <ul>
+            <li>Experience assessed through detailed CV/résumé</li>
+            <li>Job descriptions and professional responsibilities documentation</li>
+            <li>Supporting letters from employers or professional referees</li>
+            <li>Subject to CIML Exemption Committee review and approval</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <!-- Exemption Process -->
+    <div class="exemption-process reveal">
+      <h4>Exemption Application Process</h4>
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="process-step-num">1</div>
+          <h5>Application</h5>
+          <p>Submit a formal Exemption Request Form with evidence of prior qualifications or professional experience.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-step-num">2</div>
+          <h5>Documentation</h5>
+          <p>Provide official transcripts, certificates, and/or letters verifying work experience and professional achievements.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-step-num">3</div>
+          <h5>Evaluation</h5>
+          <p>The CIML Exemption Committee reviews applications and determines eligibility on a case-by-case basis.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-step-num">4</div>
+          <h5>Notification</h5>
+          <p>Candidates are informed of exemptions granted and any remaining modules required for their chosen level.</p>
+        </div>
+      </div>
+    </div>
+    <!-- Notes -->
+    <div class="exemption-notes reveal">
+      <h4>📌 Important Exemption Guidelines</h4>
+      <div class="note-grid">
+        <div class="note-item"><span class="note-icon">›</span><span>Exemptions are module-specific; candidates may be required to complete other modules at the same level</span></div>
+        <div class="note-item"><span class="note-icon">›</span><span>Exempted modules do not count towards the overall grade but are recognised as meeting the competency requirement</span></div>
+        <div class="note-item"><span class="note-icon">›</span><span>Exemptions are valid for 3–5 years; remaining modules must be completed within the validity period</span></div>
+        <div class="note-item"><span class="note-icon">›</span><span>No exemptions granted for Level 5 (Mastery) modules without demonstrated executive leadership experience</span></div>
+        <div class="note-item"><span class="note-icon">›</span><span>Apply for exemptions before registering for your level to avoid unnecessary fees</span></div>
+        <div class="note-item"><span class="note-icon">›</span><span>All exemptions are at the discretion of CIML and subject to committee approval</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CPD CONNECTION ===== -->
+<section class="cpd-section">
+  <div class="container">
+    <div style="text-align:center; max-width:580px; margin:0 auto;" class="reveal">
+      <p class="section-tag" style="justify-content:center;">Continuous Professional Development</p>
+      <h2 class="section-title">CPD &amp; the Qualification Framework</h2>
+    </div>
+    <div class="cpd-grid">
+      <div class="cpd-text reveal">
+        <p>CIML members are required to complete minimum CPD hours annually to maintain membership status and professional certification. CPD ensures that framework graduates remain current with emerging management practices, technology, and evolving global standards — extending the value of your qualification well beyond completion.</p>
+        <p>CPD activities include workshops, webinars, conferences, research publications, and mentoring. Completion is mandatory for MCIML and FCIML members and reinforces the professional standing earned through the Qualification Framework.</p>
+        <a href="cpd.html" class="btn-primary" style="margin-top:8px;">Learn About CPD</a>
+      </div>
+      <div class="cpd-cards reveal">
+        <div class="cpd-card">
+          <div class="cc-icon">📚</div>
+          <h4>Workshops &amp; Webinars</h4>
+          <p>Accredited structured learning activities earning CPD hours towards annual requirements</p>
+        </div>
+        <div class="cpd-card">
+          <div class="cc-icon">🔬</div>
+          <h4>Research &amp; Publications</h4>
+          <p>Contributing papers, articles, or case studies to professional and academic discourse</p>
+        </div>
+        <div class="cpd-card">
+          <div class="cc-icon">🤝</div>
+          <h4>Mentoring &amp; Coaching</h4>
+          <p>Guiding peers and junior members as part of structured mentoring programmes</p>
+        </div>
+        <div class="cpd-card">
+          <div class="cc-icon">🌐</div>
+          <h4>Conferences &amp; Events</h4>
+          <p>Attending or presenting at professional forums, industry summits, and CIML events</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CERTIFICATION & RECOGNITION ===== -->
+<section class="recognition-section">
+  <div class="container">
+    <div style="text-align:center; max-width:580px; margin:0 auto;" class="reveal">
+      <p class="section-tag" style="justify-content:center;">Certification &amp; Recognition</p>
+      <h2 class="section-title">What Your CIML Qualification Delivers</h2>
+    </div>
+    <div class="recog-grid">
+      <div class="recog-card reveal">
+        <div class="recog-icon">🌍</div>
+        <h4>Global Recognition</h4>
+        <p>CIML credentials are globally recognised and aligned with international management and leadership standards, providing professional credibility across 70+ countries.</p>
+      </div>
+      <div class="recog-card reveal">
+        <div class="recog-icon">📈</div>
+        <h4>Career Progression</h4>
+        <p>Enable career advancement, access to executive networks, and eligibility for higher levels within CIML — from Certificate through to Fellowship (FCIML).</p>
+      </div>
+      <div class="recog-card reveal">
+        <div class="recog-icon">🤝</div>
+        <h4>Membership Grades</h4>
+        <p>Qualification levels are aligned with CIML membership grades — Associate, Member, and Fellow — each reflecting your level of expertise and professional contribution.</p>
+      </div>
+      <div class="recog-card reveal">
+        <div class="recog-icon">🏆</div>
+        <h4>Fellowship (FCIML)</h4>
+        <p>Level 5 graduates with distinguished professional achievements are eligible for the highest CIML designation — Fellow of the Chartered Institute of Management &amp; Leadership.</p>
+      </div>
+      <div class="recog-card reveal">
+        <div class="recog-icon">🔗</div>
+        <h4>Partner Institutions</h4>
+        <p>Collaborations with global professional and academic institutions give members access to cutting-edge research, international benchmarking, and exclusive networking.</p>
+      </div>
+      <div class="recog-card reveal">
+        <div class="recog-icon">📜</div>
+        <h4>Official Credentials</h4>
+        <p>Upon completing each level, candidates receive official CIML credentials demonstrating mastery of managerial and leadership competencies at that stage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DOWNLOAD SYLLABUS ===== -->
+<div class="download-strip">
+  <div class="container">
+    <div class="download-inner reveal">
+      <div class="download-text">
+        <h3>Download the CIML Qualification Framework Syllabus</h3>
+        <p>Access the full module-by-module syllabus for all five levels of the CIML Qualification Framework. Review learning outcomes, assessment methods, and eligibility requirements in detail before enrolling.</p>
+      </div>
+      <div class="download-btns">
+        <a href="assets/documents/Management-Leadership-Syllabus.pdf" target="_blank" rel="noopener" class="btn-primary">⬇ Download Syllabus</a>
+        <a href="app.html" class="btn-outline-gold">Apply Now</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CTA BANNER ===== -->
+<div class="cta-banner">
+  <div class="container inner">
+    <div>
+      <h2>Begin Your CIML Qualification Journey Today</h2>
+      <p>Enrol — Empower — Excel. From Foundation to Mastery, your pathway to global leadership excellence starts here.</p>
+    </div>
+    <a href="app.html" class="btn-primary" style="white-space:nowrap; flex-shrink:0;">Apply Now</a>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-logo-wrap">
+            <img src="assets/logos/logo.png" alt="CIML Logo" class="footer-logo"/>
+          </div>
+          <p>The Chartered Institute of Management and Leadership (CIML, USA) is a premier professional membership organisation dedicated to advancing excellence in management and leadership worldwide.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com" target="_blank" rel="noopener" class="fsocial-icon" title="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="https://www.twitter.com" target="_blank" rel="noopener" class="fsocial-icon" title="Twitter/X"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="fsocial-icon" title="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="https://www.instagram.com" target="_blank" rel="noopener" class="fsocial-icon" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://www.youtube.com" target="_blank" rel="noopener" class="fsocial-icon" title="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="io.html">About CIML</a></li>
+            <li><a href="mg.html">Membership Grade</a></li>
+            <li><a href="mu.html">Membership Upgrade</a></li>
+            <li><a href="cms.html">Council Members</a></li>
+            <li><a href="https://cimlglobal.us/ciml/user/">Certificate Verification</a></li>
+            <li><a href="c.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Our Programmes</h4>
+          <ul>
+            <li><a href="pc.html">Professional Certification</a></li>
+            <li><a href="qf.html">Qualification Frameworks</a></li>
+            <li><a href="cpd.html">CPD Programmes</a></li>
+            <li><a href="wj.html">Why Join Us</a></li>
+            <li><a href="ans.html">Annual Subscription</a></li>
+            <li><a href="coc.html">Code of Conduct</a></li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h4>Newsletter</h4>
+          <p>Enter your email and we'll send you news and updates from CIML.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Your email address"/>
+            <button>Subscribe</button>
+          </div>
+          <div class="footer-contact-info">
+            <div class="fcontact"><span class="fcontact-icon">📍</span><span>212 N. 2nd St., STE 100 Richmond, KY 40475, USA</span></div>
+            <div class="fcontact"><span class="fcontact-icon">📞</span><span>+1 (859) 203-3256</span></div>
+            <div class="fcontact"><span class="fcontact-icon">✉</span><span>info@cimlglobal.us</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 Chartered Institute of Management and Leadership (CIML). All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="pp.html">Privacy Policy</a>
+      <a href="tu.html">Terms of Service</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  // ---- HAMBURGER ----
+  function toggleMenu() {
+    const menu = document.getElementById('navMenu');
+    const ham = document.getElementById('hamburger');
+    menu.classList.toggle('open');
+    ham.classList.toggle('active');
+    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+  }
+  document.addEventListener('click', function(e) {
+    const menu = document.getElementById('navMenu');
+    const ham = document.getElementById('hamburger');
+    if (menu.classList.contains('open') && !menu.contains(e.target) && !ham.contains(e.target)) {
+      menu.classList.remove('open');
+      ham.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  });
+
+  // ---- LEVEL TABS ----
+  function showLevel(n) {
+    document.querySelectorAll('.level-panel').forEach((p, i) => p.classList.toggle('active', i === n));
+    document.querySelectorAll('.ptab').forEach((t, i) => t.classList.toggle('active', i === n));
+  }
+
+  // ---- SCROLL REVEAL ----
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

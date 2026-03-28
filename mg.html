@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Membership Grade – CIML | Chartered Institute of Management & Leadership</title>
+  <link rel="icon" href="assets/logos/logo.png" type="image/png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy:   #0b1e3d;
+      --gold:   #c9972e;
+      --gold-lt:#f0c86a;
+      --white:  #ffffff;
+      --off:    #f5f5f0;
+      --text:   #2d2d2d;
+      --muted:  #6b7280;
+      --border: #e0ddd6;
+      --radius: 6px;
+      --transition: 0.3s ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* TOP BAR */
+    .topbar { background: var(--navy); color: rgba(255,255,255,0.75); font-size: 0.78rem; padding: 6px 0; }
+    .topbar .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .topbar a { color: rgba(255,255,255,0.75); transition: color var(--transition); }
+    .topbar a:hover { color: var(--gold-lt); }
+    .topbar .left { display: flex; gap: 20px; align-items: center; }
+    .topbar .right { display: flex; gap: 16px; align-items: center; }
+    .topbar .social-icons { display: flex; gap: 10px; }
+    .topbar .social-icons a { color: rgba(255,255,255,0.7); display: flex; align-items: center; transition: color var(--transition); }
+    .topbar .social-icons a:hover { color: var(--gold-lt); }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* HEADER */
+    header { background: var(--white); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; max-width: 1200px; margin: 0 auto; }
+    .nav-brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .nav-brand img { height: 58px; width: auto; object-fit: contain; }
+    .nav-brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .nav-brand-text .acronym { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 700; color: var(--navy); letter-spacing: 0.04em; line-height: 1; }
+    .nav-brand-text .fullname { font-family: 'Cormorant Garamond', serif; font-size: 0.82rem; font-weight: 600; color: var(--navy); text-transform: uppercase; letter-spacing: 0.12em; line-height: 1.3; }
+    .nav-menu { display: flex; align-items: center; gap: 4px; }
+    .nav-menu > li { position: relative; }
+    .nav-menu > li > a { display: block; padding: 10px 14px; font-size: 0.88rem; font-weight: 500; color: var(--navy); border-radius: var(--radius); transition: all var(--transition); white-space: nowrap; }
+    .nav-menu > li > a:hover, .nav-menu > li.active > a { color: var(--gold); }
+    .dropdown { position: absolute; top: 100%; left: 0; background: var(--white); min-width: 220px; border-top: 3px solid var(--gold); box-shadow: 0 8px 28px rgba(0,0,0,0.12); border-radius: 0 0 var(--radius) var(--radius); opacity: 0; visibility: hidden; transform: translateY(8px); transition: all 0.25s ease; z-index: 999; }
+    .nav-menu > li:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+    .dropdown li a { display: block; padding: 10px 18px; font-size: 0.84rem; color: var(--text); border-bottom: 1px solid var(--border); transition: all var(--transition); }
+    .dropdown li:last-child a { border-bottom: none; }
+    .dropdown li a:hover { background: var(--off); color: var(--gold); padding-left: 24px; }
+    .btn-portal { background: var(--gold); color: var(--white) !important; padding: 10px 22px !important; border-radius: 30px; font-weight: 600; letter-spacing: 0.02em; transition: background var(--transition), transform var(--transition); }
+    .btn-portal:hover { background: var(--navy) !important; transform: translateY(-1px); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; border-radius: 6px; z-index: 1001; position: relative; }
+    .hamburger span { display: block; width: 24px; height: 2.5px; background: var(--navy); border-radius: 2px; transition: all 0.3s; }
+    .hamburger.active { background: rgba(11,30,61,0.08); border: 1.5px solid rgba(11,30,61,0.2); }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* PAGE HERO */
+    .page-hero { background: linear-gradient(135deg, var(--navy) 0%, #173060 60%, #0e2a55 100%); padding: 80px 0 70px; position: relative; overflow: hidden; }
+    .page-hero::before { content: ''; position: absolute; width: 500px; height: 500px; border-radius: 50%; border: 70px solid rgba(201,151,46,0.08); top: -160px; right: -100px; }
+    .page-hero::after { content: ''; position: absolute; width: 300px; height: 300px; border-radius: 50%; border: 50px solid rgba(201,151,46,0.05); bottom: -100px; left: 10%; }
+    .page-hero .container { position: relative; z-index: 1; }
+    .breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: rgba(255,255,255,0.55); margin-bottom: 20px; }
+    .breadcrumb a { color: rgba(255,255,255,0.55); transition: color var(--transition); }
+    .breadcrumb a:hover { color: var(--gold-lt); }
+    .breadcrumb .sep { color: var(--gold); }
+    .page-hero-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); margin-bottom: 16px; }
+    .page-hero-tag::before { content: ''; display: block; width: 30px; height: 2px; background: var(--gold); }
+    .page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); color: var(--white); line-height: 1.2; margin-bottom: 16px; }
+    .page-hero p { color: rgba(255,255,255,0.72); font-size: 1.02rem; line-height: 1.75; max-width: 660px; }
+
+    /* GRADE OVERVIEW STRIP */
+    .grade-strip { background: var(--navy); }
+    .grade-strip-inner { display: flex; }
+    .grade-chip { flex: 1; padding: 26px 20px; text-align: center; border-right: 1px solid rgba(255,255,255,0.1); cursor: pointer; transition: all var(--transition); text-decoration: none; display: block; }
+    .grade-chip:last-child { border-right: none; }
+    .grade-chip:hover, .grade-chip.active { background: rgba(201,151,46,0.15); border-bottom: 3px solid var(--gold); }
+    .grade-chip .abbr { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--gold); display: block; line-height: 1; margin-bottom: 5px; }
+    .grade-chip .name { font-size: 0.74rem; color: rgba(255,255,255,0.65); text-transform: uppercase; letter-spacing: 0.09em; }
+
+    /* SECTION COMMONS */
+    .section-tag { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .section-tag::before { content: ''; display: block; width: 30px; height: 2px; background: var(--gold); }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--navy); line-height: 1.25; margin-bottom: 14px; }
+
+    /* GRADE BLOCKS */
+    .grade-block { padding: 80px 0; }
+    .grade-block:nth-child(even) { background: var(--off); }
+
+    /* Grade header */
+    .grade-header { display: flex; align-items: flex-start; gap: 28px; margin-bottom: 44px; flex-wrap: wrap; }
+    .grade-badge {
+      background: var(--navy);
+      border-radius: 10px;
+      padding: 22px 28px;
+      text-align: center;
+      min-width: 160px;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .grade-badge.gold-bg { background: var(--gold); }
+    .grade-badge.dark-gold { background: linear-gradient(135deg, #7a5a1a, #c9972e); }
+    .grade-badge::before { content: ''; position: absolute; width: 100px; height: 100px; border-radius: 50%; border: 16px solid rgba(255,255,255,0.07); top: -30px; right: -30px; }
+    .grade-badge .desig { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--white); display: block; line-height: 1; margin-bottom: 4px; }
+    .grade-badge .grade-name { font-size: 0.72rem; color: rgba(255,255,255,0.8); text-transform: uppercase; letter-spacing: 0.1em; }
+    .grade-intro { flex: 1; }
+    .grade-intro .purpose-label { font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 6px; }
+    .grade-intro h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 2.5vw, 2rem); color: var(--navy); line-height: 1.25; margin-bottom: 12px; }
+    .grade-intro p { color: var(--muted); font-size: 0.96rem; line-height: 1.78; }
+
+    /* Three-col layout inside grade */
+    .grade-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 32px; }
+    .grade-col-card { background: var(--white); border-radius: 8px; padding: 24px 20px; border-top: 3px solid var(--gold); box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .grade-block:nth-child(even) .grade-col-card { background: var(--white); }
+    .grade-col-card h4 { font-size: 0.88rem; font-weight: 600; color: var(--navy); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .grade-col-card h4 .cicon { width: 28px; height: 28px; background: rgba(201,151,46,0.12); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; }
+    .grade-col-card ul { display: flex; flex-direction: column; gap: 8px; }
+    .grade-col-card ul li { font-size: 0.82rem; color: var(--muted); display: flex; align-items: flex-start; gap: 8px; line-height: 1.6; }
+    .grade-col-card ul li::before { content: '›'; color: var(--gold); font-size: 1rem; flex-shrink: 0; }
+
+    /* Eligibility & Application two-col */
+    .grade-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
+    .elig-box { background: var(--navy); border-radius: 8px; padding: 28px 24px; }
+    .elig-box h4 { font-size: 0.88rem; font-weight: 600; color: var(--gold); margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.1em; display: flex; align-items: center; gap: 8px; }
+    .elig-box ul { display: flex; flex-direction: column; gap: 10px; }
+    .elig-box ul li { font-size: 0.83rem; color: rgba(255,255,255,0.7); display: flex; align-items: flex-start; gap: 9px; line-height: 1.6; }
+    .elig-box ul li::before { content: '✓'; color: var(--gold); font-size: 0.85rem; flex-shrink: 0; margin-top: 1px; }
+    .app-box { background: var(--white); border-radius: 8px; padding: 28px 24px; border: 1px solid var(--border); }
+    .grade-block:nth-child(even) .app-box { background: var(--off); border: 1px solid var(--border); }
+    .app-box h4 { font-size: 0.88rem; font-weight: 600; color: var(--navy); margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.1em; display: flex; align-items: center; gap: 8px; }
+    .app-steps { display: flex; flex-direction: column; gap: 12px; }
+    .app-step { display: flex; align-items: flex-start; gap: 12px; }
+    .step-num { width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: var(--white); font-size: 0.75rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .step-text { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+    .step-text strong { color: var(--navy); font-weight: 600; }
+
+    /* CPD bar */
+    .cpd-bar { display: flex; align-items: center; gap: 20px; background: rgba(201,151,46,0.08); border: 1px solid rgba(201,151,46,0.2); border-radius: 8px; padding: 18px 24px; margin-bottom: 32px; flex-wrap: wrap; }
+    .cpd-bar .cpd-hrs { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--gold); flex-shrink: 0; }
+    .cpd-bar .cpd-txt strong { color: var(--navy); font-size: 0.9rem; display: block; margin-bottom: 2px; }
+    .cpd-bar .cpd-txt span { color: var(--muted); font-size: 0.82rem; }
+
+    /* Progression arrow */
+    .progression-row {
+      display: flex; align-items: center; gap: 0;
+      background: var(--navy); border-radius: 8px; overflow: hidden;
+      margin-bottom: 0;
+    }
+    .prog-from, .prog-to { flex: 1; padding: 18px 22px; }
+    .prog-from { border-right: 1px solid rgba(255,255,255,0.1); }
+    .prog-from .plabel, .prog-to .plabel { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.5); margin-bottom: 4px; }
+    .prog-from .pval, .prog-to .pval { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--gold); font-weight: 700; }
+    .prog-arrow { padding: 0 20px; color: var(--gold); font-size: 1.5rem; flex-shrink: 0; }
+    .prog-req { flex: 2; padding: 18px 22px; border-left: 1px solid rgba(255,255,255,0.1); }
+    .prog-req .plabel { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.5); margin-bottom: 4px; }
+    .prog-req .pval { font-size: 0.84rem; color: rgba(255,255,255,0.75); line-height: 1.55; }
+
+    /* Assessment matrix table */
+    .matrix-table { width: 100%; border-collapse: collapse; margin-top: 20px; background: var(--white); border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .grade-block:nth-child(even) .matrix-table { background: var(--white); }
+    .matrix-table th { background: var(--navy); color: var(--gold); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 12px 16px; text-align: left; }
+    .matrix-table td { padding: 11px 16px; font-size: 0.83rem; color: var(--text); border-bottom: 1px solid var(--border); }
+    .matrix-table tr:last-child td { border-bottom: none; }
+    .matrix-table tr:hover td { background: var(--off); }
+    .weight-pill { display: inline-block; background: rgba(201,151,46,0.12); color: var(--gold); font-weight: 700; font-size: 0.78rem; padding: 2px 10px; border-radius: 20px; }
+
+    /* COMPARISON TABLE */
+    .compare-section { background: var(--off); padding: 80px 0; }
+    .compare-table-wrap { overflow-x: auto; margin-top: 44px; }
+    .compare-table { width: 100%; border-collapse: collapse; min-width: 700px; }
+    .compare-table th { background: var(--navy); color: var(--white); padding: 14px 16px; font-size: 0.82rem; text-align: left; }
+    .compare-table th:first-child { color: var(--gold-lt); }
+    .compare-table td { padding: 13px 16px; font-size: 0.83rem; border-bottom: 1px solid var(--border); vertical-align: top; background: var(--white); }
+    .compare-table tr:hover td { background: #fafaf7; }
+    .compare-table .desig-col { font-family: 'Playfair Display', serif; font-weight: 700; color: var(--gold); font-size: 1rem; }
+
+    /* CTA */
+    .cta-banner { background: linear-gradient(135deg, var(--navy) 60%, #173060); position: relative; overflow: hidden; padding: 80px 0; }
+    .cta-banner::before { content: ''; position: absolute; width: 600px; height: 600px; border-radius: 50%; border: 80px solid rgba(201,151,46,0.07); top: -200px; right: -150px; }
+    .cta-banner .inner { display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; position: relative; }
+    .cta-banner h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 2.5vw, 2.2rem); color: var(--white); max-width: 480px; line-height: 1.3; }
+    .cta-banner p { color: rgba(255,255,255,0.75); margin-top: 10px; font-size: 0.96rem; }
+    .btn-primary { background: var(--gold); color: var(--white); padding: 14px 32px; border-radius: 30px; font-weight: 600; font-size: 0.92rem; transition: all var(--transition); letter-spacing: 0.02em; display: inline-block; }
+    .btn-primary:hover { background: var(--white); color: var(--navy); }
+    .btn-dark { background: var(--navy); color: var(--white); padding: 12px 28px; border-radius: 30px; font-weight: 600; font-size: 0.88rem; display: inline-block; transition: all var(--transition); }
+    .btn-dark:hover { background: var(--gold); }
+
+    /* FOOTER */
+    footer { background: #080f1e; color: rgba(255,255,255,0.75); }
+    .footer-top { padding: 64px 0 40px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr; gap: 40px; }
+    .footer-logo-wrap { display: inline-flex; align-items: center; justify-content: center; background: var(--white); border-radius: 10px; padding: 10px 18px; margin-bottom: 18px; box-shadow: 0 4px 18px rgba(0,0,0,0.25); }
+    .footer-logo { height: 52px; width: auto; object-fit: contain; display: block; }
+    .footer-about p { font-size: 0.85rem; line-height: 1.75; color: rgba(255,255,255,0.6); max-width: 280px; }
+    .footer-social { display: flex; gap: 10px; margin-top: 20px; }
+    .fsocial-icon { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.07); display: flex; align-items: center; justify-content: center; transition: all var(--transition); color: rgba(255,255,255,0.7); }
+    .fsocial-icon:hover { background: var(--gold); color: var(--white); }
+    .footer-col h4 { font-size: 0.88rem; font-weight: 600; color: var(--white); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--gold); display: inline-block; }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a { font-size: 0.84rem; color: rgba(255,255,255,0.6); transition: all var(--transition); display: flex; align-items: center; gap: 8px; }
+    .footer-col ul li a:hover { color: var(--gold-lt); padding-left: 4px; }
+    .footer-col ul li a::before { content: '›'; color: var(--gold); font-size: 1rem; }
+    .footer-newsletter h4 { font-size: 0.88rem; font-weight: 600; color: var(--white); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--gold); display: inline-block; }
+    .footer-newsletter p { font-size: 0.83rem; color: rgba(255,255,255,0.55); margin-bottom: 16px; line-height: 1.65; }
+    .newsletter-form { display: flex; }
+    .newsletter-form input { flex: 1; padding: 12px 16px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: var(--white); font-size: 0.84rem; border-radius: 4px 0 0 4px; outline: none; }
+    .newsletter-form input::placeholder { color: rgba(255,255,255,0.3); }
+    .newsletter-form button { background: var(--gold); color: var(--white); border: none; padding: 12px 18px; cursor: pointer; font-weight: 600; font-size: 0.84rem; border-radius: 0 4px 4px 0; transition: background var(--transition); }
+    .newsletter-form button:hover { background: #a87b22; }
+    .footer-contact-info { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .fcontact { display: flex; gap: 10px; align-items: flex-start; font-size: 0.83rem; color: rgba(255,255,255,0.6); }
+    .fcontact-icon { color: var(--gold); font-size: 1rem; margin-top: 1px; flex-shrink: 0; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding: 20px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { font-size: 0.82rem; color: rgba(255,255,255,0.45); }
+    .footer-bottom-links { display: flex; gap: 20px; }
+    .footer-bottom-links a { font-size: 0.82rem; color: rgba(255,255,255,0.45); transition: color var(--transition); }
+    .footer-bottom-links a:hover { color: var(--gold-lt); }
+
+    /* ANIMATIONS */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .grade-cols { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-brand-text .acronym { font-size: 1.2rem; }
+      .nav-brand-text .fullname { font-size: 0.62rem; letter-spacing: 0.08em; }
+      .nav-menu { display: none; position: fixed; top: 86px; left: 0; right: 0; bottom: 0; background: var(--navy); flex-direction: column; align-items: flex-start; padding: 16px 28px 28px; overflow-y: auto; z-index: 1002; gap: 0; }
+      .nav-menu.open { display: flex; }
+      .nav-menu > li > a { color: var(--white); padding: 14px 0; font-size: 1rem; border-bottom: 1px solid rgba(255,255,255,0.07); width: 100%; }
+      .dropdown { position: static; border: none; box-shadow: none; opacity: 1; visibility: visible; transform: none; background: transparent; }
+      .dropdown li a { color: rgba(255,255,255,0.65); border-bottom: none; padding: 10px 0 10px 16px; font-size: 0.9rem; }
+      .dropdown li a:hover { background: transparent; color: var(--gold); padding-left: 22px; }
+      .grade-strip-inner { flex-wrap: wrap; }
+      .grade-chip { min-width: 33%; }
+      .grade-cols { grid-template-columns: 1fr; }
+      .grade-two-col { grid-template-columns: 1fr; }
+      .grade-header { flex-direction: column; }
+      .progression-row { flex-direction: column; }
+      .prog-from, .prog-to, .prog-req { border: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+      .footer-grid { grid-template-columns: 1fr; }
+      nav { padding: 14px 20px; }
+    }
+    @media (max-width: 480px) {
+      .grade-chip { min-width: 50%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container">
+    <div class="left">
+      <a href="tel:+18592033256">📞 +1 (859) 203-3256</a>
+      <a href="mailto:info@cimlglobal.us">✉ info@cimlglobal.us</a>
+    </div>
+    <div class="right">
+      <div class="social-icons">
+        <a href="https://www.facebook.com" target="_blank" rel="noopener" title="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="https://www.twitter.com" target="_blank" rel="noopener" title="Twitter/X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener" title="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener" title="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener" title="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg></a>
+      </div>
+      <a href="pp.html">Privacy Policy</a>
+      <a href="tu.html">Terms of Service</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <nav>
+    <a href="index.html" class="nav-brand">
+      <img src="assets/logos/logo.png" alt="CIML Logo"/>
+      <div class="nav-brand-text">
+        <span class="acronym">CIML</span>
+        <span class="fullname">Chartered Institute of Management &amp; Leadership</span>
+      </div>
+    </a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="index.html">Home</a></li>
+      <li>
+        <a href="#">About Us ▾</a>
+        <ul class="dropdown">
+          <li><a href="io.html">Institute Overview</a></li>
+          <li><a href="vm.html">Vision &amp; Mission</a></li>
+          <li><a href="obj.html">Objectives</a></li>
+          <li><a href="cms.html">Council Members</a></li>
+          <li><a href="cds.html">Continent &amp; Country Directors</a></li>
+          <li><a href="accr.html">Accredited Representatives</a></li>
+          <li><a href="p.html">Partners</a></li>
+        </ul>
+      </li>
+      <li class="active">
+        <a href="#">Membership ▾</a>
+        <ul class="dropdown">
+          <li><a href="wj.html">Why Join</a></li>
+          <li><a href="mg.html">Membership Grade</a></li>
+          <li><a href="mf.html">Membership Fee</a></li>
+          <li><a href="ans.html">Annual Subscription</a></li>
+          <li><a href="mu.html">Membership Upgrade</a></li>
+          <li><a href="coc.html">Code of Conduct</a></li>
+          <li><a href="cpd.html">Continuous Professional Development</a></li>
+        </ul>
+      </li>
+      <li><a href="qf.html">Qualification Frameworks</a></li>
+      <li>
+        <a href="#">Certifications ▾</a>
+        <ul class="dropdown">
+          <li><a href="pc.html">Professional Certification</a></li>
+          <li><a href="cvg.html">Certification Verification Guidelines</a></li>
+        </ul>
+      </li>
+      <li><a href="https://cimlglobal.us/ciml/user/" class="btn-portal">Member Portal</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+</header>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a><span class="sep"> › </span>
+      <a href="#">Membership</a><span class="sep"> › </span>
+      <span style="color:var(--gold-lt);">Membership Grade</span>
+    </div>
+    <p class="page-hero-tag">Membership</p>
+    <h1>Membership Grades</h1>
+    <p>CIML offers a structured, progressive membership framework — from Affiliate to Distinguished Fellow — designed to recognise professionals at every stage of their management and leadership journey, with clear pathways for advancement and internationally acknowledged designations.</p>
+  </div>
+</div>
+
+<!-- GRADE NAVIGATION STRIP -->
+<div class="grade-strip">
+  <div class="grade-strip-inner">
+    <a href="#affiliate" class="grade-chip"><span class="abbr">AffCIML</span><span class="name">Affiliate</span></a>
+    <a href="#associate" class="grade-chip"><span class="abbr">ACIML</span><span class="name">Associate</span></a>
+    <a href="#full" class="grade-chip"><span class="abbr">MCIML</span><span class="name">Full Member</span></a>
+    <a href="#fellow" class="grade-chip"><span class="abbr">FCIML</span><span class="name">Fellow</span></a>
+    <a href="#distinguished" class="grade-chip"><span class="abbr">DFCIML</span><span class="name">Distinguished Fellow</span></a>
+  </div>
+</div>
+
+
+<!-- ====== AFFILIATE MEMBERSHIP ====== -->
+<div class="grade-block" id="affiliate">
+  <div class="container">
+    <div class="grade-header reveal">
+      <div class="grade-badge">
+        <span class="desig">AffCIML</span>
+        <span class="grade-name">Affiliate Member</span>
+      </div>
+      <div class="grade-intro">
+        <div class="purpose-label">Entry Level</div>
+        <h2>Affiliate Membership</h2>
+        <p>Designed for individuals with an interest in management and leadership who are starting their professional journey or exploring the field. It provides access to resources, networks, and learning opportunities to develop foundational skills — with no formal management qualification required.</p>
+      </div>
+    </div>
+
+    <div class="grade-two-col reveal">
+      <div class="elig-box">
+        <h4>✓ Eligibility Criteria</h4>
+        <ul>
+          <li>No formal management qualification required</li>
+          <li>Demonstrated interest in management, leadership, or professional development</li>
+          <li>Open to students, graduates, or early-career professionals</li>
+          <li>No prior professional experience mandatory; any organisational exposure is advantageous</li>
+        </ul>
+      </div>
+      <div class="app-box">
+        <h4>📋 Application Process</h4>
+        <div class="app-steps">
+          <div class="app-step"><div class="step-num">1</div><div class="step-text"><strong>Application Form</strong> — Personal details, educational background, and professional interests</div></div>
+          <div class="app-step"><div class="step-num">2</div><div class="step-text"><strong>Statement of Interest</strong> — ~250 words explaining your interest in management and professional development</div></div>
+          <div class="app-step"><div class="step-num">3</div><div class="step-text"><strong>Membership Fee</strong> — Fee structure defined by CIML (may vary by region)</div></div>
+          <div class="app-step"><div class="step-num">4</div><div class="step-text"><strong>Supporting Documents</strong> (Optional) — CV, transcripts, or recommendation letters</div></div>
+          <div class="app-step"><div class="step-num">5</div><div class="step-text"><strong>Review &amp; Approval</strong> — CIML Secretariat confirms membership within 2–4 weeks</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grade-cols reveal">
+      <div class="grade-col-card">
+        <h4><span class="cicon">🏅</span> Rights &amp; Benefits</h4>
+        <ul>
+          <li>Use of the AffCIML designation</li>
+          <li>Access to webinars, publications, research papers, and management toolkits</li>
+          <li>Local and international professional forums and online communities</li>
+          <li>Courses, workshops, and foundation-level programmes</li>
+          <li>Mentorship from experienced Members and Fellows</li>
+          <li>Pathway to upgrade to Associate (ACIML)</li>
+        </ul>
+      </div>
+      <div class="grade-col-card">
+        <h4><span class="cicon">⚖️</span> Responsibilities</h4>
+        <ul>
+          <li>Uphold CIML's Code of Ethics and professional standards</li>
+          <li>Participate in CIML events, webinars, and forums where possible</li>
+          <li>Keep contact and professional information up-to-date</li>
+          <li>Engage in continuous professional development even at entry level</li>
+        </ul>
+      </div>
+      <div class="grade-col-card">
+        <h4><span class="cicon">⬆️</span> Progression Pathway</h4>
+        <ul>
+          <li>Completion of Foundation Level qualification, <strong>OR</strong></li>
+          <li>1–2 years of relevant professional experience</li>
+          <li>Eligible to upgrade to Associate Membership (ACIML)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ====== ASSOCIATE MEMBERSHIP ====== -->
+<div class="grade-block" id="associate">
+  <div class="container">
+    <div class="grade-header reveal">
+      <div class="grade-badge gold-bg">
+        <span class="desig">ACIML</span>
+        <span class="grade-name">Associate Member</span>
+      </div>
+      <div class="grade-intro">
+        <div class="purpose-label">First Professional Grade</div>
+        <h2>Associate Membership</h2>
+        <p>Recognises professionals who have attained foundational management knowledge and have begun developing practical leadership and operational skills. It represents the first fully credentialed professional grade, with structured support, resources, and a clear pathway to Full Membership (MCIML).</p>
+      </div>
+    </div>
+
+    <div class="grade-two-col reveal">
+      <div class="elig-box">
+        <h4>✓ Eligibility Criteria</h4>
+        <ul>
+          <li><strong style="color:var(--gold-lt);">Qualification Route:</strong> Completion of CIML Foundation Level qualification or equivalent accredited programme</li>
+          <li><strong style="color:var(--gold-lt);">Experience Route:</strong> 3–5 years of relevant professional experience in a supervisory, operational, or management role</li>
+          <li>Evidence of contribution to organisational performance or operational outcomes</li>
+          <li>Commitment to ethical practice and continuous professional development</li>
+        </ul>
+      </div>
+      <div class="app-box">
+        <h4>📋 Application Process</h4>
+        <div class="app-steps">
+          <div class="app-step"><div class="step-num">1</div><div class="step-text"><strong>Application Form</strong> — Personal, educational, and professional details</div></div>
+          <div class="app-step"><div class="step-num">2</div><div class="step-text"><strong>Evidence of Qualification or Experience</strong> — Foundation Level certificate or CV with professional experience</div></div>
+          <div class="app-step"><div class="step-num">3</div><div class="step-text"><strong>Statement of Professional Intent</strong> — 250–300 words on career goals and commitment to development</div></div>
+          <div class="app-step"><div class="step-num">4</div><div class="step-text"><strong>Membership Fee</strong> — Defined by CIML; may vary by country or region</div></div>
+          <div class="app-step"><div class="step-num">5</div><div class="step-text"><strong>Review &amp; Approval</strong> — Membership Committee notifies within 2–4 weeks</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cpd-bar reveal">
+      <span class="cpd-hrs">20 hrs</span>
+      <div class="cpd-txt"><strong>Minimum Annual CPD Requirement</strong><span>Workshops, webinars, courses, or mentoring activities. Documentation required on request.</span></div>
+    </div>
+
+    <div class="grade-cols reveal">
+      <div class="grade-col-card">
+        <h4><span class="cicon">🏅</span> Rights &amp; Benefits</h4>
+        <ul>
+          <li>Use of the ACIML designation</li>
+          <li>Management toolkits, guides, publications, journals, and research papers</li>
+          <li>Enrolment in Intermediate and Advanced Level programmes</li>
+          <li>Participation in local chapters, professional forums, and discussion groups</li>
+          <li>Mentorship from Full Members and senior professionals</li>
+          <li>Eligibility to progress to Full Membership (MCIML)</li>
+        </ul>
+      </div>
+      <div class="grade-col-card">
+        <h4><span class="cicon">⚖️</span> Responsibilities</h4>
+        <ul>
+          <li>Adherence to the CIML Code of Ethics — integrity, professionalism, ethical practice</li>
+          <li>Maintain at least 20 CPD hours annually and document activities</li>
+          <li>Participate actively in CIML events, forums, and learning opportunities</li>
+          <li>Maintain accurate records of qualifications and employment details</li>
+          <li>Uphold CIML's reputation in all professional interactions</li>
+        </ul>
+      </div>
+      <div class="grade-col-card">
+        <h4><span class="cicon">⬆️</span> Progression to MCIML</h4>
+        <ul>
+          <li>Completion of Intermediate Level qualification, <strong>OR</strong></li>
+          <li>7–9 years of relevant professional experience</li>
+          <li>Demonstrated applied management and leadership competence</li>
+          <li>Active CPD engagement and intermediate-level programme completion encouraged</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ====== FULL MEMBERSHIP ====== -->
+<div class="grade-block" id="full">
+  <div class="container">
+    <div class="grade-header reveal">
+      <div class="grade-badge">
+        <span class="desig">MCIML</span>
+        <span class="grade-name">Full Member</span>
+      </div>
+      <div class="grade-intro">
+        <div class="purpose-label">Senior Professional Grade</div>
+        <h2>Full Membership</h2>
+        <p>Recognises professionals who have demonstrated sustained applied management and leadership competence over 7–9 years. Full Membership provides formal recognition of strategic, operational, and ethical leadership capabilities, and positions members to mentor others, contribute to governance, and influence organisational and professional development.</p>
+      </div>
+    </div>
+
+    <div class="grade-two-col reveal">
+      <div class="elig-box">
+        <h4>✓ Eligibility Criteria</h4>
+        <ul>
+          <li>Must be an Associate Member (ACIML) in good standing</li>
+          <li>Completion of CIML Intermediate Level qualification or equivalent</li>
+          <li>7–9 years of relevant professional experience in management, operational leadership, or supervisory roles</li>
+          <li>Evidence of strategic decision-making, team leadership, and applied competencies</li>
+          <li>Commitment to CIML Code of Ethics — integrity, transparency, and accountability</li>
+          <li>Minimum 30 CPD hours annually (active engagement throughout career)</li>
+        </ul>
+      </div>
+      <div class="app-box">
+        <h4>📋 Application Process</h4>
+        <div class="app-steps">
+          <div class="app-step"><div class="step-num">1</div><div class="step-text"><strong>Application Form</strong> — Full personal, educational, and professional details</div></div>
+          <div class="app-step"><div class="step-num">2</div><div class="step-text"><strong>Evidence of Qualification &amp; Experience</strong> — Intermediate Level certificate, detailed CV, and professional portfolio</div></div>
+          <div class="app-step"><div class="step-num">3</div><div class="step-text"><strong>Statement of Professional Competence</strong> — 400–500 words on achievements, leadership impact, and ethical practice</div></div>
+          <div class="app-step"><div class="step-num">4</div><div class="step-text"><strong>Membership Fee</strong> — Defined by CIML based on region or membership type</div></div>
+          <div class="app-step"><div class="step-num">5</div><div class="step-text"><strong>Review &amp; Approval</strong> — Membership Committee evaluation; confirmed within 2–4 weeks</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cpd-bar reveal">
+      <span class="cpd-hrs">30 hrs</span>
+      <div class="cpd-txt"><strong>Minimum Annual CPD Requirement</strong><span>Includes seminars, workshops, leadership programmes, applied projects, research publications, and mentoring activities.</span></div>
+    </div>
+
+    <div class="grade-cols reveal">
+      <div class="grade-col-card">
+        <h4><span class="cicon">🏅</span> Rights &amp; Benefits</h4>
+        <ul>
+          <li>Use of the MCIML designation</li>
+          <li>Advanced management toolkits, publications, research papers, and case studies</li>
+          <li>Participation in regional, national, and international CIML forums</li>
+          <li>Mentoring opportunities for Associate and Affiliate members</li>
+          <li>Invitations to executive seminars, leadership events, and advisory committees</li>
+          <li>Eligibility for executive-level programmes and formal board/leadership recognition</li>
+        </ul>
+      </div>
+      <div class="grade-col-card">
+        <h4><span class="cicon">⚖️</span> Responsibilities</h4>
+        <ul>
+          <li>Uphold CIML Code of Ethics — integrity, transparency, and accountability</li>
+          <li>Mentor ACIML and Affiliate members; support emerging leaders</li>
+          <li>Minimum 30 CPD hours annually with maintained portfolio</li>
+          <li>Actively participate in CIML initiatives, forums, and governance</li>
+          <li>Eligible to serve on advisory boards, committees, and project groups</li>
+        </ul>
+      </div>
+      <div class="grade-col-card">
+        <h4><span class="cicon">💡</span> Competency Expectations</h4>
+        <ul>
+          <li>Strategic leadership — aligning teams and processes with organisational goals</li>
+          <li>Applied project and operations management competence</li>
+          <li>Business intelligence and data analytics for strategic decisions</li>
+          <li>Mentoring and developing emerging professionals</li>
+          <li>Contribution to governance, standards, or policy development</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ====== FELLOW MEMBERSHIP ====== -->
+<div class="grade-block" id="fellow">
+  <div class="container">
+    <div class="grade-header reveal">
+      <div class="grade-badge dark-gold">
+        <span class="desig">FCIML</span>
+        <span class="grade-name">Fellow</span>
+      </div>
+      <div class="grade-intro">
+        <div class="purpose-label">Pinnacle Professional Recognition</div>
+        <h2>Fellow Membership</h2>
+        <p>The pinnacle professional recognition within CIML, awarded to senior leaders who have demonstrated sustained excellence, strategic leadership, organisational impact, and professional mentorship over 15 years. Fellows are thought leaders capable of shaping industry standards, organisational strategy, and the global management profession.</p>
+      </div>
+    </div>
+
+    <div class="grade-two-col reveal">
+      <div class="elig-box">
+        <h4>✓ Eligibility Criteria</h4>
+        <ul>
+          <li>Must be a Full Member (MCIML) in good standing</li>
+          <li>Completion of CIML Advanced or Expert Level qualification or equivalent</li>
+          <li>15 years of progressive professional experience with strategic leadership across multiple units</li>
+          <li>Evidence of operational excellence, business intelligence, and organisational transformation</li>
+          <li>Consistent adherence to CIML Code of Ethics with demonstrated integrity</li>
+          <li>Minimum 40 CPD hours annually in advanced leadership, governance, and strategic management</li>
+        </ul>
+      </div>
+      <div class="app-box">
+        <h4>📋 Admission Procedures</h4>
+        <div class="app-steps">
+          <div class="app-step"><div class="step-num">1</div><div class="step-text"><strong>Application Form &amp; Portfolio</strong> — Advanced/Expert certificate, CV (10–15 yrs), professional portfolio</div></div>
+          <div class="app-step"><div class="step-num">2</div><div class="step-text"><strong>Statement of Professional Leadership</strong> — 500–700 words on achievements, strategic leadership, ethics, and mentorship</div></div>
+          <div class="app-step"><div class="step-num">3</div><div class="step-text"><strong>Professional Endorsements</strong> — Two endorsements from senior executives, current Fellows, or recognised professionals</div></div>
+          <div class="app-step"><div class="step-num">4</div><div class="step-text"><strong>Fellowship Fee</strong> — As determined by CIML</div></div>
+          <div class="app-step"><div class="step-num">5</div><div class="step-text"><strong>4-Stage Assessment</strong> — Eligibility verification, competency evaluation, leadership review, final approval within 4–6 weeks</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cpd-bar reveal">
+      <span class="cpd-hrs">40 hrs</span>
+      <div class="cpd-txt"><strong>Minimum Annual CPD Requirement</strong><span>Advanced leadership, governance, strategic management, applied projects, research, and mentoring. CPD portfolio maintained for auditing.</span></div>
+    </div>
+
+    <div class="grade-cols reveal">
+      <div class="grade-col-card">
+        <h4><span class="cicon">🏅</span> Rights &amp; Benefits</h4>
+        <ul>
+          <li>Use of the FCIML designation</li>
+          <li>Executive toolkits, strategic frameworks, and sector research</li>
+          <li>Serve on CIML advisory boards, committees, and research groups</li>
+          <li>Mentor ACIML, MCIML, and Affiliate members</li>
+          <li>Influence curriculum, standards, and professional practice</li>
+          <li>Board-level roles, consultancy, and executive leadership opportunities</li>
+        </ul>
+      </div>
+      <div class="grade-col-card">
+        <h4><span class="cicon">⚖️</span> Responsibilities</h4>
+        <ul>
+          <li>Serve as role models of integrity, accountability, and ethical leadership</li>
+          <li>Mentor ACIML and MCIML members systematically</li>
+          <li>Lead workshops, seminars, and forums for emerging professionals</li>
+          <li>Participate in CIML governance, committees, and policy-making</li>
+          <li>Lead organisational transformation and innovation initiatives</li>
+        </ul>
+      </div>
+      <div class="grade-col-card">
+        <h4><span class="cicon">💡</span> Competency Expectations</h4>
+        <ul>
+          <li>Vision, strategy formulation, and long-term organisational planning</li>
+          <li>Oversight of multi-department operations and complex projects</li>
+          <li>Applied business intelligence, data analytics, or forensic management</li>
+          <li>Coaching and developing emerging leaders</li>
+          <li>Lead research initiatives, publications, and policy development</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top: 28px;">
+      <h4 style="font-size:0.88rem; font-weight:600; color:var(--navy); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:14px;">Assessment Matrix</h4>
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th>Criteria</th>
+            <th>Evidence Required</th>
+            <th>Assessment Method</th>
+            <th>Weighting</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Qualification</td><td>Advanced/Expert Level certificate</td><td>Verification</td><td><span class="weight-pill">20%</span></td></tr>
+          <tr><td>Professional Experience</td><td>CV, portfolio (10–15 years)</td><td>Committee evaluation</td><td><span class="weight-pill">30%</span></td></tr>
+          <tr><td>Strategic Leadership</td><td>Project outcomes, organisational impact</td><td>Case review &amp; interview</td><td><span class="weight-pill">25%</span></td></tr>
+          <tr><td>Mentorship &amp; Contribution</td><td>References, mentoring logs</td><td>Endorsement verification</td><td><span class="weight-pill">15%</span></td></tr>
+          <tr><td>Ethics &amp; Professional Conduct</td><td>CPD, Code of Ethics adherence</td><td>Committee assessment</td><td><span class="weight-pill">10%</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<!-- ====== DISTINGUISHED FELLOW ====== -->
+<div class="grade-block" id="distinguished">
+  <div class="container">
+    <div class="grade-header reveal">
+      <div class="grade-badge" style="background: linear-gradient(135deg, #0b1e3d, #c9972e);">
+        <span class="desig">DFCIML</span>
+        <span class="grade-name">Distinguished Fellow</span>
+      </div>
+      <div class="grade-intro">
+        <div class="purpose-label">Highest Honorary Recognition</div>
+        <h2>Distinguished Fellow</h2>
+        <p>The highest honorary professional recognition in CIML, awarded to exceptional individuals who have demonstrated sustained excellence, global influence, thought leadership, and extraordinary contributions to the management and leadership profession. Unlike regular grades, it is not based on tenure, formal qualifications, or CPD — but on lifetime achievement, strategic impact, and sectoral contribution.</p>
+      </div>
+    </div>
+
+    <div class="grade-two-col reveal">
+      <div class="elig-box">
+        <h4>✓ Eligibility Criteria</h4>
+        <ul>
+          <li>Outstanding leadership at national, regional, or global level with sustained organisational impact</li>
+          <li>Exceptional contribution to management, leadership, or research — innovative frameworks, methodologies, or standards</li>
+          <li>Mentored and developed leaders at organisational, sectoral, or national levels</li>
+          <li>Exemplifies highest standards of integrity, professionalism, and ethical leadership</li>
+          <li>Global impact recognised through awards, publications, or professional initiatives</li>
+          <li>Participation in policy-making, sectoral development, or professional standard-setting</li>
+        </ul>
+      </div>
+      <div class="app-box">
+        <h4>📋 Nomination &amp; Admission</h4>
+        <div class="app-steps">
+          <div class="app-step"><div class="step-num">1</div><div class="step-text"><strong>Nomination</strong> — Must be nominated by at least two CIML Fellows; includes CV, portfolio, and statement of contribution</div></div>
+          <div class="app-step"><div class="step-num">2</div><div class="step-text"><strong>Endorsements</strong> — Endorsed by a panel of CIML Fellows and the CIML Honors Committee</div></div>
+          <div class="app-step"><div class="step-num">3</div><div class="step-text"><strong>Evaluation</strong> — CIML Honors Committee reviews nominees across all criteria</div></div>
+          <div class="app-step"><div class="step-num">4</div><div class="step-text"><strong>Conferment</strong> — Certificate, citation, honorary title, and public acknowledgment issued. No CPD or progression requirement.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grade-cols reveal">
+      <div class="grade-col-card">
+        <h4><span class="cicon">🏅</span> Rights &amp; Benefits</h4>
+        <ul>
+          <li>Use of the DFCIML designation</li>
+          <li>Public acknowledgment as a global thought leader and distinguished professional</li>
+          <li>Invitations to CIML advisory boards, governance councils, and honorary forums</li>
+          <li>Opportunity to mentor Fellows, Full Members, and Associates</li>
+          <li>Eligible to provide strategic advisory, research guidance, or policy input</li>
+          <li>Influence CIML curriculum, standards, and professional development programmes</li>
+        </ul>
+      </div>
+      <div class="grade-col-card">
+        <h4><span class="cicon">⚖️</span> Responsibilities</h4>
+        <ul>
+          <li>Serve as global ambassadors of CIML, representing professional excellence</li>
+          <li>Mentor and guide CIML members across grades (optional but encouraged)</li>
+          <li>Uphold the highest ethical and professional standards</li>
+          <li>Provide thought leadership, research guidance, or strategic advisory input</li>
+          <li>Participate in sectoral or organisational initiatives that enhance the profession globally</li>
+        </ul>
+      </div>
+      <div class="grade-col-card">
+        <h4><span class="cicon">💡</span> Competency Expectations</h4>
+        <ul>
+          <li>Driving visionary initiatives and transformational strategies at organisational or sectoral level</li>
+          <li>Developing innovative frameworks, thought leadership, and professional standards</li>
+          <li>Developing future leaders and influencing professional development globally</li>
+          <li>Setting examples in integrity, accountability, and sustainable decision-making</li>
+          <li>Contributing to global standards, policy development, and organisational transformation</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top: 28px;">
+      <h4 style="font-size:0.88rem; font-weight:600; color:var(--navy); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:14px;">Assessment Matrix</h4>
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th>Criteria</th>
+            <th>Evidence</th>
+            <th>Assessment Method</th>
+            <th>Weighting</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Professional Leadership</td><td>Portfolio, CV, organisational impact</td><td>Committee evaluation</td><td><span class="weight-pill">30%</span></td></tr>
+          <tr><td>Research &amp; Knowledge Contribution</td><td>Publications, frameworks, case studies</td><td>Peer review</td><td><span class="weight-pill">25%</span></td></tr>
+          <tr><td>Mentorship &amp; Capacity Building</td><td>Mentoring logs, programmes developed</td><td>Endorsements verification</td><td><span class="weight-pill">20%</span></td></tr>
+          <tr><td>Ethical &amp; Professional Excellence</td><td>References, professional record</td><td>Committee assessment</td><td><span class="weight-pill">15%</span></td></tr>
+          <tr><td>Global Influence</td><td>Awards, recognitions, sectoral initiatives</td><td>Committee review</td><td><span class="weight-pill">10%</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<!-- COMPARISON TABLE -->
+<section class="compare-section">
+  <div class="container">
+    <div style="text-align:center; max-width:560px; margin:0 auto;">
+      <p class="section-tag" style="justify-content:center;">Quick Reference</p>
+      <h2 class="section-title">Membership Grades at a Glance</h2>
+    </div>
+    <div class="compare-table-wrap reveal">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Grade</th>
+            <th>Designation</th>
+            <th>Entry Route</th>
+            <th>Experience</th>
+            <th>CPD (Annual)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Affiliate</td>
+            <td class="desig-col">AffCIML</td>
+            <td>Interest in management; no formal qualification required</td>
+            <td>None required</td>
+            <td>Encouraged</td>
+          </tr>
+          <tr>
+            <td>Associate</td>
+            <td class="desig-col">ACIML</td>
+            <td>Foundation Level qualification or equivalent experience</td>
+            <td>3–5 years</td>
+            <td>20 hrs minimum</td>
+          </tr>
+          <tr>
+            <td>Full Member</td>
+            <td class="desig-col">MCIML</td>
+            <td>Intermediate Level qualification; must hold ACIML</td>
+            <td>7–9 years</td>
+            <td>30 hrs minimum</td>
+          </tr>
+          <tr>
+            <td>Fellow</td>
+            <td class="desig-col">FCIML</td>
+            <td>Advanced/Expert Level qualification; must hold MCIML</td>
+            <td>15 years</td>
+            <td>40 hrs minimum</td>
+          </tr>
+          <tr>
+            <td>Distinguished Fellow</td>
+            <td class="desig-col">DFCIML</td>
+            <td>Nomination by two CIML Fellows; honorary award</td>
+            <td>Lifetime achievement</td>
+            <td>Not required</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="container inner" style="display:flex; align-items:center; justify-content:space-between; gap:40px; flex-wrap:wrap; position:relative;">
+    <div>
+      <h2>Ready to Begin Your CIML Membership Journey?</h2>
+      <p>Start at the grade that fits your profile and progress through a globally recognised professional pathway.</p>
+    </div>
+    <div style="display:flex; gap:14px; flex-wrap:wrap; flex-shrink:0;">
+      <a href="app.html" class="btn-primary">Apply Now</a>
+      <a href="mf.html" class="btn-dark" style="background:rgba(255,255,255,0.1); border:2px solid rgba(255,255,255,0.3);">View Membership Fees</a>
+    </div>
+  </div>
+</div>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-logo-wrap">
+            <img src="assets/logos/logo.png" alt="CIML Logo" class="footer-logo"/>
+          </div>
+          <p>The Chartered Institute of Management and Leadership (CIML, USA) is a premier professional membership organisation dedicated to advancing excellence in management and leadership worldwide.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com" target="_blank" rel="noopener" class="fsocial-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="https://www.twitter.com" target="_blank" rel="noopener" class="fsocial-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="fsocial-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="https://www.instagram.com" target="_blank" rel="noopener" class="fsocial-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://www.youtube.com" target="_blank" rel="noopener" class="fsocial-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="io.html">About CIML</a></li>
+            <li><a href="mg.html">Membership Grade</a></li>
+            <li><a href="mu.html">Membership Upgrade</a></li>
+            <li><a href="cms.html">Council Members</a></li>
+            <li><a href="https://cimlglobal.us/ciml/user/">Certificate Verification</a></li>
+            <li><a href="c.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Our Programmes</h4>
+          <ul>
+            <li><a href="pc.html">Professional Certification</a></li>
+            <li><a href="qf.html">Qualification Frameworks</a></li>
+            <li><a href="cpd.html">CPD Programmes</a></li>
+            <li><a href="wj.html">Why Join Us</a></li>
+            <li><a href="ans.html">Annual Subscription</a></li>
+            <li><a href="coc.html">Code of Conduct</a></li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h4>Newsletter</h4>
+          <p>Enter your email and we'll send you news and updates from CIML.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Your email address"/>
+            <button>Subscribe</button>
+          </div>
+          <div class="footer-contact-info">
+            <div class="fcontact"><span class="fcontact-icon">📍</span><span>212 N. 2nd St., STE 100 Richmond, KY 40475, USA</span></div>
+            <div class="fcontact"><span class="fcontact-icon">📞</span><span>+1 (859) 203-3256</span></div>
+            <div class="fcontact"><span class="fcontact-icon">✉</span><span>info@cimlglobal.us</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 Chartered Institute of Management and Leadership (CIML). All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="pp.html">Privacy Policy</a>
+      <a href="tu.html">Terms of Service</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    const menu = document.getElementById('navMenu');
+    const ham = document.getElementById('hamburger');
+    menu.classList.toggle('open');
+    ham.classList.toggle('active');
+    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+  }
+  document.addEventListener('click', function(e) {
+    const menu = document.getElementById('navMenu');
+    const ham = document.getElementById('hamburger');
+    if (menu.classList.contains('open') && !menu.contains(e.target) && !ham.contains(e.target)) {
+      menu.classList.remove('open');
+      ham.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Highlight active grade chip on scroll
+  const sections = ['affiliate','associate','full','fellow','distinguished'];
+  const chips = document.querySelectorAll('.grade-chip');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 160) current = id;
+    });
+    chips.forEach(c => {
+      c.classList.toggle('active', c.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+</body>
+</html>
