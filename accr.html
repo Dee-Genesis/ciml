@@ -43,7 +43,7 @@
     /* ===== HEADER / NAV ===== */
     header { background: var(--white); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
     nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; max-width: 1200px; margin: 0 auto; }
-    .nav-brand { display: flex; align-items: center; gap: 14px; }
+    .nav-brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
     .nav-brand img { height: 58px; width: auto; object-fit: contain; }
     .nav-brand-text { display: flex; flex-direction: column; line-height: 1.2; }
     .nav-brand-text .acronym { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 700; color: var(--navy); letter-spacing: 0.04em; line-height: 1; }
@@ -61,6 +61,8 @@
     .btn-portal:hover { background: var(--navy) !important; transform: translateY(-1px); }
     .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; border-radius: 6px; z-index: 1001; position: relative; }
     .hamburger span { display: block; width: 24px; height: 2.5px; background: var(--navy); border-radius: 2px; transition: all 0.3s; }
+    .hamburger.active { background: rgba(11,30,61,0.08); border: 1.5px solid rgba(11,30,61,0.2); }
+    .hamburger.active span { background: var(--navy); }
     .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
     .hamburger.active span:nth-child(2) { opacity: 0; }
     .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
@@ -103,7 +105,6 @@
 
     /* ===== PARTNERS SECTION ===== */
     .partners-section { padding: 90px 0 100px; background: var(--white); }
-
     .partners-intro { text-align: center; max-width: 660px; margin: 0 auto 70px; }
     .partners-intro .section-tag { justify-content: center; }
     .partners-intro p { color: var(--muted); font-size: 1rem; line-height: 1.75; margin-top: 8px; }
@@ -145,7 +146,6 @@
     .partner-card:hover { transform: translateY(-7px); box-shadow: 0 20px 48px rgba(11,30,61,0.12); border-color: var(--gold-lt); }
     .partner-card:hover::after { transform: scaleX(1); }
 
-    /* Logo container — fixed height so all logos align */
     .partner-logo-wrap {
       width: 100%;
       height: 120px;
@@ -161,76 +161,17 @@
       object-fit: contain;
       display: block;
     }
-
-    /* Divider inside card */
-    .partner-divider {
-      width: 40px;
-      height: 2px;
-      background: var(--gold);
-      border-radius: 2px;
-      flex-shrink: 0;
-    }
-
-    /* Name label */
-    .partner-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--navy);
-      text-align: center;
-      line-height: 1.4;
-    }
-
-    /* Accredited badge */
-    .partner-badge {
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--gold);
-      background: rgba(201,151,46,0.08);
-      border: 1px solid rgba(201,151,46,0.25);
-      border-radius: 20px;
-      padding: 4px 12px;
-    }
+    .partner-divider { width: 40px; height: 2px; background: var(--gold); border-radius: 2px; flex-shrink: 0; }
+    .partner-name { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 700; color: var(--navy); text-align: center; line-height: 1.4; }
+    .partner-badge { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); background: rgba(201,151,46,0.08); border: 1px solid rgba(201,151,46,0.25); border-radius: 20px; padding: 4px 12px; }
 
     /* ===== ACCREDITATION NOTICE STRIP ===== */
-    .accr-notice {
-      background: var(--off);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 48px 0;
-      margin-top: 80px;
-    }
-    .accr-notice .inner {
-      display: flex;
-      align-items: center;
-      gap: 40px;
-      flex-wrap: wrap;
-    }
-    .accr-notice-icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
+    .accr-notice { background: var(--off); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 48px 0; margin-top: 80px; }
+    .accr-notice .inner { display: flex; align-items: center; gap: 40px; flex-wrap: wrap; }
+    .accr-notice-icon { width: 64px; height: 64px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .accr-notice-icon svg { color: var(--white); }
-    .accr-notice h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.3rem;
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-    .accr-notice p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.7;
-      max-width: 680px;
-    }
+    .accr-notice h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--navy); margin-bottom: 8px; }
+    .accr-notice p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; max-width: 680px; }
 
     /* ===== CTA BANNER ===== */
     .cta-banner { background: linear-gradient(135deg, var(--navy) 60%, #173060); position: relative; overflow: hidden; padding: 80px 0; }
@@ -354,7 +295,7 @@
           <li><a href="obj.html">Objectives</a></li>
           <li><a href="cms.html">Council Members</a></li>
           <li><a href="cds.html">Continent &amp; Country Directors</a></li>
-          <li><a href="accr.html">Accredited Representatives &amp; Partners</a></li>
+          <li><a href="accr.html">Accredited Representatives and Partners</a></li>
         </ul>
       </li>
       <li>
@@ -370,14 +311,14 @@
         </ul>
       </li>
       <li><a href="qf.html">Qualification Frameworks</a></li>
+      <li><a href="pc.html">Professional Certification</a></li>
       <li>
-        <a href="#">Certifications ▾</a>
+        <a href="#" class="btn-portal">Portal ▾</a>
         <ul class="dropdown">
-          <li><a href="pc.html">Professional Certification</a></li>
-          <li><a href="cvg.html">Certification Verification Guidelines</a></li>
+          <li><a href="app.html">Application Portal</a></li>
+          <li><a href="https://cimlglobal.us/ciml/user/">Verification Portal</a></li>
         </ul>
       </li>
-      <li><a href="https://cimlglobal.us/ciml/user/" class="btn-portal">Member Portal</a></li>
     </ul>
     <div class="hamburger" id="hamburger" onclick="toggleMenu()">
       <span></span><span></span><span></span>
@@ -518,8 +459,9 @@
             <li><a href="mg.html">Membership Grade</a></li>
             <li><a href="mu.html">Membership Upgrade</a></li>
             <li><a href="cms.html">Council Members</a></li>
-            <li><a href="cds.html">Continent &amp; Country Directors</a></li>
             <li><a href="https://cimlglobal.us/ciml/user/">Certificate Verification</a></li>
+            <li><a href="cvg.html">Certification Verification Guidelines</a></li>
+            <li><a href="faq.html">FAQ</a></li>
             <li><a href="c.html">Contact Us</a></li>
           </ul>
         </div>

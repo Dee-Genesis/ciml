@@ -117,9 +117,37 @@
     .map-contact-section { padding: 80px 0; }
     .map-contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
 
-    /* Map side */
     .map-wrap { border-radius: 8px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.1); }
     .map-wrap iframe { width: 100%; height: 420px; border: none; display: block; }
+    .map-static-link { display: block; text-decoration: none; }
+    .map-static { position: relative; height: 420px; background: #e8e0d4; overflow: hidden; }
+    .map-static img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    /* Fallback background when no image loads */
+    .map-static-bg {
+      width: 100%; height: 100%;
+      background:
+        linear-gradient(rgba(245,245,240,0.7) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245,245,240,0.7) 1px, transparent 1px),
+        linear-gradient(#e8e0d4, #e8e0d4);
+      background-size: 40px 40px, 40px 40px, 100% 100%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .map-overlay-pin {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(11,30,61,0.95) 60%, transparent);
+      padding: 28px 24px 20px;
+      display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap;
+    }
+    .map-pin-icon { font-size: 1.8rem; flex-shrink: 0; }
+    .map-pin-label { flex: 1; font-size: 0.86rem; color: rgba(255,255,255,0.9); line-height: 1.6; }
+    .map-pin-label strong { color: var(--white); display: block; font-size: 0.92rem; margin-bottom: 2px; }
+    .map-open-btn {
+      display: inline-block; background: var(--gold); color: var(--white);
+      font-size: 0.78rem; font-weight: 600; padding: 8px 16px;
+      border-radius: 30px; white-space: nowrap; transition: background var(--transition);
+      flex-shrink: 0;
+    }
+    .map-static-link:hover .map-open-btn { background: var(--white); color: var(--navy); }
     .address-block { margin-top: 24px; background: var(--navy); border-radius: 8px; padding: 24px 28px; display: flex; gap: 20px; align-items: flex-start; }
     .address-block-icon { font-size: 1.6rem; flex-shrink: 0; margin-top: 2px; }
     .address-block h4 { font-size: 0.88rem; font-weight: 600; color: var(--gold); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
@@ -130,7 +158,6 @@
     .address-quick-links a { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 600; color: var(--white); background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); padding: 7px 14px; border-radius: 30px; transition: all var(--transition); }
     .address-quick-links a:hover { background: var(--gold); border-color: var(--gold); }
 
-    /* Contact form side */
     .contact-form-wrap {}
     .contact-form-wrap .form-header { margin-bottom: 28px; }
     .form-group { margin-bottom: 18px; }
@@ -164,6 +191,29 @@
     .btn-submit:hover { background: var(--navy); transform: translateY(-1px); }
     #formSuccess { display: none; background: #edf7ed; border: 1.5px solid #81c784; border-radius: 8px; padding: 18px 22px; font-size: 0.9rem; color: #2e7d32; margin-top: 16px; }
 
+    /* ===== REGISTERED OFFICE INFO ===== */
+    .office-section { background: var(--off); padding: 80px 0; }
+    .office-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; margin-top: 48px; }
+    .office-intro { font-size: 0.96rem; color: var(--muted); line-height: 1.8; margin-bottom: 28px; }
+    .office-detail-block { background: var(--navy); border-radius: 10px; padding: 32px; margin-bottom: 20px; }
+    .office-detail-block h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--gold-lt); margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .office-detail-block address { font-style: normal; font-size: 0.9rem; color: rgba(255,255,255,0.82); line-height: 1.9; }
+    .office-detail-block address strong { color: var(--white); display: block; margin-bottom: 4px; }
+    .office-detail-block a { color: var(--gold-lt); transition: color var(--transition); }
+    .office-detail-block a:hover { color: var(--white); }
+
+    .office-notice-box { background: rgba(201,151,46,0.08); border: 1.5px solid rgba(201,151,46,0.25); border-radius: 8px; padding: 22px 24px; margin-top: 20px; }
+    .office-notice-box h5 { font-size: 0.82rem; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .office-notice-box p { font-size: 0.84rem; color: var(--text); line-height: 1.7; margin-bottom: 10px; }
+    .office-notice-box p:last-child { margin-bottom: 0; }
+
+    .office-functions { display: flex; flex-direction: column; gap: 16px; }
+    .office-fn-item { display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; background: var(--white); border-radius: 8px; border-left: 3px solid var(--gold); box-shadow: 0 2px 10px rgba(0,0,0,0.05); transition: all var(--transition); }
+    .office-fn-item:hover { box-shadow: 0 8px 24px rgba(201,151,46,0.12); transform: translateX(4px); }
+    .office-fn-num { width: 32px; height: 32px; border-radius: 50%; background: var(--navy); color: var(--white); font-family: 'Playfair Display', serif; font-size: 0.82rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .office-fn-item h5 { font-size: 0.88rem; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+    .office-fn-item p { font-size: 0.81rem; color: var(--muted); line-height: 1.65; }
+
     /* ===== DEPARTMENT CHANNELS ===== */
     .channels-section { background: var(--navy); padding: 80px 0; }
     .channels-section .section-title { color: var(--white); }
@@ -184,6 +234,39 @@
     .channel-card p { font-size: 0.82rem; color: rgba(255,255,255,0.55); line-height: 1.65; margin-bottom: 12px; }
     .channel-card a { font-size: 0.82rem; color: var(--gold-lt); font-weight: 500; transition: color var(--transition); word-break: break-all; }
     .channel-card a:hover { color: var(--white); }
+
+    /* ===== GLOBAL ENGAGEMENT ===== */
+    .global-section { background: var(--white); padding: 80px 0; }
+    .global-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-top: 48px; }
+    .global-text p { font-size: 0.96rem; color: var(--muted); line-height: 1.85; margin-bottom: 20px; }
+    .global-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; }
+    .global-pillar { background: var(--off); border-radius: 8px; padding: 18px; border-top: 2px solid var(--gold); }
+    .global-pillar .pillar-icon { font-size: 1.4rem; margin-bottom: 8px; }
+    .global-pillar h5 { font-size: 0.86rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .global-pillar p { font-size: 0.79rem; color: var(--muted); line-height: 1.6; }
+
+    /* ===== COMMITMENT ===== */
+    .commitment-section { background: var(--off); padding: 80px 0; }
+    .commitment-intro { font-size: 0.96rem; color: var(--muted); line-height: 1.85; max-width: 720px; margin-bottom: 40px; }
+    .commitment-values { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 48px; }
+    .commitment-value { background: var(--white); border-radius: 8px; padding: 26px 20px; text-align: center; border-top: 3px solid var(--gold); box-shadow: 0 2px 10px rgba(0,0,0,0.05); transition: all var(--transition); }
+    .commitment-value:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,0.1); }
+    .commitment-value .val-icon { font-size: 1.8rem; margin-bottom: 12px; }
+    .commitment-value h4 { font-size: 0.9rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .commitment-value p { font-size: 0.79rem; color: var(--muted); line-height: 1.6; }
+    .commitment-statement { background: var(--navy); border-radius: 10px; padding: 36px 40px; }
+    .commitment-statement h4 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--gold-lt); margin-bottom: 16px; }
+    .commitment-statement p { font-size: 0.92rem; color: rgba(255,255,255,0.8); line-height: 1.85; }
+
+    /* ===== SOCIAL & STAY CONNECTED ===== */
+    .social-section { background: var(--white); padding: 64px 0; border-top: 1px solid var(--border); }
+    .social-inner { display: flex; align-items: center; justify-content: space-between; gap: 48px; flex-wrap: wrap; }
+    .social-text h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--navy); margin-bottom: 10px; }
+    .social-text p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; max-width: 420px; }
+    .social-links-grid { display: flex; gap: 14px; flex-wrap: wrap; }
+    .social-pill { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 30px; font-size: 0.84rem; font-weight: 600; border: 1.5px solid var(--border); color: var(--navy); transition: all var(--transition); }
+    .social-pill:hover { background: var(--navy); color: var(--white); border-color: var(--navy); }
+    .social-pill svg { width: 16px; height: 16px; flex-shrink: 0; }
 
     /* ===== COMMITMENT BANNER ===== */
     .commit-banner { background: linear-gradient(135deg, var(--navy) 60%, #173060); position: relative; overflow: hidden; padding: 80px 0; }
@@ -232,6 +315,9 @@
       .contact-cards-grid { grid-template-columns: 1fr 1fr; }
       .channels-grid { grid-template-columns: 1fr 1fr; }
       .map-contact-grid { grid-template-columns: 1fr; }
+      .office-grid { grid-template-columns: 1fr; }
+      .global-grid { grid-template-columns: 1fr; }
+      .commitment-values { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 768px) {
       .hamburger { display: flex; }
@@ -243,7 +329,7 @@
       .dropdown { position: static; border: none; box-shadow: none; opacity: 1; visibility: visible; transform: none; background: transparent; }
       .dropdown li a { color: rgba(255,255,255,0.65); border-bottom: none; padding: 10px 0 10px 16px; font-size: 0.9rem; }
       .dropdown li a:hover { background: transparent; color: var(--gold); padding-left: 22px; }
-      section, .contact-cards-section, .channels-section, .map-contact-section { padding: 56px 0; }
+      section, .contact-cards-section, .channels-section, .map-contact-section, .office-section, .global-section, .commitment-section, .social-section { padding: 56px 0; }
       .contact-cards-grid { grid-template-columns: 1fr 1fr; }
       .channels-grid { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr; }
@@ -252,9 +338,14 @@
       .commit-banner .inner { flex-direction: column; text-align: center; }
       .commit-actions { justify-content: center; }
       .form-submit-row { flex-direction: column; align-items: flex-start; }
+      .commitment-values { grid-template-columns: 1fr 1fr; }
+      .global-pillars { grid-template-columns: 1fr; }
+      .social-inner { flex-direction: column; }
+      .commitment-statement { padding: 24px; }
     }
     @media (max-width: 480px) {
       .contact-cards-grid { grid-template-columns: 1fr; }
+      .commitment-values { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -269,21 +360,11 @@
     </div>
     <div class="right">
       <div class="social-icons">
-        <a href="https://www.facebook.com" target="_blank" rel="noopener" title="Facebook">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-        </a>
-        <a href="https://www.twitter.com" target="_blank" rel="noopener" title="Twitter/X">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-        </a>
-        <a href="https://www.linkedin.com" target="_blank" rel="noopener" title="LinkedIn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-        </a>
-        <a href="https://www.instagram.com" target="_blank" rel="noopener" title="Instagram">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
-        </a>
-        <a href="https://www.youtube.com" target="_blank" rel="noopener" title="YouTube">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg>
-        </a>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener" title="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="https://www.twitter.com" target="_blank" rel="noopener" title="Twitter/X"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener" title="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener" title="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener" title="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg></a>
       </div>
       <a href="pp.html">Privacy Policy</a>
       <a href="tu.html">Terms of Service</a>
@@ -311,8 +392,7 @@
           <li><a href="obj.html">Objectives</a></li>
           <li><a href="cms.html">Council Members</a></li>
           <li><a href="cds.html">Continent &amp; Country Directors</a></li>
-          <li><a href="accr.html">Accredited Representatives</a></li>
-          <li><a href="p.html">Partners</a></li>
+          <li><a href="accr.html">Accredited Representatives and Partners</a></li>
         </ul>
       </li>
       <li>
@@ -328,14 +408,14 @@
         </ul>
       </li>
       <li><a href="qf.html">Qualification Frameworks</a></li>
+      <li><a href="pc.html">Professional Certification</a></li>
       <li>
-        <a href="#">Certifications ▾</a>
+        <a href="#" class="btn-portal">Portal ▾</a>
         <ul class="dropdown">
-          <li><a href="pc.html">Professional Certification</a></li>
-          <li><a href="cvg.html">Certification Verification Guidelines</a></li>
+          <li><a href="app.html">Application Portal</a></li>
+          <li><a href="https://cimlglobal.us/ciml/user/">Verification Portal</a></li>
         </ul>
       </li>
-      <li><a href="https://cimlglobal.us/ciml/user/" class="btn-portal">Member Portal</a></li>
     </ul>
     <div class="hamburger" id="hamburger" onclick="toggleMenu()">
       <span></span><span></span><span></span>
@@ -353,7 +433,7 @@
     </nav>
     <span class="page-hero-tag">Get In Touch</span>
     <h1>Contact Us</h1>
-    <p>CIML welcomes professional correspondence and inquiries from members, applicants, academic partners, employers, and institutional collaborators worldwide.</p>
+    <p>CIML welcomes professional correspondence and inquiries from members, applicants, academic partners, employers, and institutional collaborators worldwide. Every inquiry is handled with integrity, confidentiality, and prompt professional attention.</p>
   </div>
 </div>
 
@@ -405,13 +485,21 @@
         <h2 class="section-title">Find Us on the Map</h2>
         <p class="section-lead" style="margin-bottom:28px;">Our Registered Office is located in Richmond, Kentucky — officially incorporated and fully compliant under U.S. law.</p>
         <div class="map-wrap">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3133.5!2d-84.2966!3d37.7479!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88405b6e3f8a9e37%3A0x1a2b3c4d5e6f7a8b!2s212%20N%202nd%20St%20STE%20100%2C%20Richmond%2C%20KY%2040475!5e0!3m2!1sen!2sus!4v1711500000000!5m2!1sen!2sus"
-            allowfullscreen=""
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            title="CIML Registered Office Location">
-          </iframe>
+          <a href="https://www.google.com/maps/place/212+N+2nd+St+STE+100,+Richmond,+KY+40475,+USA" target="_blank" rel="noopener" class="map-static-link" aria-label="View on Google Maps">
+            <div class="map-static">
+              <div class="map-static-bg">
+                <!-- Grid lines drawn with CSS -->
+              </div>
+              <div class="map-overlay-pin">
+                <div class="map-pin-icon">📍</div>
+                <div class="map-pin-label">
+                  <strong>CIML Registered Office</strong>
+                  212 N. 2nd St., STE 100, Richmond, KY 40475, USA
+                </div>
+                <span class="map-open-btn">Open in Google Maps ↗</span>
+              </div>
+            </div>
+          </a>
         </div>
         <div class="address-block">
           <div class="address-block-icon">📍</div>
@@ -424,15 +512,9 @@
               United States of America
             </p>
             <div class="address-quick-links">
-              <a href="https://maps.google.com/?q=212+N+2nd+St+STE+100+Richmond+KY+40475" target="_blank" rel="noopener">
-                📍 Get Directions
-              </a>
-              <a href="tel:+18592033256">
-                📞 Call Us
-              </a>
-              <a href="mailto:info@cimlglobal.us">
-                ✉ Email Us
-              </a>
+              <a href="https://maps.google.com/?q=212+N+2nd+St+STE+100+Richmond+KY+40475" target="_blank" rel="noopener">📍 Get Directions</a>
+              <a href="tel:+18592033256">📞 Call Us</a>
+              <a href="mailto:info@cimlglobal.us">✉ Email Us</a>
             </div>
           </div>
         </div>
@@ -494,7 +576,71 @@
   </div>
 </section>
 
-<!-- ===== DEPARTMENT EMAIL CHANNELS ===== -->
+<!-- ===== REGISTERED OFFICE — PURPOSE & FUNCTIONS ===== -->
+<section class="office-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-tag">Registered Office</p>
+      <h2 class="section-title">Purpose &amp; Function of the Registered Office</h2>
+      <p class="office-intro">CIML is formally registered and incorporated as a professional membership body under the laws of the Commonwealth of Kentucky and the State of Oklahoma, United States of America. The Registered Office serves an administrative and statutory role consistent with professional and corporate governance regulations.</p>
+    </div>
+    <div class="office-grid">
+      <div>
+        <div class="office-functions">
+          <div class="office-fn-item reveal">
+            <div class="office-fn-num">1</div>
+            <div>
+              <h5>Official Correspondence</h5>
+              <p>Receiving legal documents, government notices, membership communications, and other formal mail addressed to CIML.</p>
+            </div>
+          </div>
+          <div class="office-fn-item reveal">
+            <div class="office-fn-num">2</div>
+            <div>
+              <h5>Compliance &amp; Record Keeping</h5>
+              <p>Maintaining statutory and institutional records required under U.S. law and professional registration standards.</p>
+            </div>
+          </div>
+          <div class="office-fn-item reveal">
+            <div class="office-fn-num">3</div>
+            <div>
+              <h5>Corporate Representation</h5>
+              <p>Acting as the Institute's legal address for recognition by government agencies, accrediting bodies, educational institutions, and international partners.</p>
+            </div>
+          </div>
+          <div class="office-fn-item reveal">
+            <div class="office-fn-num">4</div>
+            <div>
+              <h5>Administrative Coordination</h5>
+              <p>Forwarding correspondence, applications, and notices securely to the appropriate CIML departments for timely processing.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="office-detail-block">
+          <h4>Official Registered Address</h4>
+          <address>
+            <strong>Chartered Institute of Management and Leadership (CIML, USA)</strong>
+            212 N. 2nd St., STE 100<br/>
+            Richmond, Kentucky 40475<br/>
+            United States of America<br/><br/>
+            Telephone: <a href="tel:+18592033256">+1 (859) 203-3256</a><br/>
+            Website: <a href="https://www.cimlglobal.us" target="_blank" rel="noopener">www.cimlglobal.us</a>
+          </address>
+        </div>
+        <div class="office-notice-box reveal">
+          <h5>⚠ Access &amp; Public Notice</h5>
+          <p>The Registered Office is <strong>not a public walk-in location</strong> and does not offer on-site administrative or advisory services. All membership, certification, and partnership inquiries must be directed through CIML's official communication channels or submitted via the online contact form.</p>
+          <p>For formal correspondence or document submission, materials should be properly addressed to: <strong>The Secretariat, CIML, 212 N. 2nd St., STE 100, Richmond, KY 40475, USA.</strong></p>
+          <p>CIML ensures that all incoming communications are logged, acknowledged, and routed to the appropriate department in line with institutional protocols.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DEPARTMENT CHANNELS ===== -->
 <section class="channels-section">
   <div class="container">
     <div style="text-align:center; max-width:600px; margin:0 auto;">
@@ -543,6 +689,116 @@
   </div>
 </section>
 
+<!-- ===== GLOBAL ENGAGEMENT ===== -->
+<section class="global-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-tag">Global Presence</p>
+      <h2 class="section-title">Global Engagement &amp; Representation</h2>
+    </div>
+    <div class="global-grid">
+      <div class="global-text reveal">
+        <p>CIML operates through a network of authorized regional offices, study centers, and academic partners across multiple continents to extend access to its professional programmes.</p>
+        <p>Each regional representation functions under a formal authorization from the CIML Council and complies with the Institute's governance, ethical, and quality-assurance framework. These partnerships enable CIML to advance its mission of promoting leadership excellence and professional management standards on a global scale.</p>
+        <p>Through this structure, professionals in over 70 countries can access CIML membership, certification, and professional development opportunities with the assurance of consistent international standards.</p>
+        <a href="accr.html" class="btn-dark" style="margin-top: 8px;">View Accredited Representatives</a>
+      </div>
+      <div class="reveal">
+        <div class="global-pillars">
+          <div class="global-pillar">
+            <div class="pillar-icon">🌍</div>
+            <h5>70+ Countries</h5>
+            <p>CIML members and representatives spanning every major continent.</p>
+          </div>
+          <div class="global-pillar">
+            <div class="pillar-icon">🏛️</div>
+            <h5>Authorized Offices</h5>
+            <p>Formal regional representations operating under CIML Council authorization.</p>
+          </div>
+          <div class="global-pillar">
+            <div class="pillar-icon">🎓</div>
+            <h5>Academic Partners</h5>
+            <p>Affiliated study centers and accredited institutional partners worldwide.</p>
+          </div>
+          <div class="global-pillar">
+            <div class="pillar-icon">⚖️</div>
+            <h5>Quality Assurance</h5>
+            <p>All representations comply with CIML's governance and ethical framework.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMMITMENT TO PROFESSIONAL SERVICE ===== -->
+<section class="commitment-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-tag">Our Commitment</p>
+      <h2 class="section-title">Commitment to Professional Service</h2>
+      <p class="commitment-intro">CIML is guided by an unwavering commitment to service excellence and professional communication. Every inquiry or correspondence is treated with care, discretion, and respect. The Institute's communication standards emphasize professionalism, responsiveness, confidentiality, and integrity in every interaction.</p>
+    </div>
+    <div class="commitment-values">
+      <div class="commitment-value reveal">
+        <div class="val-icon">🎯</div>
+        <h4>Professionalism</h4>
+        <p>Courtesy, clarity, and precision in every response — maintaining the standards of a global chartered body.</p>
+      </div>
+      <div class="commitment-value reveal">
+        <div class="val-icon">⚡</div>
+        <h4>Responsiveness</h4>
+        <p>Prompt acknowledgment and timely feedback to ensure no inquiry goes unanswered.</p>
+      </div>
+      <div class="commitment-value reveal">
+        <div class="val-icon">🔒</div>
+        <h4>Confidentiality</h4>
+        <p>Secure and discreet handling of all member and institutional information at all times.</p>
+      </div>
+      <div class="commitment-value reveal">
+        <div class="val-icon">⚖️</div>
+        <h4>Integrity</h4>
+        <p>Honest and accurate representation in all communications, guided by our founding principles.</p>
+      </div>
+    </div>
+    <div class="commitment-statement reveal">
+      <h4>Institutional Statement</h4>
+      <p>All communications with CIML reflect our founding principles of <strong style="color:var(--gold-lt);">Professionalism, Integrity, Accountability, and Global Impact.</strong> We are committed to ensuring that every stakeholder — whether member, partner, or collaborator — receives accurate information, professional service, and the highest level of institutional courtesy. Through these principles, CIML reinforces its reputation as a trusted global chartered body in management and leadership education.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STAY CONNECTED — SOCIAL ===== -->
+<section class="social-section">
+  <div class="container">
+    <div class="social-inner">
+      <div class="social-text reveal">
+        <p class="section-tag">Stay Connected</p>
+        <h3>Follow CIML on Social Media</h3>
+        <p>Stay engaged with CIML for news, professional insights, global events, and leadership development opportunities. Visit <a href="https://www.cimlglobal.us" target="_blank" rel="noopener" style="color:var(--gold); font-weight:600;">www.cimlglobal.us</a> for publications, announcements, and membership updates.</p>
+      </div>
+      <div class="social-links-grid reveal">
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="social-pill">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener" class="social-pill">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          Facebook
+        </a>
+        <a href="https://www.twitter.com" target="_blank" rel="noopener" class="social-pill">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          Twitter / X
+        </a>
+        <a href="https://www.instagram.com" target="_blank" rel="noopener" class="social-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+          Instagram
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== CTA BANNER ===== -->
 <div class="commit-banner">
   <div class="container inner">
@@ -568,21 +824,11 @@
           </div>
           <p>The Chartered Institute of Management and Leadership (CIML, USA) is a premier professional membership organisation dedicated to advancing excellence in management and leadership worldwide.</p>
           <div class="footer-social">
-            <a href="https://www.facebook.com" target="_blank" rel="noopener" class="fsocial-icon" title="Facebook">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-            </a>
-            <a href="https://www.twitter.com" target="_blank" rel="noopener" class="fsocial-icon" title="Twitter/X">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            </a>
-            <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="fsocial-icon" title="LinkedIn">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-            </a>
-            <a href="https://www.instagram.com" target="_blank" rel="noopener" class="fsocial-icon" title="Instagram">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
-            </a>
-            <a href="https://www.youtube.com" target="_blank" rel="noopener" class="fsocial-icon" title="YouTube">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg>
-            </a>
+            <a href="https://www.facebook.com" target="_blank" rel="noopener" class="fsocial-icon" title="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="https://www.twitter.com" target="_blank" rel="noopener" class="fsocial-icon" title="Twitter/X"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="fsocial-icon" title="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="https://www.instagram.com" target="_blank" rel="noopener" class="fsocial-icon" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://www.youtube.com" target="_blank" rel="noopener" class="fsocial-icon" title="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg></a>
           </div>
         </div>
         <div class="footer-col">
@@ -593,6 +839,8 @@
             <li><a href="mu.html">Membership Upgrade</a></li>
             <li><a href="cms.html">Council Members</a></li>
             <li><a href="https://cimlglobal.us/ciml/user/">Certificate Verification</a></li>
+            <li><a href="cvg.html">Certification Verification Guidelines</a></li>
+            <li><a href="faq.html">FAQ</a></li>
             <li><a href="c.html">Contact Us</a></li>
           </ul>
         </div>
@@ -634,7 +882,6 @@
 </footer>
 
 <script>
-  // ---- HAMBURGER ----
   function toggleMenu() {
     const menu = document.getElementById('navMenu');
     const ham = document.getElementById('hamburger');
@@ -652,30 +899,22 @@
     }
   });
 
-  // ---- SCROLL REVEAL ----
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
   }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-  // ---- FORM SUBMIT ----
   function handleSubmit(e) {
     e.preventDefault();
     const form = document.getElementById('contactForm');
     const success = document.getElementById('formSuccess');
-    // Basic validation
     const req = form.querySelectorAll('[required]');
     let valid = true;
     req.forEach(field => {
-      if (!field.value.trim()) {
-        field.style.borderColor = '#e53e3e';
-        valid = false;
-      } else {
-        field.style.borderColor = '';
-      }
+      if (!field.value.trim()) { field.style.borderColor = '#e53e3e'; valid = false; }
+      else { field.style.borderColor = ''; }
     });
     if (!valid) return;
-    // Simulate send
     const btn = form.querySelector('.btn-submit');
     btn.textContent = 'Sending…';
     btn.disabled = true;

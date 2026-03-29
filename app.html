@@ -36,8 +36,8 @@ input,select,textarea,button{font-family:'DM Sans',sans-serif}
 
 /* ===== HEADER ===== */
 header{background:var(--white);position:sticky;top:0;z-index:1000;box-shadow:0 2px 12px rgba(0,0,0,.08)}
-nav.mainnav{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:1200px;margin:0 auto}
-.nav-brand{display:flex;align-items:center;gap:14px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:1200px;margin:0 auto}
+.nav-brand{display:flex;align-items:center;gap:14px;text-decoration:none}
 .nav-brand img{height:58px;width:auto;object-fit:contain}
 .nav-brand-text{display:flex;flex-direction:column;line-height:1.2}
 .nav-brand-text .acronym{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:700;color:var(--navy);letter-spacing:.04em;line-height:1}
@@ -53,8 +53,10 @@ nav.mainnav{display:flex;align-items:center;justify-content:space-between;paddin
 .dropdown li a:hover{background:var(--off);color:var(--gold);padding-left:24px}
 .btn-portal{background:var(--gold);color:var(--white)!important;padding:10px 22px!important;border-radius:30px;font-weight:600;letter-spacing:.02em;transition:background var(--transition),transform var(--transition)}
 .btn-portal:hover{background:var(--navy)!important;transform:translateY(-1px)}
-.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;border-radius:6px;z-index:1001}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;border-radius:6px;z-index:1001;position:relative}
 .hamburger span{display:block;width:24px;height:2.5px;background:var(--navy);border-radius:2px;transition:all .3s}
+.hamburger.active{background:rgba(11,30,61,.08);border:1.5px solid rgba(11,30,61,.2)}
+.hamburger.active span{background:var(--navy)}
 .hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .hamburger.active span:nth-child(2){opacity:0}
 .hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
@@ -265,7 +267,7 @@ footer{background:#080f1e;color:rgba(255,255,255,.75)}
   .review-grid{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr}
   .trust-item{padding:8px 16px}
-  nav.mainnav{padding:14px 20px}
+  nav{padding:14px 20px}
   .cta-banner .inner{flex-direction:column;text-align:center}
   .cta-banner-btns{justify-content:center}
   .form-nav{flex-direction:column;text-align:center}
@@ -299,9 +301,9 @@ footer{background:#080f1e;color:rgba(255,255,255,.75)}
   </div>
 </div>
 
-<!-- HEADER -->
+<!-- HEADER — matches homepage nav exactly -->
 <header>
-  <nav class="mainnav">
+  <nav>
     <a href="index.html" class="nav-brand">
       <img src="assets/logos/logo.png" alt="CIML Logo"/>
       <div class="nav-brand-text">
@@ -319,8 +321,7 @@ footer{background:#080f1e;color:rgba(255,255,255,.75)}
           <li><a href="obj.html">Objectives</a></li>
           <li><a href="cms.html">Council Members</a></li>
           <li><a href="cds.html">Continent &amp; Country Directors</a></li>
-          <li><a href="accr.html">Accredited Representatives</a></li>
-          <li><a href="p.html">Partners</a></li>
+          <li><a href="accr.html">Accredited Representatives and Partners</a></li>
         </ul>
       </li>
       <li>
@@ -336,14 +337,14 @@ footer{background:#080f1e;color:rgba(255,255,255,.75)}
         </ul>
       </li>
       <li><a href="qf.html">Qualification Frameworks</a></li>
-      <li>
-        <a href="#">Certifications ▾</a>
+      <li><a href="pc.html">Professional Certification</a></li>
+      <li class="active">
+        <a href="#" class="btn-portal">Portal ▾</a>
         <ul class="dropdown">
-          <li><a href="pc.html">Professional Certification</a></li>
-          <li><a href="cvg.html">Certification Verification Guidelines</a></li>
+          <li><a href="app.html">Application Portal</a></li>
+          <li><a href="https://cimlglobal.us/ciml/user/">Verification Portal</a></li>
         </ul>
       </li>
-      <li class="active"><a href="app.html" class="btn-portal">Apply Now</a></li>
     </ul>
     <div class="hamburger" id="hamburger" onclick="toggleMenu()">
       <span></span><span></span><span></span>
@@ -542,17 +543,23 @@ footer{background:#080f1e;color:rgba(255,255,255,.75)}
       <div class="prog-info-box" id="progInfoBox"></div>
 
       <div class="form-section-label" style="margin-top:8px">Application Details</div>
-      <div class="form-row cols-2">
-        <div class="field">
-          <label>Preferred Study / Engagement Mode</label>
-          <select id="studyMode">
-            <option value="">Select Mode</option>
-            <option>Online / Distance Learning</option>
-            <option>Self-Study</option>
-            <option>Blended (Online + In-Person)</option>
-            <option>Not Applicable</option>
-          </select>
+
+      <!-- Study Mode: only visible when certification is selected -->
+      <div id="studyModeField" style="display:none">
+        <div class="form-row cols-1">
+          <div class="field">
+            <label>Preferred Study / Engagement Mode</label>
+            <select id="studyMode">
+              <option value="">Select Mode</option>
+              <option>Online / Distance Learning</option>
+              <option>Self-Study</option>
+              <option>Blended (Online + In-Person)</option>
+            </select>
+          </div>
         </div>
+      </div>
+
+      <div class="form-row cols-1">
         <div class="field">
           <label>How did you hear about CIML?</label>
           <select id="referralSource">
@@ -1201,7 +1208,7 @@ footer{background:#080f1e;color:rgba(255,255,255,.75)}
   </div>
 </div>
 
-<!-- FOOTER -->
+<!-- FOOTER — matches homepage footer exactly -->
 <footer>
   <div class="footer-top">
     <div class="container">
@@ -1227,6 +1234,8 @@ footer{background:#080f1e;color:rgba(255,255,255,.75)}
             <li><a href="mu.html">Membership Upgrade</a></li>
             <li><a href="cms.html">Council Members</a></li>
             <li><a href="https://cimlglobal.us/ciml/user/">Certificate Verification</a></li>
+            <li><a href="cvg.html">Certification Verification Guidelines</a></li>
+            <li><a href="faq.html">FAQ</a></li>
             <li><a href="c.html">Contact Us</a></li>
           </ul>
         </div>
@@ -1347,6 +1356,12 @@ function updateAppType() {
   if(val === 'qualification') document.getElementById('qualificationOptions').style.display = 'block';
   if(val === 'upgrade')       document.getElementById('upgradeOptions').style.display = 'block';
   if(val === 'cpd')           document.getElementById('cpdOptions').style.display = 'block';
+
+  // Study mode only relevant for Professional Certification
+  document.getElementById('studyModeField').style.display = (val === 'certification') ? 'block' : 'none';
+  // Reset study mode when hidden
+  if(val !== 'certification') document.getElementById('studyMode').value = '';
+
   updateProgInfo();
 }
 
@@ -1444,7 +1459,7 @@ function v(id){ return document.getElementById(id)?.value?.trim() || '—'; }
 function populateReview() {
   document.getElementById('rv-apptype').textContent    = getAppTypeLabel();
   document.getElementById('rv-programme').textContent  = getProgramme();
-  document.getElementById('rv-mode').textContent       = v('studyMode');
+  document.getElementById('rv-mode').textContent       = document.getElementById('appType').value === 'certification' ? v('studyMode') : 'N/A';
   document.getElementById('rv-referral').textContent   = v('referralSource');
   document.getElementById('rv-name').textContent       = [v('title'),v('firstName'),v('middleName')!=='—'?v('middleName'):'',v('lastName')].filter(Boolean).join(' ');
   document.getElementById('rv-dob').textContent        = v('dob');
@@ -1489,12 +1504,10 @@ function submitApplication() {
   const englishVal = document.querySelector('input[name="english"]:checked')?.value || '';
 
   const formData = new FormData();
-  // Programme
   formData.append('appType',        document.getElementById('appType').value);
   formData.append('programSelect',  getProgramme());
-  formData.append('studyMode',      v('studyMode'));
+  formData.append('studyMode',      document.getElementById('appType').value === 'certification' ? v('studyMode') : 'N/A');
   formData.append('referralSource', v('referralSource'));
-  // Personal
   formData.append('title',          v('title'));
   formData.append('firstName',      v('firstName'));
   formData.append('lastName',       v('lastName'));
@@ -1509,7 +1522,6 @@ function submitApplication() {
   formData.append('phone',          v('phone'));
   formData.append('whatsapp',       v('whatsapp'));
   formData.append('address',        v('address'));
-  // Academic
   formData.append('highestQual',    v('highestQual'));
   formData.append('fieldOfStudy',   v('fieldOfStudy'));
   formData.append('institution1',   v('institution1'));
@@ -1524,7 +1536,6 @@ function submitApplication() {
   formData.append('englishMethod',  englishVal);
   formData.append('englishScore',   v('englishScore'));
   formData.append('englishDate',    v('englishDate'));
-  // Experience
   formData.append('jobTitle',       v('jobTitle'));
   formData.append('employer',       v('employer'));
   formData.append('industry',       v('industry'));
@@ -1537,11 +1548,9 @@ function submitApplication() {
   formData.append('prevYears',      v('prevYears'));
   formData.append('prevResp',       v('prevResp'));
   formData.append('cpdActivities',  v('cpdActivities'));
-  // Statement
   formData.append('motivation',     v('motivation'));
   formData.append('goals',          v('goals'));
   formData.append('achievement',    v('achievement'));
-  // References
   formData.append('ref1name',       v('ref1name'));
   formData.append('ref1email',      v('ref1email'));
   formData.append('ref1title',      v('ref1title'));
@@ -1550,10 +1559,8 @@ function submitApplication() {
   formData.append('ref2email',      v('ref2email'));
   formData.append('ref2title',      v('ref2title'));
   formData.append('ref2org',        v('ref2org'));
-  // Reference number
   formData.append('ref', ref);
 
-  // Files
   const fileFields = ['upload_id','upload_transcripts','upload_cv','upload_proofcert','upload_english','upload_refs','upload_workproof'];
   fileFields.forEach(fid => {
     const fi = document.getElementById(fid);
@@ -1578,7 +1585,6 @@ function submitApplication() {
     }
   })
   .catch(() => {
-    // Fallback: show success anyway (form data captured) and note to follow up by email
     document.getElementById('panel-7').classList.remove('active');
     document.querySelectorAll('.step-item').forEach(el => el.classList.add('done'));
     document.getElementById('refNumber').textContent = ref;
