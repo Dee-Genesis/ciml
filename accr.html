@@ -112,7 +112,7 @@
     /* 4-column logo grid */
     .partners-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
       gap: 32px;
       max-width: 1000px;
       margin: 0 auto;
@@ -164,6 +164,44 @@
     .partner-divider { width: 40px; height: 2px; background: var(--gold); border-radius: 2px; flex-shrink: 0; }
     .partner-name { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 700; color: var(--navy); text-align: center; line-height: 1.4; }
     .partner-badge { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold); background: rgba(201,151,46,0.08); border: 1px solid rgba(201,151,46,0.25); border-radius: 20px; padding: 4px 12px; }
+
+    /* ===== SUBSECTION HEADERS ===== */
+    .subsection-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+    .subsection-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+    .subsection-label svg { color: var(--gold); flex-shrink: 0; }
+    .subsection-line {
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      border-radius: 2px;
+    }
+
+    /* 2-column grid for accredited representatives */
+    .partners-grid--2 {
+      grid-template-columns: repeat(2, 1fr);
+      max-width: 560px;
+    }
+
+    /* Representative badge variant */
+    .partner-badge--rep {
+      color: var(--navy);
+      background: rgba(11,30,61,0.06);
+      border-color: rgba(11,30,61,0.2);
+    }
 
     /* ===== ACCREDITATION NOTICE STRIP ===== */
     .accr-notice { background: var(--off); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 48px 0; margin-top: 80px; }
@@ -220,6 +258,7 @@
     /* ===== RESPONSIVE ===== */
     @media (max-width: 900px) {
       .partners-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      .partners-grid--2 { max-width: 100%; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 768px) {
@@ -348,53 +387,105 @@
 
     <div class="partners-intro reveal">
       <p class="section-tag">Strategic Alliances</p>
-      <h2 class="section-title">Our Accredited Partners</h2>
-      <p>These organisations have been formally accredited by CIML as trusted representatives and institutional partners — each upholding the rigorous standards of professional development and leadership that define our global community.</p>
+      <h2 class="section-title">Our Accredited Representatives &amp; Partners</h2>
+      <p>These organisations have been formally recognised by CIML as trusted accredited representatives or strategic institutional partners — each upholding the rigorous standards of professional development and leadership that define our global community.</p>
     </div>
 
-    <div class="partners-grid">
-
-      <!-- 1 — African Leadership Institute -->
-      <div class="partner-card reveal">
-        <div class="partner-logo-wrap">
-          <img src="assets/images/accr/1.png" alt="African Leadership Institute"/>
-        </div>
-        <div class="partner-divider"></div>
-        <div class="partner-name">African Leadership Institute</div>
-        <span class="partner-badge">Accredited Partner</span>
+    <!-- ===== PARTNERS ===== -->
+    <div class="subsection-header reveal">
+      <div class="subsection-label">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Partners
       </div>
+      <div class="subsection-line"></div>
+    </div>
+
+    <div class="partners-grid reveal">
 
       <!-- 2 — MIM -->
-      <div class="partner-card reveal">
+      <div class="partner-card">
         <div class="partner-logo-wrap">
           <img src="assets/images/accr/2.jpg" alt="MIM — Management Institute"/>
         </div>
         <div class="partner-divider"></div>
-        <div class="partner-name">Management Institute of Management</div>
-        <span class="partner-badge">Accredited Partner</span>
-      </div>
-
-      <!-- 3 — ACSL -->
-      <div class="partner-card reveal">
-        <div class="partner-logo-wrap">
-          <img src="assets/images/accr/3.jpeg" alt="ACSL"/>
-        </div>
-        <div class="partner-divider"></div>
-        <div class="partner-name">ACSL</div>
-        <span class="partner-badge">Accredited Partner</span>
+        <div class="partner-name">Manhattan Institute of Management</div>
+        <span class="partner-badge">Partner</span>
       </div>
 
       <!-- 4 — USA-Africa -->
-      <div class="partner-card reveal">
+      <div class="partner-card">
         <div class="partner-logo-wrap">
           <img src="assets/images/accr/4.png" alt="USA-Africa"/>
         </div>
         <div class="partner-divider"></div>
         <div class="partner-name">USA-Africa</div>
-        <span class="partner-badge">Accredited Partner</span>
+        <span class="partner-badge">Partner</span>
       </div>
 
-    </div><!-- /partners-grid -->
+      <!-- 5 — European Business Management -->
+      <div class="partner-card">
+        <div class="partner-logo-wrap">
+          <img src="assets/images/accr/5.png" alt="European Business Management"/>
+        </div>
+        <div class="partner-divider"></div>
+        <div class="partner-name">European Business Management</div>
+        <span class="partner-badge">Partner</span>
+      </div>
+
+      <!-- 6 — Institute of Leadership -->
+      <div class="partner-card">
+        <div class="partner-logo-wrap">
+          <img src="assets/images/accr/6.png" alt="Institute of Leadership"/>
+        </div>
+        <div class="partner-divider"></div>
+        <div class="partner-name">Institute of Leadership</div>
+        <span class="partner-badge">Partner</span>
+      </div>
+
+      <!-- 7 — International Federation of Professional Management -->
+      <div class="partner-card">
+        <div class="partner-logo-wrap">
+          <img src="assets/images/accr/7.png" alt="International Federation of Professional Management"/>
+        </div>
+        <div class="partner-divider"></div>
+        <div class="partner-name">International Federation of Professional Management</div>
+        <span class="partner-badge">Partner</span>
+      </div>
+
+    </div><!-- /partners grid -->
+
+    <!-- ===== ACCREDITED REPRESENTATIVES ===== -->
+    <div class="subsection-header reveal" style="margin-top: 60px;">
+      <div class="subsection-label">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+        Accredited Representatives
+      </div>
+      <div class="subsection-line"></div>
+    </div>
+
+    <div class="partners-grid partners-grid--2 reveal">
+
+      <!-- 1 — African Leadership Institute -->
+      <div class="partner-card">
+        <div class="partner-logo-wrap">
+          <img src="assets/images/accr/1.png" alt="African Leadership Institute"/>
+        </div>
+        <div class="partner-divider"></div>
+        <div class="partner-name">African Leadership Institute</div>
+        <span class="partner-badge partner-badge--rep">Accredited Representative</span>
+      </div>
+
+      <!-- 3 — ACSL -->
+      <div class="partner-card">
+        <div class="partner-logo-wrap">
+          <img src="assets/images/accr/3.jpeg" alt="ACSL"/>
+        </div>
+        <div class="partner-divider"></div>
+        <div class="partner-name">ACSL</div>
+        <span class="partner-badge partner-badge--rep">Accredited Representative</span>
+      </div>
+
+    </div><!-- /accredited representatives grid -->
 
     <!-- Accreditation notice strip -->
     <div class="accr-notice reveal">
